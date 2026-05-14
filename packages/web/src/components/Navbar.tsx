@@ -1,10 +1,14 @@
-"use client";
+'use client';
 
-import { Button } from "@/stories/Button/Button";
-import Link from "next/link";
+import { Button } from '@/stories/Button/Button';
+import Link from 'next/link';
 
 const Navbar = () => {
   return (
+    <div>
+      <div className='font-normal'>سلام</div>
+      <div>سلام</div>
+    </div>
     // <nav className="w-full bg-white shadow-e1 py-2 flex flex-col items-center justify-between">
     //   <div className="flex flex-col flex-1 gap-x-7 items-center text-neutral-700 font-[420]">
     //     {/* <div></div>*/} {/* for logo */}
