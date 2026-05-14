@@ -10,5 +10,5 @@ export class LoginDto {
   phone?: string;
 
   @IsString()
-  password: string;
+  password?: string;
 }

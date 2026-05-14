@@ -13,10 +13,10 @@ import { Pool } from 'pg';
         try {
           return new Pool({
             host: config.get<string>('DB_HOST') ?? 'localhost',
-            port: parseInt(config.get<string>('DB_PORT') ?? '5432', 10),
-            user: config.get<string>('DB_USER') ?? 'postgres',
-            password: config.get<string>('DB_PASSWORD') ?? 'dwxp9415',
-            database: config.get<string>('DB_NAME') ?? 'santal-db',
+            port: parseInt(config.get<string>('DB_PORT') ?? '4321', 10),
+            user: config.get<string>('DB_USER'),
+            password: config.get<string>('DB_PASSWORD'),
+            database: config.get<string>('DB_NAME'),
           });
         } catch (error) {
           console.error('Error creating database pool:', error);

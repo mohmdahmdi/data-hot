@@ -7,13 +7,13 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   const config = new DocumentBuilder()
-    .setTitle('santal-service')
-    .setDescription('api developement for santal')
+    .setTitle('data-hot')
+    .setDescription('api developement for data-hot')
     .setVersion('1.0')
-    .addTag('sant')
+    .addTag('data-hot')
     .build();
   const documentFactory = () => SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('documentation', app, documentFactory);
+  SwaggerModule.setup('swagger', app, documentFactory);
 
   app.enableCors({
     origin: 'http://localhost:3000',

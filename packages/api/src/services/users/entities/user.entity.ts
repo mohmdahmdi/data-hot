@@ -1,76 +1,82 @@
-import { Appointment } from './../../appointments/entities/appointment.entity';
-import { Business } from './../../business/entities/business.entity';
-import { Beautician } from './../../beauticians/entities/beautician.entity';
-import { UserRole } from './UserRole.entity';
+// src/entities/user/user.entity.ts
 import {
   Entity,
-  PrimaryGeneratedColumn,
   Column,
+  PrimaryGeneratedColumn,
+  CreateDateColumn,
+  UpdateDateColumn,
+  DeleteDateColumn,
   OneToMany,
-  ManyToMany,
-  JoinTable,
+  Index,
 } from 'typeorm';
-import { Field, ID, ObjectType } from '@nestjs/graphql';
+import { Exclude } from 'class-transformer';
+import { IsEmail } from 'class-validator';
+import { Dataset } from 'src/services/datasets/entities/dataset.entity';
+// import { UserProfile } from './user-profile.entity';
+// import { UserSession } from './user-session.entity';
+// import { Dataset } from '../dataset/dataset.entity';
+// import { SubmittedRecord } from '../contribution/submitted-record.entity';
+// import { Wallet } from '../commerce/wallet.entity';
 
-@ObjectType()
+export enum UserRole {
+  USER = 'user',
+  ADMIN = 'admin',
+}
+
+export enum UserStatus {
+  ACTIVE = 'active',
+  SUSPENDED = 'suspended',
+  BANNED = 'banned',
+}
+
 @Entity('users')
 export class User {
-  @Field(() => ID)
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Field()
-  @Column({ length: 100 })
-  full_name: string;
-
-  @Field({ nullable: true })
-  @Column({ unique: true, nullable: true })
+  @Column({ unique: true })
+  @Index()
+  @IsEmail()
   email: string;
 
-  @Field({ nullable: true })
-  @Column({ length: 20, nullable: true })
-  phone: string;
+  @Column({ unique: true })
+  username: string;
 
-  @Field({ nullable: true })
-  @Column({ name: 'password_hash', nullable: false })
-  passwordHash: string;
+  @Column()
+  @Exclude()
+  hashedPassword: string;
 
-  @Field({ nullable: true })
-  @Column({ length: 10, nullable: true })
-  gender: string;
+  @Column({ type: 'enum', enum: UserRole, default: UserRole.USER })
+  role: UserRole;
 
-  @Field({ nullable: true })
-  @Column({ type: 'date', nullable: true })
-  birth_date: string;
+  @Column({ type: 'enum', enum: UserStatus, default: UserStatus.ACTIVE })
+  status: UserStatus;
 
-  @Field({ nullable: true })
+  @Column({ default: false })
+  emailVerified: boolean;
+
+  @Column({ default: false })
+  twoFactorEnabled: boolean;
+
+  @CreateDateColumn()
+  createdAt: Date;
+
+  @UpdateDateColumn()
+  updatedAt: Date;
+
   @Column({ nullable: true })
-  profile_picture: string;
+  lastLoginAt: Date;
 
-  @Field({ nullable: true })
-  @Column({ nullable: true })
-  bio: string;
+  @DeleteDateColumn()
+  deletedAt: Date;
 
-  @Field(() => Date)
-  @Column({ type: 'timestamptz', default: () => 'CURRENT_TIMESTAMP' })
-  created_at: Date;
+  // Relationships
+  @OneToMany(() => Dataset, (dataset) => dataset.creator)
+  datasets: Dataset[];
 
-  @OneToMany(() => Beautician, (beautician) => beautician.user)
-  beauticians: Beautician[];
+  // @OneToMany(() => SubmittedRecord, (record) => record.contributor)
+  // contributions: SubmittedRecord[];
 
-  @Field(() => [Business], { nullable: 'itemsAndList' })
-  @OneToMany(() => Business, (business) => business.owner)
-  ownedBusinesses: Business[];
-
-  @OneToMany(() => Appointment, (appointment) => appointment.customer)
-  appointmentsAsCustomer: Appointment[];
-
-  @Field(() => [UserRole], { nullable: 'itemsAndList' })
-  @ManyToMany(() => UserRole)
-  @JoinTable({
-    name: 'user_roles',
-    joinColumn: { name: 'user_id', referencedColumnName: 'id' },
-    inverseJoinColumn: { name: 'role_id', referencedColumnName: 'id' },
-  })
-  roles: UserRole[];
+  // @OneToOne(() => Wallet, (wallet) => wallet.user)
+  // wallet: Wallet;
 }

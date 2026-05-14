@@ -1,0 +1,77 @@
+import {
+  Entity,
+  Column,
+  PrimaryGeneratedColumn,
+  CreateDateColumn,
+  UpdateDateColumn,
+  ManyToOne,
+  OneToMany,
+  JoinColumn,
+} from 'typeorm';
+import { User } from 'src/services/users/entities/user.entity';
+import { Category } from './category.entity';
+import { Version } from './version.entity';
+
+export enum DatasetStatus {
+  DRAFT = 'draft',
+  PUBLISHED = 'published',
+  ARCHIVED = 'archived',
+  UNDER_REVIEW = 'under_review',
+}
+
+export enum Visibility {
+  PUBLIC = 'public',
+  PRIVATE = 'private',
+  UNLISTED = 'unlisted',
+}
+
+@Entity('datasets')
+export class Dataset {
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
+
+  @Column({ name: 'creator_id' })
+  creatorId: string;
+
+  @Column({ length: 255 })
+  title: string;
+
+  @Column({ type: 'text', nullable: true })
+  description: string;
+
+  @Column({ name: 'license_id', nullable: true })
+  licenseId: number;
+
+  @Column({ type: 'enum', enum: DatasetStatus, default: DatasetStatus.DRAFT })
+  status: DatasetStatus;
+
+  @Column({ type: 'enum', enum: Visibility, default: Visibility.PUBLIC })
+  visibility: Visibility;
+
+  @Column({ type: 'decimal', precision: 3, scale: 2, default: 0 })
+  averageRating: number;
+
+  @CreateDateColumn()
+  createdAt: Date;
+
+  @UpdateDateColumn()
+  updatedAt: Date;
+
+  @Column({ nullable: true })
+  publishedAt: Date;
+
+  @Column({ nullable: true })
+  archivedAt: Date;
+
+  // Relationships
+  @ManyToOne(() => User)
+  @JoinColumn({ name: 'creator_id' })
+  creator: User;
+
+  @ManyToOne(() => Category)
+  @JoinColumn({ name: 'category_id' })
+  category: Category;
+
+  @OneToMany(() => Version, (version) => version.dataset)
+  versions: Version[];
+}
