@@ -1,24 +1,66 @@
-import { Injectable } from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
+import { CreateFormDto } from './dto/createForm.dto';
+import { CreateFieldDto } from './dto/createField.dto';
+import { Field } from './entities/field.entity';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Form } from './entities/form.entity';
 
 @Injectable()
 export class ContributionService {
-  // create(createContributionDto: CreateContributionDto) {
-  //   return 'This action adds a new contribution';
-  // }
+  constructor(
+    @InjectRepository(Field)
+    private formRepository: Repository<Form>,
+    private fieldRepository: Repository<Field>,
+  ) {}
 
-  findAll() {
-    return `This action returns all contribution`;
+  async create(createFormDto: CreateFormDto) {
+    const { fields: fieldDtos, ...formData } = createFormDto;
+
+    const form = this.formRepository.create(formData);
+
+    if (fieldDtos && fieldDtos.length > 0) {
+      const createdFields = await this.createFields(fieldDtos);
+      form.fields = createdFields;
+    } else {
+      form.fields = [];
+    }
+
+    return this.formRepository.save(form);
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} contribution`;
+  async createFields(createFieldDtos: CreateFieldDto[]): Promise<Field[]> {
+    const fields = this.fieldRepository.create(createFieldDtos);
+    return this.fieldRepository.save(fields);
+  }
+
+  async findAll(): Promise<Form[]> {
+    return this.formRepository.find({
+      relations: ['fields'],
+    });
+  }
+
+  async findOne(id: string): Promise<Form> {
+    const form = await this.formRepository.findOne({
+      where: { id },
+      relations: ['fields'],
+    });
+
+    if (!form) {
+      throw new ConflictException(`Form with ID ${id} not found`);
+    }
+
+    return form;
   }
 
   // update(id: number, updateContributionDto: UpdateContributionDto) {
   //   return `This action updates a #${id} contribution`;
   // }
 
-  remove(id: number) {
-    return `This action removes a #${id} contribution`;
+  async remove(id: string): Promise<void> {
+    const result = await this.formRepository.delete(id);
+    if (result.affected === 0) {
+      throw new ConflictException(`Form with ID ${id} not found`);
+    }
   }
 }

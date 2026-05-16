@@ -48,7 +48,7 @@ export class Dataset {
   @Column({ type: 'enum', enum: Visibility, default: Visibility.PUBLIC })
   visibility: Visibility;
 
-  @Column({ type: 'decimal', precision: 3, scale: 2, default: 0 })
+  @Column({ type: 'decimal', precision: 3, scale: 2, default: 0, nullable: true })
   averageRating: number;
 
   @CreateDateColumn()

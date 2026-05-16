@@ -1,4 +1,3 @@
-import { IsOptional } from 'class-validator';
 import { Column, Entity, JoinTable, ManyToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { Field } from './field.entity';
 
@@ -10,9 +9,8 @@ export class Form {
   @Column()
   name: string;
 
-  @Column()
-  @IsOptional()
-  description: string;
+  @Column({ nullable: true })
+  description?: string;
 
   // relations
   @ManyToMany(() => Field, (field) => field.forms)

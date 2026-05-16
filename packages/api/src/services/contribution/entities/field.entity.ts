@@ -13,6 +13,9 @@ export class Field {
   @Column({ type: 'enum', enum: InputType, default: InputType.TEXT })
   input_type: InputType;
 
+  @Column('boolean', { default: true })
+  nullable?: boolean;
+
   // relations
   @ManyToMany(() => Form, (form) => form.fields)
   forms: Form[];
