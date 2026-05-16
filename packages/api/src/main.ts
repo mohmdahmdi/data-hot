@@ -8,10 +8,22 @@ async function bootstrap() {
 
   const config = new DocumentBuilder()
     .setTitle('data-hot')
-    .setDescription('api developement for data-hot')
+    .setDescription('api development for data-hot')
     .setVersion('1.0')
     .addTag('data-hot')
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+        in: 'header',
+        name: 'Authorization',
+        description: 'Enter your JWT token',
+      },
+      'JWT-auth',
+    )
     .build();
+
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('swagger', app, documentFactory);
 
