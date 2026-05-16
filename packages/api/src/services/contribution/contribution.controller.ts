@@ -6,20 +6,22 @@ import type { CurrentUserType } from 'src/shared/decorators/current-user.decorat
 import { JwtAuthGuard } from 'src/shared/guards/jwt-auth.guard';
 import { ApiBearerAuth } from '@nestjs/swagger';
 
-@Controller('')
+@Controller('form')
 @ApiBearerAuth('JWT-auth')
 export class ContributionController {
   constructor(private readonly contributionService: ContributionService) {}
 
-  @Post('form')
+  @Post()
   @UseGuards(JwtAuthGuard)
   create(@Body() createFormDto: CreateFormDto, @CurrentUser() currentUser: CurrentUserType) {
     return this.contributionService.createForm(createFormDto, currentUser.userId);
   }
 
   @Get()
-  findAll() {
-    return this.contributionService.findAll();
+  @UseGuards(JwtAuthGuard)
+  findAll(@CurrentUser() currentUser: CurrentUserType) {
+    if (currentUser.role === 'admin') return this.contributionService.findAll();
+    return this.contributionService.findByUserId(currentUser.userId);
   }
 
   @Get(':id')

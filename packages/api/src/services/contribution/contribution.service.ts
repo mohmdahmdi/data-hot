@@ -49,8 +49,12 @@ export class ContributionService {
 
   async findAll(): Promise<Form[]> {
     return this.formRepository.find({
-      relations: ['fields'],
+      relations: ['fields', 'owner'],
     });
+  }
+
+  async findByUserId(userId: string): Promise<Form[]> {
+    return this.formRepository.find({ where: { owner: { id: userId } } });
   }
 
   async findOne(id: string): Promise<Form> {
