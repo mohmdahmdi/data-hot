@@ -1,34 +1,53 @@
-// import { LoginDto } from './dto/login.dto';
-// import { Controller, Post, Body } from '@nestjs/common';
-// import { AuthService } from './auth.service';
-// import { CreateUserDto } from '../users/dto/create-user.dto';
-// import { ApiTags } from '@nestjs/swagger';
+// auth/auth.controller.ts
+import {
+  Controller,
+  Post,
+  Body,
+  UseGuards,
+  Request,
+  Get,
+  HttpCode,
+  HttpStatus,
+} from '@nestjs/common';
+import { AuthService } from './auth.service';
+import { RegisterDto } from './dto/register.dto';
+import { LoginDto } from './dto/login.dto';
+import { JwtAuthGuard } from 'src/shared/guards/jwt-auth.guard';
+import { CurrentUser } from 'src/shared/decorators/current-user.decorator';
+import type { CurrentUserType } from 'src/shared/decorators/current-user.decorator';
 
-// @ApiTags('Auth')
-// @Controller('auth')
-// export class AuthController {
-//   constructor(private readonly authService: AuthService) {}
+@Controller('auth')
+export class AuthController {
+  constructor(private readonly authService: AuthService) {}
 
-//   @Post('register')
-//   async register(@Body() userData: CreateUserDto) {
-//     const user = await this.authService.register(userData);
-//     return user;
-//   }
+  @Post('register')
+  async register(@Body() registerDto: RegisterDto) {
+    return this.authService.register(registerDto);
+  }
 
-//   @Post('login')
-//   async login(@Body() loginDto: LoginDto) {
-//     const { email, phone, password } = loginDto;
-//     const token = await this.authService.login(email || phone || '', password);
-//     return token;
-//   }
+  @Post('login')
+  @HttpCode(HttpStatus.OK)
+  async login(@Body() loginDto: LoginDto) {
+    return this.authService.login(loginDto);
+  }
 
-//   @UseGuards(JwtAuthGuard, RolesGuard)
-//   @Roles('admin')
-//   @Post('admin-only')
-//   adminOnlyEndpoint(@Req() req) {
-//     return {
-//       message: 'You are an admin!',
-//       user: req.user,
-//     };
-//   }
-// }
+  @Post('refresh')
+  @HttpCode(HttpStatus.OK)
+  async refresh(@Body('refreshToken') refreshToken: string) {
+    return this.authService.refreshToken(refreshToken);
+  }
+
+  // @Post('logout')
+  // @UseGuards(JwtAuthGuard)
+  // @HttpCode(HttpStatus.OK)
+  // async logout(@CurrentUser() user: any) {
+  //   return this.authService.logout(user.userId);
+  // }
+
+  @Get('profile')
+  @UseGuards(JwtAuthGuard)
+  getProfile(@CurrentUser() user: CurrentUserType) {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+    return user;
+  }
+}

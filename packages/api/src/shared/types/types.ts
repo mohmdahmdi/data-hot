@@ -5,3 +5,10 @@ export interface PaginatedResult<T> {
   limit: number;
   totalPages: number;
 }
+
+export interface CurrentUserType {
+  userId: string;
+  email: string;
+  username: string;
+  role: string;
+}

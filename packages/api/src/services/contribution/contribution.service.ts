@@ -11,10 +11,11 @@ export class ContributionService {
   constructor(
     @InjectRepository(Field)
     private formRepository: Repository<Form>,
+    @InjectRepository(Field)
     private fieldRepository: Repository<Field>,
   ) {}
 
-  async create(createFormDto: CreateFormDto) {
+  async createForm(createFormDto: CreateFormDto) {
     const { fields: fieldDtos, ...formData } = createFormDto;
 
     const form = this.formRepository.create(formData);

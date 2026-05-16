@@ -1,5 +1,6 @@
-import { Column, Entity, JoinTable, ManyToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinTable, ManyToMany, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Field } from './field.entity';
+import { User } from 'src/services/users/entities/user.entity';
 
 @Entity('form')
 export class Form {
@@ -13,6 +14,9 @@ export class Form {
   description?: string;
 
   // relations
+  @ManyToOne(() => User, (user) => user.forms)
+  owner: User;
+
   @ManyToMany(() => Field, (field) => field.forms)
   @JoinTable()
   fields: Field[];

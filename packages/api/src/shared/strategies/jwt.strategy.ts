@@ -1,27 +1,54 @@
-import { ExtractJwt, Strategy } from 'passport-jwt';
+// auth/strategies/jwt.strategy.ts
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
-import { Injectable } from '@nestjs/common';
+import { ExtractJwt, Strategy } from 'passport-jwt';
 import { ConfigService } from '@nestjs/config';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { User } from 'src/services/users/entities/user.entity';
+import { UserStatus } from 'src/shared/enums/users/users.enum';
+
+export interface JwtPayload {
+  sub: string;
+  email: string;
+  username: string;
+  role: string;
+}
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(private config: ConfigService) {
+  constructor(
+    private configService: ConfigService,
+    @InjectRepository(User)
+    private userRepository: Repository<User>,
+  ) {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-call
     super({
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken() as (
-        req: Request,
-      ) => string | null,
-      secretOrKey: config.get<string>('JWT_SECRET'),
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
+      secretOrKey: configService.get<string>('JWT_SECRET') || 'your-secret-key',
     });
   }
 
-  // eslint-disable-next-line @typescript-eslint/require-await
-  async validate(payload: {
-    sub: string;
-    identifier: string;
-    roles: string[];
-  }) {
-    return payload;
+  async validate(payload: JwtPayload) {
+    const user = await this.userRepository.findOne({
+      where: { id: payload.sub },
+    });
+
+    if (!user) {
+      throw new UnauthorizedException('User not found');
+    }
+
+    if (user.status !== UserStatus.ACTIVE) {
+      throw new UnauthorizedException('User account is not active');
+    }
+
+    return {
+      userId: payload.sub,
+      email: payload.email,
+      username: payload.username,
+      role: payload.role,
+    };
   }
 }

@@ -1,14 +1,11 @@
-import { IsEmail, IsOptional, IsString } from 'class-validator';
+// auth/dto/login.dto.ts
+import { IsEmail, IsString, MinLength } from 'class-validator';
 
 export class LoginDto {
   @IsEmail()
-  @IsOptional()
-  email?: string;
+  email: string;
 
   @IsString()
-  @IsOptional()
-  phone?: string;
-
-  @IsString()
-  password?: string;
+  @MinLength(1)
+  password: string;
 }

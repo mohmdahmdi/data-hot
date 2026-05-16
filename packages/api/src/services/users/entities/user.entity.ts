@@ -12,6 +12,7 @@ import { Exclude } from 'class-transformer';
 import { IsEmail } from 'class-validator';
 import { Dataset } from 'src/services/datasets/entities/dataset.entity';
 import { UserRole, UserStatus } from 'src/shared/enums/users/users.enum';
+import { Form } from 'src/services/contribution/entities/form.entity';
 
 @Entity('users')
 export class User {
@@ -56,6 +57,9 @@ export class User {
   // Relationships
   @OneToMany(() => Dataset, (dataset) => dataset.creator)
   datasets: Dataset[];
+
+  @OneToMany(() => Form, (form) => form.owner)
+  forms: Form[];
 
   // @OneToMany(() => SubmittedRecord, (record) => record.contributor)
   // contributions: SubmittedRecord[];
