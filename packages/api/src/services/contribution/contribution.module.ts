@@ -4,9 +4,10 @@ import { ContributionController } from './contribution.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Field } from './entities/field.entity';
 import { Form } from './entities/form.entity';
+import { User } from '../users/entities/user.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Field, Form])],
+  imports: [TypeOrmModule.forFeature([Field, Form, User])],
   controllers: [ContributionController],
   providers: [ContributionService],
 })

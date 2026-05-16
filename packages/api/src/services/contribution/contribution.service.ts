@@ -5,23 +5,35 @@ import { Field } from './entities/field.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Form } from './entities/form.entity';
+import { User } from '../users/entities/user.entity';
 
 @Injectable()
 export class ContributionService {
   constructor(
-    @InjectRepository(Field)
+    @InjectRepository(Form)
     private formRepository: Repository<Form>,
     @InjectRepository(Field)
     private fieldRepository: Repository<Field>,
+    @InjectRepository(User)
+    private userRepository: Repository<User>,
   ) {}
 
-  async createForm(createFormDto: CreateFormDto) {
+  async createForm(createFormDto: CreateFormDto, userId: string) {
     const { fields: fieldDtos, ...formData } = createFormDto;
 
-    const form = this.formRepository.create(formData);
+    const user = await this.userRepository.findOne({ where: { id: userId } });
+    if (!user) {
+      throw new ConflictException(`User with ID ${userId} not found`);
+    }
+
+    const form = this.formRepository.create({
+      ...formData,
+      owner: user,
+    });
 
     if (fieldDtos && fieldDtos.length > 0) {
-      const createdFields = await this.createFields(fieldDtos);
+      const fields = fieldDtos.map((fieldDto) => this.fieldRepository.create(fieldDto));
+      const createdFields = await this.fieldRepository.save(fields);
       form.fields = createdFields;
     } else {
       form.fields = [];
