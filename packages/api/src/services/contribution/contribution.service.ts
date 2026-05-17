@@ -1,4 +1,4 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable } from '@nestjs/common';
 import { CreateFormDto } from './dto/createForm.dto';
 import { CreateFieldDto } from './dto/createField.dto';
 import { Field } from './entities/field.entity';
@@ -6,6 +6,8 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Form } from './entities/form.entity';
 import { User } from '../users/entities/user.entity';
+import { ColumnEntity } from '../datasets/entities/column.entity';
+import { getAllowedInputType } from 'src/shared/helpers/allowedInputTypes';
 
 @Injectable()
 export class ContributionService {
@@ -16,6 +18,8 @@ export class ContributionService {
     private fieldRepository: Repository<Field>,
     @InjectRepository(User)
     private userRepository: Repository<User>,
+    @InjectRepository(ColumnEntity)
+    private columnRepository: Repository<ColumnEntity>,
   ) {}
 
   async createForm(createFormDto: CreateFormDto, userId: string) {
@@ -32,7 +36,33 @@ export class ContributionService {
     });
 
     if (fieldDtos && fieldDtos.length > 0) {
-      const fields = fieldDtos.map((fieldDto) => this.fieldRepository.create(fieldDto));
+      const fields = await Promise.all(
+        fieldDtos.map(async (fieldDto) => {
+          const column = await this.columnRepository.findOne({
+            where: { id: fieldDto.columnId },
+          });
+
+          if (!column) {
+            throw new ConflictException(`Column with ID ${fieldDto.columnId} not found`);
+          }
+          if (fieldDto.input_type) {
+            const allowedInputTypes = getAllowedInputType(column.data_type);
+
+            const isValidInputType = allowedInputTypes.includes(fieldDto.input_type);
+
+            if (!isValidInputType) {
+              throw new BadRequestException(
+                `Input type "${fieldDto.input_type}" is not allowed for data type "${column.data_type}". ` +
+                  `Allowed types: ${allowedInputTypes.join(', ')}`,
+              );
+            }
+          }
+          const field = this.fieldRepository.create(fieldDto);
+          field.column = column;
+          return field;
+        }),
+      );
+
       const createdFields = await this.fieldRepository.save(fields);
       form.fields = createdFields;
     } else {

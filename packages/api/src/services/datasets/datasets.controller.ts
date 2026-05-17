@@ -1,34 +1,81 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { JwtAuthGuard } from 'src/shared/guards/jwt-auth.guard';
+import {
+  Controller,
+  Get,
+  Post,
+  // Put,
+  // Delete,
+  Body,
+  Param,
+  UseGuards,
+  HttpStatus,
+} from '@nestjs/common';
 import { DatasetsService } from './datasets.service';
 import { CreateDatasetDto } from './dto/create-dataset.dto';
-import { UpdateDatasetDto } from './dto/update-dataset.dto';
+import { CurrentUser } from 'src/shared/decorators/current-user.decorator';
+import type { CurrentUserType } from 'src/shared/decorators/current-user.decorator';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('datasets')
-export class DatasetsController {
-  constructor(private readonly datasetsService: DatasetsService) {}
+@ApiBearerAuth('JWT-auth')
+export class DatasetController {
+  constructor(private readonly datasetService: DatasetsService) {}
 
   @Post()
-  create(@Body() createDatasetDto: CreateDatasetDto) {
-    return this.datasetsService.create(createDatasetDto);
+  @UseGuards(JwtAuthGuard)
+  async create(
+    @Body() createDatasetDto: CreateDatasetDto,
+    @CurrentUser() currentUser: CurrentUserType,
+  ) {
+    const dataset = await this.datasetService.create(createDatasetDto, currentUser.userId);
+    return {
+      statusCode: HttpStatus.CREATED,
+      message: 'Dataset created successfully',
+      data: dataset,
+    };
   }
 
   @Get()
-  findAll() {
-    return this.datasetsService.findAll();
+  async findAll() {
+    const result = await this.datasetService.findAll();
+
+    return result;
+  }
+
+  @Get('my-datasets')
+  @UseGuards(JwtAuthGuard)
+  async findMyDatasets(@CurrentUser() currentUser: CurrentUserType) {
+    const result = await this.datasetService.findUserDatasets(currentUser.userId);
+    return result;
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.datasetsService.findOne(+id);
+  async findOne(@Param('id') id: string) {
+    const dataset = await this.datasetService.findOne(id);
+
+    return {
+      statusCode: HttpStatus.OK,
+      message: 'Dataset retrieved successfully',
+      data: dataset,
+    };
   }
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateDatasetDto: UpdateDatasetDto) {
-    return this.datasetsService.update(+id, updateDatasetDto);
-  }
+  // @Put(':id')
+  // async update(@Param('id') id: string) {}
 
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.datasetsService.remove(+id);
-  }
+  // @Delete(':id')
+  // async remove(@Param('id') id: string) {}
+
+  // @Post(':id/publish')
+  // @UseGuards(JwtAuthGuard)
+  // async publish(@Param('id') id: string) {}
+
+  // @Post(':id/archive')
+  // async archive(@Param('id') id: string) {}
+
+  // @Get('category/:categoryId')
+  // async findByCategory(@Param('categoryId') categoryId: number) {}
+
+  // @Post(':id/review')
+  // async submitForReview(@Param('id') id: string) {}
 }

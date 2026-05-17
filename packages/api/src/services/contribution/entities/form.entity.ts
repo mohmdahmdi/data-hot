@@ -1,4 +1,4 @@
-import { Column, Entity, JoinTable, ManyToMany, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { Field } from './field.entity';
 import { User } from 'src/services/users/entities/user.entity';
 
@@ -17,7 +17,6 @@ export class Form {
   @ManyToOne(() => User, (user) => user.forms)
   owner: User;
 
-  @ManyToMany(() => Field, (field) => field.forms)
-  @JoinTable()
+  @OneToMany(() => Field, (field) => field.forms)
   fields: Field[];
 }

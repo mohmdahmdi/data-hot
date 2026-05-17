@@ -11,6 +11,7 @@ import {
 import { User } from 'src/services/users/entities/user.entity';
 import { Category } from './category.entity';
 import { Version } from './version.entity';
+import { ColumnEntity } from './column.entity';
 
 export enum DatasetStatus {
   DRAFT = 'draft',
@@ -64,6 +65,9 @@ export class Dataset {
   archivedAt: Date;
 
   // Relationships
+  @OneToMany(() => ColumnEntity, (column) => column.dataset)
+  columns: ColumnEntity[];
+
   @ManyToOne(() => User)
   @JoinColumn({ name: 'creator_id' })
   creator: User;

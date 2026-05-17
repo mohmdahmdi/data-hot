@@ -1,1 +1,71 @@
-export class CreateDatasetDto {}
+// create-dataset.dto.ts
+import {
+  IsString,
+  IsOptional,
+  IsEnum,
+  IsNumber,
+  Min,
+  Max,
+  IsArray,
+  ValidateNested,
+  MinLength,
+  MaxLength,
+  IsBoolean,
+} from 'class-validator';
+import { Type } from 'class-transformer';
+import { DatasetStatus, Visibility } from '../entities/dataset.entity';
+import { DataType } from '../../../shared/enums/datasets/datasets.enum';
+
+export class CreateColumnDto {
+  @IsString()
+  @MinLength(1)
+  @MaxLength(100)
+  name: string;
+
+  @IsBoolean()
+  @IsOptional()
+  nullable?: boolean;
+
+  @IsEnum(DataType)
+  @IsOptional()
+  data_type?: DataType;
+}
+
+export class CreateDatasetDto {
+  @IsString()
+  @MinLength(1, { message: 'Title cannot be empty' })
+  @MaxLength(255, { message: 'Title cannot exceed 255 characters' })
+  title: string;
+
+  @IsString()
+  @IsOptional()
+  description?: string;
+
+  @IsNumber()
+  @IsOptional()
+  licenseId?: number;
+
+  @IsEnum(DatasetStatus)
+  @IsOptional()
+  status?: DatasetStatus;
+
+  @IsEnum(Visibility)
+  @IsOptional()
+  visibility?: Visibility;
+
+  @IsNumber()
+  @IsOptional()
+  @Min(0)
+  @Max(10)
+  averageRating?: number;
+
+  @IsNumber()
+  @IsOptional()
+  categoryId?: number;
+
+  @IsArray()
+  @IsOptional()
+  @ValidateNested({ each: true })
+  @Type(() => CreateColumnDto)
+  columns?: CreateColumnDto[];
+}

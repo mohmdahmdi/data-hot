@@ -1,6 +1,7 @@
 import { InputType } from 'src/shared/enums/contribution/contribution.enum';
-import { Column, Entity, ManyToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Form } from './form.entity';
+import { ColumnEntity } from 'src/services/datasets/entities/column.entity';
 
 @Entity('field')
 export class Field {
@@ -13,10 +14,14 @@ export class Field {
   @Column({ type: 'enum', enum: InputType, default: InputType.TEXT })
   input_type: InputType;
 
-  @Column('boolean', { default: true })
+  @Column('boolean', { default: false })
   nullable?: boolean;
 
   // relations
-  @ManyToMany(() => Form, (form) => form.fields)
-  forms: Form[];
+  @ManyToOne(() => ColumnEntity, (column) => column.fields)
+  column: ColumnEntity;
+
+  @ManyToOne(() => Form, (form) => form.fields)
+  @JoinColumn({ name: 'form_id' })
+  forms: Form;
 }

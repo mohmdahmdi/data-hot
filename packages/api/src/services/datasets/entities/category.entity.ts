@@ -39,7 +39,7 @@ export class Category {
   @JoinColumn({ name: 'parent_id' })
   parent: Category;
 
-  @OneToMany(() => Category, (category) => category.parent)
+  @OneToMany(() => Category, (category) => category.parent, { nullable: true })
   children: Category[];
 
   @OneToMany(() => Dataset, (dataset) => dataset.category)
