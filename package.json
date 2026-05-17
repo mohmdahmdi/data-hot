@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "dev:api": "yarn workspace api start:dev",
+    "debug:api": "yarn workspace api start:dev",
     "dev:web": "yarn workspace web dev",
     "dev": "concurrently \"yarn dev:api\" \"yarn dev:web\""
   },
