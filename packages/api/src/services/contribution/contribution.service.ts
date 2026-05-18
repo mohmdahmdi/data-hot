@@ -1,4 +1,9 @@
-import { BadRequestException, ConflictException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreateFormDto } from './dto/createForm.dto';
 import { CreateFieldDto } from './dto/createField.dto';
 import { Field } from './entities/field.entity';
@@ -8,6 +13,7 @@ import { Form } from './entities/form.entity';
 import { User } from '../users/entities/user.entity';
 import { ColumnEntity } from '../datasets/entities/column.entity';
 import { getAllowedInputType } from 'src/shared/helpers/allowedInputTypes';
+import { Dataset } from '../datasets/entities/dataset.entity';
 
 @Injectable()
 export class ContributionService {
@@ -20,14 +26,29 @@ export class ContributionService {
     private userRepository: Repository<User>,
     @InjectRepository(ColumnEntity)
     private columnRepository: Repository<ColumnEntity>,
+    @InjectRepository(Dataset)
+    private datasetRepository: Repository<Dataset>,
   ) {}
 
   async createForm(createFormDto: CreateFormDto, userId: string) {
-    const { fields: fieldDtos, ...formData } = createFormDto;
+    const { datasetId, fields: fieldDtos, ...formData } = createFormDto;
 
     const user = await this.userRepository.findOne({ where: { id: userId } });
     if (!user) {
       throw new ConflictException(`User with ID ${userId} not found`);
+    }
+
+    const dataset = await this.datasetRepository.findOne({
+      where: { id: datasetId },
+      relations: ['columns'],
+    });
+
+    if (!dataset) {
+      throw new NotFoundException(`Dataset with ID ${datasetId} not found`);
+    }
+
+    if (dataset.creatorId !== userId) {
+      throw new BadRequestException('You can only create forms for your own datasets');
     }
 
     const form = this.formRepository.create({

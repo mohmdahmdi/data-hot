@@ -12,6 +12,7 @@ import { User } from 'src/services/users/entities/user.entity';
 import { Category } from './category.entity';
 import { Version } from './version.entity';
 import { ColumnEntity } from './column.entity';
+import { Form } from 'src/services/contribution/entities/form.entity';
 
 export enum DatasetStatus {
   DRAFT = 'draft',
@@ -78,4 +79,7 @@ export class Dataset {
 
   @OneToMany(() => Version, (version) => version.dataset)
   versions: Version[];
+
+  @OneToMany(() => Form, (form) => form.dataset)
+  forms: Form[];
 }

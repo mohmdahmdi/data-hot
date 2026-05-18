@@ -3,6 +3,7 @@ import {
   IsArray,
   IsOptional,
   IsString,
+  IsUUID,
   MaxLength,
   MinLength,
   ValidateNested,
@@ -18,6 +19,9 @@ export class CreateFormDto {
   @IsString()
   @IsOptional()
   description?: string;
+
+  @IsUUID()
+  datasetId: string;
 
   @IsOptional()
   @IsArray()
