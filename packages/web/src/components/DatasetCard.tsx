@@ -1,6 +1,6 @@
 import { MyDataset } from '@/types/datasets';
 import React from 'react';
-import { FaCalendar, FaDatabase, FaStar, FaTag, FaUser } from 'react-icons/fa';
+import { FaCalendar, FaDatabase, FaStar, FaTag } from 'react-icons/fa';
 import clsx from 'clsx';
 
 const DatasetCard = ({ dataset }: { dataset: MyDataset }) => {
@@ -19,7 +19,7 @@ const DatasetCard = ({ dataset }: { dataset: MyDataset }) => {
     }
   };
   return (
-    <div className="border border-neutral-600 rounded-lg p-4 hover:shadow-md transition-all duration-500 bg-neutral-800">
+    <div className="border border-neutral-600 rounded-lg p-4 hover:shadow-md transition-all duration-200 bg-neutral-800 hover:border-primary-500/50 hover:cursor-pointer">
       <div className="flex justify-between">
         <div>
           <div className="flex items-center gap-x-2">
