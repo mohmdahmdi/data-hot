@@ -111,7 +111,7 @@ export class DatasetsService {
   async findUserDatasets(userId: string): Promise<{ data: Dataset[]; total: number }> {
     const [data, total] = await this.datasetRepository.findAndCount({
       where: { creatorId: userId },
-      relations: ['columns', 'category'],
+      relations: ['columns', 'category', 'versions'],
       order: { createdAt: 'DESC' },
     });
 
