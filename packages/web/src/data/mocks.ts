@@ -1,0 +1,78 @@
+export const getDatasetsData = {
+  data: [
+    {
+      id: '1c7639b9-6f36-438f-b7fa-9b87934fe6e3',
+      creatorId: 'b236bcd6-c564-4d4f-877d-e4015c09925c',
+      title: 'Global Temperature Dataset 2025',
+      description:
+        'Annual global temperature readings from 1900 to 2025, collected from 500+ weather stations worldwide',
+      licenseId: 5,
+      status: 'draft',
+      visibility: 'public',
+      averageRating: '4.50',
+      createdAt: '2026-05-17T11:59:33.769Z',
+      updatedAt: '2026-05-17T11:59:33.769Z',
+      publishedAt: null,
+      archivedAt: null,
+      columns: [
+        {
+          id: '79f14751-954a-46c3-b16f-c9a707b9f08a',
+          name: 'year',
+          nullable: false,
+          data_type: 'int',
+        },
+        {
+          id: '2a72cb59-6038-41be-b2d5-fbd30091942c',
+          name: 'country',
+          nullable: false,
+          data_type: 'string',
+        },
+        {
+          id: 'c8e37f4f-e9d1-4095-8b56-322658a4dd10',
+          name: 'temperature_celsius',
+          nullable: true,
+          data_type: 'float',
+        },
+        {
+          id: '8acf4d15-2b1e-47dd-b4d2-4143b0879ed5',
+          name: 'temperature_fahrenheit',
+          nullable: true,
+          data_type: 'float',
+        },
+        {
+          id: '4415a8d5-23f1-4936-a2f0-42fd288d415c',
+          name: 'is_verified',
+          nullable: false,
+          data_type: 'boolean',
+        },
+        {
+          id: 'd65351b0-e25d-42b1-b37a-3f1cd8b03cd8',
+          name: 'notes',
+          nullable: true,
+          data_type: 'text',
+        },
+      ],
+      category: null,
+      versions: [],
+    },
+    {
+      id: '5544c793-3a77-451e-b596-16e5223f080c',
+      creatorId: 'b236bcd6-c564-4d4f-877d-e4015c09925c',
+      title: 'Global Temperature Dataset 2026',
+      description:
+        'Annual global temperature readings from 1900 to 2024, collected from 500+ weather stations worldwide',
+      licenseId: 5,
+      status: 'draft',
+      visibility: 'public',
+      averageRating: '4.50',
+      createdAt: '2026-05-17T11:56:02.655Z',
+      updatedAt: '2026-05-17T11:56:02.655Z',
+      publishedAt: null,
+      archivedAt: null,
+      columns: [],
+      category: null,
+      versions: [],
+    },
+  ],
+  total: 2,
+};

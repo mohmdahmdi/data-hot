@@ -1,36 +1,16 @@
 import type { Metadata } from 'next';
-import { Roboto, Geist_Mono } from 'next/font/google';
-import localFont from 'next/font/local';
+import { Roboto_Condensed  } from 'next/font/google';
 import './globals.css';
 import ReactQueryProvider from '../providers/ReactQueryProvider';
 import Navbar from '../components/Navbar';
 import UiContextProvider from '@/components/UiContextProvider';
 
-const roboto = Roboto({
-  variable: '--font-roboto',
+const robotoCondensed = Roboto_Condensed({
+  variable: '--font-roboto-condensed',
   subsets: ['latin'],
+  weight: ['300', '400', '700'],
+  display: 'swap',
 });
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
-
-// const vazir = localFont({
-//   variable: "--font-vazir",
-//   src: [
-//     {
-//       path: "../fonts/Vazirmatn-Regular.woff2",
-//       weight: "400",
-//       style: "normal",
-//     },
-//     {
-//       path: "../fonts/Vazirmatn-Bold.woff2",
-//       weight: "700",
-//       style: "normal",
-//     },
-//   ],
-// });
 
 export const metadata: Metadata = {
   title: 'Create Next App',
@@ -44,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistMono.variable} ${roboto.variable} antialiased flex flex-col items-center`}>
+      <body className={`${robotoCondensed.variable} antialiased flex flex-col items-center`}>
         <ReactQueryProvider>
           <Navbar />
           <UiContextProvider>{children}</UiContextProvider>

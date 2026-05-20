@@ -18,6 +18,9 @@
 //   TopBusinesses,
 // } from "./api";
 
+import { getDatasetsData } from '@/data/mocks';
+import { MyDatasets } from '@/types/datasets';
+
 // export async function getServiceCategories(
 //   limit: number
 // ): Promise<ServiceCategory[]> {
@@ -25,6 +28,11 @@
 //     setTimeout(() => resolve(getPopularServiceCategories_data), 300);
 //   });
 // }
+export async function getDatasets(): Promise<MyDatasets> {
+  return new Promise((resolve) => {
+    setTimeout(() => resolve(getDatasetsData), 500);
+  });
+}
 
 // export async function getMapLocations(): Promise<Location[]> {
 //   return new Promise((resolve) => {

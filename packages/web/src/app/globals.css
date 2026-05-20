@@ -4,15 +4,12 @@
   --background: #ffffff;
   --foreground: #171717;
   direction: ltr;
-  font-family: sans-serif;
   font-weight: 300;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 
   @keyframes marquee {
     0% {
@@ -117,6 +114,8 @@
   --screen-max-md: (max-width: 767px);
   --screen-max-xl: (max-width: 1279px);
   --screen-max-2xl: (max-width: 1535px);
+
+  --font-roboto: 'Roboto Condensed', 'Vazirmatn', sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -128,6 +127,7 @@
 
 body {
   @apply bg-background text-white;
+  font-family: var(--font-roboto);
 }
 
 .main {

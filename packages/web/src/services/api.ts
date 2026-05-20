@@ -1,7 +1,7 @@
-// import instance, { API_URL } from "@/lib/AxiosConfig";
-// import { headers } from "../lib/AxiosConfig";
-// import { LocationPopupData } from "@/components/Map/bunsinessMarker";
-// import { Business } from "@/types/types";
+import { getDatasetsData } from '@/data/mocks';
+import { API_URL } from '@/lib/AxiosConfig';
+import { authFetch } from '@/lib/fetchWrapper';
+import { MyDatasets } from '@/types/datasets';
 
 // export type credential = {
 //   full_name: string;
@@ -13,6 +13,13 @@
 //   profile_picture?: string;
 //   bio?: string;
 // };
+
+export async function getDatasets() {
+  const res = await authFetch(API_URL + `/datasets/my-datasets`, {
+    cache: 'no-store',
+  });
+  return res.json() as Promise<MyDatasets>;
+}
 
 // export async function register(credential: credential) {
 //   const { data }: { data: { user: credential; access_token: string } } =
