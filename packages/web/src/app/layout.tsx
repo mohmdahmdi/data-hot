@@ -4,7 +4,7 @@ import localFont from 'next/font/local';
 import './globals.css';
 import ReactQueryProvider from '../providers/ReactQueryProvider';
 import Navbar from '../components/Navbar';
-import Footer from '@/components/Footer';
+import UiContextProvider from '@/components/UiContextProvider';
 
 const roboto = Roboto({
   variable: '--font-roboto',
@@ -44,10 +44,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistMono.variable} ${roboto.variable} antialiased`}>
+      <body className={`${geistMono.variable} ${roboto.variable} antialiased flex flex-col items-center`}>
         <ReactQueryProvider>
           <Navbar />
-          <div className="h-[700vh] pt-20">{children}</div>
+          <UiContextProvider>{children}</UiContextProvider>
           {/* <Footer /> */}
         </ReactQueryProvider>
       </body>

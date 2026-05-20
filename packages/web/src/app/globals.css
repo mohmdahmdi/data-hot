@@ -1,21 +1,10 @@
 @import 'tailwindcss';
 
-@font-face {
-  font-family: 'Vazirmatn';
-  src:
-    url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Round-Dots/fonts/webfonts/Vazirmatn-RD[wght].woff2')
-      format('woff2 supports variations'),
-    url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Round-Dots/fonts/webfonts/Vazirmatn-RD[wght].woff2')
-      format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  direction: rtl;
-  font-family: Vazirmatn, Courier, monospace;
+  direction: ltr;
+  font-family: sans-serif;
   font-weight: 300;
 }
 
@@ -138,7 +127,7 @@
 }
 
 body {
-  @apply bg-gradient-hero text-white;
+  @apply bg-background text-white;
 }
 
 .main {
@@ -146,7 +135,7 @@ body {
 }
 
 .container {
-  @apply pt-4 px-6 max-w-420 flex flex-col;
+  @apply pt-20 px-6 max-w-420 flex flex-col;
 }
 
 .animate-marquee:hover {

@@ -1,4 +1,3 @@
-// components/Navbar.tsx
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -46,15 +45,6 @@ const Navbar = () => {
           <div className="hidden md:flex space-x-8">
             <Link href="/dataset" className="">
               Datasets
-            </Link>
-            <Link href="/about" className="">
-              About
-            </Link>
-            <Link href="/services" className="">
-              Services
-            </Link>
-            <Link href="/contact" className="">
-              Contact
             </Link>
           </div>
           <div className="text-xl font-bold">
