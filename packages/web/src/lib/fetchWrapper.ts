@@ -1,23 +1,43 @@
+// services/serverFetch.ts
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 import { API_URL } from './AxiosConfig';
 
-export async function authFetch(url: string, options: RequestInit = {}) {
-  const token =
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiMjM2YmNkNi1jNTY0LTRkNGYtODc3ZC1lNDAxNWMwOTkyNWMiLCJlbWFpbCI6Im1vaGFtbWFkLnByMjg1QGdtYWlsLmNvbSIsInVzZXJuYW1lIjoibW9oYW1hZCIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3OTI3OTYzOSwiZXhwIjoxNzc5MjgzMjM5fQ.6cNH2KhTccxqLLob5KzRSXB067B_Z40XzrFbNVJVKPo';
-
-  const headers = {
-    'Content-Type': 'application/json',
-    ...{ Authorization: `Bearer ${token}` },
-    ...options.headers,
-  };
-
-  const response = await fetch(url, {
+export async function serverFetch(
+  url: string,
+  options: RequestInit = {}
+): Promise<Response> {
+  const cookieStore = await cookies();
+  const accessToken = cookieStore.get('accessToken')?.value;
+  
+  if (!accessToken) {
+    redirect('/login');
+  }
+  
+  const headers = new Headers(options.headers);
+  
+  if (!headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
+  
+  headers.set('Cookie', `accessToken=${accessToken}`);
+  
+  const response = await fetch(`${API_URL}${url}`, {
     ...options,
     headers,
   });
-
-  // Handle token expiration globally
+  
   if (response.status === 401) {
+    redirect('/login');
   }
-
+  
   return response;
+}
+
+export async function serverFetchJson<T>(
+  url: string,
+  options: RequestInit = {}
+): Promise<T> {
+  const response = await serverFetch(url, options);
+  return response.json();
 }

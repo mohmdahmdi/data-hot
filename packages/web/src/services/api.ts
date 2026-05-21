@@ -1,6 +1,6 @@
 import { getDatasetsData } from '@/data/mocks';
 import { API_URL } from '@/lib/AxiosConfig';
-import { authFetch } from '@/lib/fetchWrapper';
+import { serverFetch } from '@/lib/fetchWrapper';
 import { MyDatasets } from '@/types/datasets';
 
 // export type credential = {
@@ -15,7 +15,7 @@ import { MyDatasets } from '@/types/datasets';
 // };
 
 export async function getDatasets() {
-  const res = await authFetch(API_URL + `/datasets/my-datasets`, {
+  const res = await serverFetch(`/datasets/my-datasets`, {
     cache: 'no-store',
   });
   return res.json() as Promise<MyDatasets>;

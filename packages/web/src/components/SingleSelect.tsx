@@ -63,14 +63,10 @@ export function SingleSelect({
   };
 
   return (
-    <div
-      ref={containerRef}
-      className={clsx('transition-all ease-in-out duration-300', className)}
-    >
+    <div ref={containerRef} className={clsx('transition-all ease-in-out duration-300', className)}>
       {label && <label className="block text-sm font-medium text-neutral-100 mb-1">{label}</label>}
 
-      <div className="relative
-      ">
+      <div className="relative">
         <button
           type="button"
           onClick={() => !disabled && setIsOpen(!isOpen)}
