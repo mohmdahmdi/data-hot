@@ -42,7 +42,7 @@ const Button = ({
 }: ButtonProps) => {
   return (
     <button
-      className={`flex items-center gap-x-2 transition-colors duration-300 w-fit px-3 py-1 rounded cursor-pointer
+      className={`flex justify-center items-center gap-x-2 transition-colors duration-300 w-fit px-3 py-1 rounded cursor-pointer
                 ${clsx(underlined && !disabled && 'underline', disabled ? 'cursor-default pointer-events-none' + DisabledStyle[style] : ButtonStyled[style], className)}`}
     >
       {children}

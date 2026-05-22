@@ -6,11 +6,14 @@ import clsx from 'clsx';
 
 const UiContextProvider = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname();
-  const isRoot = pathname === '/';
+  const grPages = ['/', '/auth'];
+  const isGradient = grPages.includes(pathname);
 
   return (
     <>
-      <main className={`pt-20 ${clsx(isRoot && 'bg-gradient-hero w-full', !isRoot && 'pt-20')}`}>
+      <main
+        className={`${clsx(isGradient && 'bg-gradient-hero w-full', !isGradient && 'pt-20')}`}
+      >
         {children}
       </main>
     </>

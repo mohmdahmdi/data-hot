@@ -35,6 +35,10 @@
   background: var(--color-gradient-secondary);
 }
 
+@utility bg-gradient-neutral {
+  background: var(--color-gradient-neutral);
+}
+
 @utility bg-gradient-mixed {
   background: var(--color-gradient-mixed);
 }
@@ -92,6 +96,11 @@
     100deg,
     var(--color-neutral-700) 0%,
     var(--color-primary-900) 90%
+  );
+  --color-gradient-neutral: linear-gradient(
+    10deg,
+    var(--color-neutral-900) 0%,
+    var(--color-primary-900) 200%
   );
 
   --color-background: #1e272e;
