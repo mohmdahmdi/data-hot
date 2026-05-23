@@ -95,12 +95,12 @@
   --color-gradient-hero: linear-gradient(
     100deg,
     var(--color-neutral-700) 0%,
-    var(--color-primary-900) 90%
+    var(--color-primary-900) 190%
   );
   --color-gradient-neutral: linear-gradient(
-    10deg,
-    var(--color-neutral-900) 0%,
-    var(--color-primary-900) 200%
+    180deg,
+    var(--color-neutral-700) 0%,
+    var(--color-primary-900) 400%
   );
 
   --color-background: #1e272e;
