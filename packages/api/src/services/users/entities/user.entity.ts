@@ -7,6 +7,7 @@ import {
   UpdateDateColumn,
   DeleteDateColumn,
   OneToMany,
+  ManyToMany,
 } from 'typeorm';
 import { Exclude } from 'class-transformer';
 import { IsEmail } from 'class-validator';
@@ -57,6 +58,9 @@ export class User {
   // Relationships
   @OneToMany(() => Dataset, (dataset) => dataset.creator)
   datasets: Dataset[];
+
+  @ManyToMany(() => Dataset, (dataset) => dataset.accessibleUsers, { nullable: true })
+  accessibleDatasets: Dataset[] | null;
 
   @OneToMany(() => Form, (form) => form.owner)
   forms: Form[];

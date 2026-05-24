@@ -11,6 +11,7 @@ import {
   MinLength,
   MaxLength,
   IsBoolean,
+  IsUUID,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { DatasetStatus, Visibility } from '../entities/dataset.entity';
@@ -65,7 +66,16 @@ export class CreateDatasetDto {
 
   @IsArray()
   @IsOptional()
+  accessibleUsers?: string[];
+
+  @IsArray()
+  @IsOptional()
   @ValidateNested({ each: true })
   @Type(() => CreateColumnDto)
   columns?: CreateColumnDto[];
+
+  @IsArray()
+  @IsOptional()
+  @IsUUID('4', { each: true })
+  accessibleUserIds?: string[];
 }

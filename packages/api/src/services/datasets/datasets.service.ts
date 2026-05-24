@@ -8,7 +8,7 @@ import { CreateDatasetDto } from './dto/create-dataset.dto';
 // import { UpdateDatasetDto } from './dto/update-dataset.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Dataset, DatasetStatus, Visibility } from './entities/dataset.entity';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { User } from '../users/entities/user.entity';
 import { Category } from './entities/category.entity';
 import { ColumnEntity } from './entities/column.entity';
@@ -27,7 +27,7 @@ export class DatasetsService {
     private categoryRepository: Repository<Category>,
   ) {}
   async create(createDatasetDto: CreateDatasetDto, userId: string): Promise<Dataset> {
-    const { columns: columnDtos, categoryId, ...datasetData } = createDatasetDto;
+    const { columns: columnDtos, categoryId, accessibleUserIds, ...datasetData } = createDatasetDto;
 
     const user = await this.userRepository.findOne({ where: { id: userId } });
     if (!user) {
@@ -54,15 +54,26 @@ export class DatasetsService {
     }
 
     const dataset = this.datasetRepository.create({
-      ...datasetData,
-      creatorId: userId,
-      creator: user,
-      category: category || undefined,
+      title: datasetData.title,
+      description: datasetData.description,
+      licenseId: datasetData.licenseId,
       status: datasetData.status || DatasetStatus.DRAFT,
       visibility: datasetData.visibility || Visibility.PUBLIC,
+      averageRating: datasetData.averageRating || 0,
+      creatorId: userId,
+      accessibleUserIds: accessibleUserIds || [],
+      category: category || undefined,
     });
 
     const savedDataset = await this.datasetRepository.save(dataset);
+
+    if (accessibleUserIds && accessibleUserIds.length > 0) {
+      const accessibleUsers = await this.userRepository.findBy({
+        id: In(accessibleUserIds),
+      });
+      savedDataset.accessibleUsers = accessibleUsers;
+      await this.datasetRepository.save(savedDataset);
+    }
 
     if (columnDtos && columnDtos.length > 0) {
       if (columnDtos.length > 50) {
@@ -78,13 +89,12 @@ export class DatasetsService {
           throw new BadRequestException('Column name cannot exceed 100 characters');
         }
 
-        const column = this.columnRepository.create({
-          ...columnDto,
-          dataset: savedDataset,
+        return this.columnRepository.create({
+          name: columnDto.name,
           data_type: columnDto.data_type || DataType.STRING,
+          nullable: columnDto.nullable ?? true,
+          dataset: savedDataset,
         });
-
-        return column;
       });
 
       const columnNames = columns.map((c) => c.name);
@@ -95,11 +105,10 @@ export class DatasetsService {
 
       const savedColumns = await this.columnRepository.save(columns);
       savedDataset.columns = savedColumns;
-    } else {
-      savedDataset.columns = [];
+      await this.datasetRepository.save(savedDataset);
     }
 
-    return await this.findOne(savedDataset.id);
+    return this.findOne(savedDataset.id);
   }
   async findAll(): Promise<Dataset[]> {
     const dataset = await this.datasetRepository.find({
@@ -137,5 +146,35 @@ export class DatasetsService {
 
   remove(id: number) {
     return `This action removes a #${id} dataset`;
+  }
+
+  async removeAccessibleUsers(datasetId: string, userIds: string[]): Promise<Dataset> {
+    const dataset = await this.datasetRepository.findOne({
+      where: { id: datasetId },
+      relations: ['accessibleUsers'],
+    });
+
+    if (!dataset) {
+      throw new NotFoundException(`Dataset with ID ${datasetId} not found`);
+    }
+
+    dataset.accessibleUsers = dataset.accessibleUsers.filter((user) => !userIds.includes(user.id));
+    dataset.accessibleUserIds = dataset.accessibleUsers.map((u) => u.id);
+
+    return this.datasetRepository.save(dataset);
+  }
+
+  async findAccessibleByUser(userId: string): Promise<Dataset[]> {
+    return this.datasetRepository
+      .createQueryBuilder('dataset')
+      .leftJoinAndSelect('dataset.creator', 'creator')
+      .leftJoinAndSelect('dataset.accessibleUsers', 'accessibleUser')
+      .where('dataset.visibility = :public', { public: Visibility.PUBLIC })
+      .orWhere('dataset.creatorId = :userId', { userId })
+      .orWhere('dataset.visibility = :protected AND accessibleUser.id = :userId', {
+        protected: Visibility.PROTECTED,
+        userId,
+      })
+      .getMany();
   }
 }

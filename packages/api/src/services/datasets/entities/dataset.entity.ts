@@ -7,6 +7,8 @@ import {
   ManyToOne,
   OneToMany,
   JoinColumn,
+  ManyToMany,
+  JoinTable,
 } from 'typeorm';
 import { User } from 'src/services/users/entities/user.entity';
 import { Category } from './category.entity';
@@ -24,6 +26,7 @@ export enum DatasetStatus {
 export enum Visibility {
   PUBLIC = 'public',
   PRIVATE = 'private',
+  PROTECTED = 'protected',
   UNLISTED = 'unlisted',
 }
 
@@ -72,6 +75,17 @@ export class Dataset {
   @ManyToOne(() => User)
   @JoinColumn({ name: 'creator_id' })
   creator: User;
+
+  @Column({ type: 'simple-array', nullable: true })
+  accessibleUserIds: string[];
+
+  @ManyToMany(() => User, (user) => user.accessibleDatasets)
+  @JoinTable({
+    name: 'dataset_accessible_users',
+    joinColumn: { name: 'dataset_id', referencedColumnName: 'id' },
+    inverseJoinColumn: { name: 'user_id', referencedColumnName: 'id' },
+  })
+  accessibleUsers: User[];
 
   @ManyToOne(() => Category)
   @JoinColumn({ name: 'category_id' })
