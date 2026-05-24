@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { PageTitle } from '@/components/PageTitle';
 import { MultiStepForm } from '@/components/MultiStepForm';
 import TextInput from '@/components/TextInput';
@@ -8,8 +8,11 @@ import { SingleSelect } from '../../../components/SingleSelect';
 import TextArea from '@/components/TextArea';
 import Button from '@/components/Button';
 import { SchemaTable } from '@/components/SchemaTable';
+import { MultiSelect } from '@/components/MultiSelect';
 
 const Page = () => {
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+
   const GeneralInfo = (
     <div className="grid grid-cols-2 gap-x-4">
       <TextInput
@@ -63,15 +66,21 @@ const Page = () => {
           { value: 'text', label: 'Text me how to this perfectly' },
         ]}
       />
-      <SingleSelect
-        label="Type"
-        value={''}
-        onChange={() => {}}
-        placeholder="Select type"
+      <MultiSelect
+        label="Categories"
+        value={selectedCategories}
+        onChange={setSelectedCategories}
+        placeholder="Select categories..."
         options={[
-          { value: 'image', label: 'Image' },
-          { value: 'text', label: 'Text me how to this perfectly' },
+          { value: 'economy', label: 'Economy' },
+          { value: 'health', label: 'Health' },
+          { value: 'traffic', label: 'Traffic' },
+          { value: 'weather', label: 'Weather' },
+          { value: 'sports', label: 'Sports' },
+          { value: 'technology', label: 'Technology' },
         ]}
+        search={true}
+        maxSelections={5}
       />
     </div>
   );
@@ -114,7 +123,7 @@ const Page = () => {
         ]}
         showIcons={true}
       />
-      <Button style="primary" className='mt-2 mb-10' onClick={() => {}}>
+      <Button style="primary" className="mt-2 mb-10" onClick={() => {}}>
         Create dataset
       </Button>
     </section>

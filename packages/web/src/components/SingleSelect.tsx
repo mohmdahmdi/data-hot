@@ -73,10 +73,11 @@ export function SingleSelect({
           disabled={disabled}
           className={clsx(
             'w-full flex items-center justify-between gap-2 px-3 py-1 rounded border',
-            'bg-neutral-700 text-right hover:bg-neutral-600/50',
+            'bg-neutral-900/50 text-right hover:bg-neutral-800/50',
             'focus:outline-none',
             disabled && 'bg-neutral-100 cursor-not-allowed text-neutral-400',
-            error ? 'border-red-500' : 'border-neutral-400',
+            error ? 'border-red-500' : 'border-neutral-600',
+            isOpen && 'border-primary-500/50',
           )}
         >
           <span
@@ -139,7 +140,9 @@ export function SingleSelect({
                       {option.icon}
                       <span>{option.label}</span>
                     </div>
-                    {value === option.value && <FaCheck className="w-4 h-4 text-primary-500 ml-2" />}
+                    {value === option.value && (
+                      <FaCheck className="w-4 h-4 text-primary-500 ml-2" />
+                    )}
                   </button>
                 ))
               )}

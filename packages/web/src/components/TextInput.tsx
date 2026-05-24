@@ -37,7 +37,7 @@ const TextInput = (props: Props) => {
         onChange={props.onChange}
         required={props.required}
         placeholder={props.dynamicLabel ? ' ' : props.placeholder}
-        className="w-full px-4 py-2 rounded-lg border border-neutral-600 bg-neutral-900/50 text-white placeholder-neutral-400 focus:outline-none focus:border-primary-500"
+        className="w-full px-4 py-1 rounded-lg border border-neutral-600 bg-neutral-900/50 text-white placeholder-neutral-400 focus:outline-none focus:border-primary-500/50"
       />
     </div>
   );
