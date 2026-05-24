@@ -1,90 +1,87 @@
-import cookieManager from "@/utils/cookieManager";
-import localStorageManager from "@/utils/localStorageManager";
-import axios, {
-  AxiosError,
-  AxiosInstance,
-  InternalAxiosRequestConfig,
-} from "axios";
+import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from 'axios';
 
-export const API_URL = process.env.REACT_APP_API_URL || "http://localhost:3003";
-export const headers = {
-  "Content-type": "application/json",
-};
+export const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:3003';
 
-const instance: AxiosInstance = axios.create({
-  baseURL: API_URL,
-  headers,
-  timeout: 10000,
-});
-
-const getToken = (): string | null => {
-  if (
-    process.env.NODE_ENV === "development" &&
-    process.env.REACT_APP_DEVELOPMENT_TOKEN
-  ) {
-    return process.env.REACT_APP_DEVELOPMENT_TOKEN;
-  }
-  return cookieManager.get("authToken") || localStorageManager.get("authToken");
-};
-
-const applyRequestInterceptor = (instance: AxiosInstance) => {
-  instance.interceptors.request.use(
-    (config: InternalAxiosRequestConfig) => {
-      // Skip auth for auth endpoints
-      if (config.url?.includes("/auth/")) {
-        return config;
-      }
-
-      const token = getToken();
-      if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-      }
-      return config;
-    },
-    (error: AxiosError) => {
-      return Promise.reject(error);
-    }
-  );
-};
-
-interface ApiError {
-  message: string;
-  statusCode: number;
-  errors?: Record<string, string[]>;
+// Type for retry tracking
+interface RetryableRequest extends InternalAxiosRequestConfig {
+  _retry?: boolean;
 }
 
-const applyResponseInterceptor = (instance: AxiosInstance) => {
-  instance.interceptors.response.use(
-    (response) => response,
-    (error: AxiosError) => {
-      const status = error.response?.status;
-      const data = error.response?.data as ApiError;
+// Create axios instance
+export const axiosClient: AxiosInstance = axios.create({
+  baseURL: API_URL,
+  timeout: 30000,
+  withCredentials: true, 
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
 
-      switch (status) {
-        case 401:
-          cookieManager.remove("authToken");
-          localStorageManager.remove("authToken");
-          if (typeof window !== "undefined") {
-            window.location.href = "/login";
-          }
-          break;
+// Flag to prevent multiple refresh requests
+let isRefreshing = false;
+let failedQueue: Array<{
+  resolve: (value: unknown) => void;
+  reject: (reason?: unknown) => void;
+}> = [];
 
-        case 400:
-        case 403:
-        case 500:
-          console.error(`Error ${status}:`, data?.message || error.message);
-          break;
-
-        default:
-          console.error("Request failed:", error.message);
-      }
-
-      return Promise.reject(error);
+// Process queued requests
+const processQueue = (error: Error | null) => {
+  failedQueue.forEach((promise) => {
+    if (error) {
+      promise.reject(error);
+    } else {
+      promise.resolve(null);
     }
-  );
+  });
+  failedQueue = [];
 };
 
-applyRequestInterceptor(instance);
-applyResponseInterceptor(instance);
+//  Response interceptor for token refresh
+axiosClient.interceptors.response.use(
+  (response) => response,
+  async (error: AxiosError) => {
+    const originalRequest = error.config as RetryableRequest;
 
-export default instance;
+    // If not 401 or already retried, reject
+    if (error.response?.status !== 401 || originalRequest._retry) {
+      return Promise.reject(error);
+    }
+
+    // If already refreshing, queue this request
+    if (isRefreshing) {
+      return new Promise((resolve, reject) => {
+        failedQueue.push({ resolve, reject });
+      })
+        .then(() => axiosClient(originalRequest))
+        .catch((err) => Promise.reject(err));
+    }
+
+    originalRequest._retry = true;
+    isRefreshing = true;
+
+    try {
+      // Call refresh endpoint
+      await axiosClient.post('/auth/refresh');
+      
+      // Process queued requests
+      processQueue(null);
+      
+      // Retry original request
+      return axiosClient(originalRequest);
+    } catch (refreshError) {
+      // Refresh failed - redirect to login
+      processQueue(refreshError as Error);
+      
+      // Clear any stored user data
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem('user');
+        sessionStorage.removeItem('accessToken');
+        window.location.href = '/login';
+      }
+      
+      return Promise.reject(refreshError);
+    } finally {
+      isRefreshing = false;
+    }
+  }
+);
