@@ -64,7 +64,7 @@ export function SingleSelect({
 
   return (
     <div ref={containerRef} className={clsx('transition-all ease-in-out duration-300', className)}>
-      {label && <label className="block text-sm font-medium text-neutral-100 mb-1">{label}</label>}
+      {label && <label className="block text-sm font-medium text-neutral-300 mb-1">{label}</label>}
 
       <div className="relative">
         <button
@@ -91,7 +91,7 @@ export function SingleSelect({
                 <span className="truncate">{selectedOption.label}</span>
               </div>
             ) : (
-              <span className="truncate block">{placeholder}</span>
+              <span className="truncate block text-left">{placeholder}</span>
             )}
           </span>
           <FaChevronDown
@@ -139,7 +139,7 @@ export function SingleSelect({
                       {option.icon}
                       <span>{option.label}</span>
                     </div>
-                    {value === option.value && <FaCheck className="w-4 h-4 text-primary-500" />}
+                    {value === option.value && <FaCheck className="w-4 h-4 text-primary-500 ml-2" />}
                   </button>
                 ))
               )}

@@ -9,6 +9,7 @@ type Props = {
   placeholder?: string | undefined;
   type?: string;
   dynamicLabel?: boolean;
+  className?: string;
 };
 
 const TextInput = (props: Props) => {
@@ -22,7 +23,9 @@ const TextInput = (props: Props) => {
           props.dynamicLabel && 'absolute',
           props.dynamicLabel && !props.value && '-translate-y-1/2 top-1/2 left-4',
           props.value &&
+            props.dynamicLabel &&
             '-translate-y-1/2 left-4 bg-primary-600/10 text-white px-2 rounded-full backdrop-blur-3xl',
+          props.className,
         )}
       >
         {props.label}

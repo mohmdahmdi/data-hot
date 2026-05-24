@@ -1,7 +1,6 @@
-// components/ui/vertical-steps.tsx
 'use client';
 
-import { ReactNode, useRef, useEffect, useState } from 'react';
+import { ReactNode, useRef, useEffect, useState, useLayoutEffect } from 'react';
 import clsx from 'clsx';
 import { FaCheck } from 'react-icons/fa';
 
@@ -19,7 +18,7 @@ interface VerticalStepsProps {
   showIcons?: boolean;
 }
 
-export function VerticalSteps({
+export function MultiStepForm({
   steps,
   showLines = true,
   showNumbers = true,
@@ -27,11 +26,6 @@ export function VerticalSteps({
 }: VerticalStepsProps) {
   const [heights, setHeights] = useState<number[]>([]);
   const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  useEffect(() => {
-    const newHeights = contentRefs.current.map((ref) => ref?.offsetHeight || 60);
-    setHeights(newHeights);
-  }, [steps]);
 
   return (
     <div className="w-full mt-2">
@@ -44,7 +38,7 @@ export function VerticalSteps({
                 step.status === 'completed' && 'bg-primary-500 text-white',
                 step.status === 'current' &&
                   'bg-primary-500/50 text-white border border-primary-500',
-                (!step.status || step.status === 'pending') && 'bg-neutral-700 text-neutral-400',
+                (!step.status || step.status === 'pending') && 'bg-neutral-500 border border-neutral-400 text-neutral-200',
               )}
             >
               {showIcons && step.status === 'completed' ? (
@@ -57,10 +51,7 @@ export function VerticalSteps({
             </div>
 
             {showLines && index < steps.length - 1 && (
-              <div
-                className="w-0.5 bg-neutral-600 mt-2"
-                style={{ height: heights[index] || 60 }}
-              />
+              <div className="absolute left-4 top-8 bottom-0 w-0.5 bg-neutral-600" />
             )}
           </div>
 
@@ -75,15 +66,13 @@ export function VerticalSteps({
                 'text-base font-medium',
                 step.status === 'completed' && 'text-primary-400',
                 step.status === 'current' && 'text-white',
-                (!step.status || step.status === 'pending') && 'text-neutral-500',
+                (!step.status || step.status === 'pending') && 'text-neutral-100',
               )}
             >
               {step.title}
             </h3>
 
-            {step.description && (
-              <p className="text-sm text-neutral-400 mt-1">{step.description}</p>
-            )}
+            {step.description && <p className="text-sm text-neutral-200">{step.description}</p>}
 
             {step.content && <div className="mt-3">{step.content}</div>}
           </div>

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { API_URL } from '@/lib/AxiosConfig';
+import { API_URL, axiosClient } from '@/lib/AxiosConfig';
 import clsx from 'clsx';
 import { FaFire } from 'react-icons/fa';
 import TextInput from '../../components/TextInput';
@@ -37,21 +37,19 @@ export default function LoginPage() {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ email: loginData.email, password: loginData.password }),
+      await axiosClient.post('/auth/login', {
+        email: loginData.email,
+        password: loginData.password,
       });
 
-      if (response.ok) {
-        router.push('/dataset');
+      router.push('/dataset');
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (err: any) {
+      if (err.response?.data?.message) {
+        setError(err.response.data.message);
       } else {
-        const data = await response.json();
-        setError(data.message || 'Invalid email or password');
+        setError('Invalid email or password');
       }
-    } catch (err) {
-      setError('Something went wrong. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -62,25 +60,22 @@ export default function LoginPage() {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/auth/register`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          email: registerData.email,
-          username: registerData.username,
-          password: registerData.password,
-        }),
+      await axiosClient.post('/auth/register', {
+        email: registerData.email,
+        username: registerData.username,
+        password: registerData.password,
       });
 
-      if (response.ok) {
-        router.push('/dataset');
+      router.push('/dataset');
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (err: any) {
+      if (err.response?.status === 409) {
+        setError('User with this email already exists');
+      } else if (err.response?.data?.message) {
+        setError(err.response.data.message);
       } else {
-        const data = await response.json();
-        setError(data.message || 'Invalid email or password');
+        setError('Registration failed. Please try again.');
       }
-    } catch (err) {
-      setError('Something went wrong. Please try again.');
     } finally {
       setIsLoading(false);
     }

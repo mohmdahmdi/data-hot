@@ -50,7 +50,7 @@ export default function DatasetFilters({ search, type, sort }: Props) {
         placeholder="Select type"
         options={[
           { value: 'image', label: 'Image' },
-          { value: 'text', label: 'Text' },
+          { value: 'text', label: 'Text me how to this perfectly' },
         ]}
       />
 
@@ -65,7 +65,7 @@ export default function DatasetFilters({ search, type, sort }: Props) {
         ]}
       />
       <Button
-        onClick={() => {}}
+        onClick={() => {router.push('dataset/new-dataset')}}
         disabled={false}
         style="primary"
         icon={<FaPlus />}

@@ -2,7 +2,7 @@ import React, { ReactNode } from 'react';
 import clsx from 'clsx';
 
 const ButtonStyled = {
-  primary: 'bg-primary-700 hover:bg-primary-800',
+  primary: 'bg-primary-800 hover:bg-primary-900',
   'primary-outlined':
     'border border-primary-700 hover:border-primary-800 text-primary-700 hover:text-primary-700',
   neutral: 'bg-neutral-700 hover:bg-neutral-800',
