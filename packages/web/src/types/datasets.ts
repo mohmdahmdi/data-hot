@@ -14,7 +14,7 @@ export type MyDataset = {
   creatorId: string;
   title: string;
   description: string;
-  licenseId: number;
+  license: string;
   status: string;
   visibility: string;
   averageRating: string;

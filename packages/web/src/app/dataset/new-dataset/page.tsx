@@ -9,22 +9,38 @@ import TextArea from '@/components/TextArea';
 import Button from '@/components/Button';
 import { SchemaTable } from '@/components/SchemaTable';
 import { MultiSelect } from '@/components/MultiSelect';
+import { Visibility } from '../../../../../api/src/services/datasets/entities/dataset.entity';
+
+type InformationState = {
+  title: string;
+  description?: string | null;
+  status?: string | null;
+  category?: string | null;
+};
+
+type SecurityState = {
+  visibility?: string | null;
+  license?: string | null;
+  accessibleUsers?: string[] | null;
+};
 
 const Page = () => {
+  const [information, setInformation] = useState<InformationState>({ title: '' });
+  const [security, setSetcurity] = useState<SecurityState>({});
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
 
   const GeneralInfo = (
     <div className="grid grid-cols-2 gap-x-4">
       <TextInput
         label="Title"
-        onChange={() => {}}
-        value={'asdasd'}
+        onChange={(e) => setInformation((prev) => ({ ...prev, title: e.target.value }))}
+        value={information.title}
         placeholder="short and memorable name"
       />
       <TextArea
         label="Description"
-        value={''}
-        onChange={(e) => console.log(e)}
+        value={information.description}
+        onChange={(e) => setInformation((prev) => ({ ...prev, description: e.target.value }))}
         rows={5}
         maxLength={1000}
         placeholder="Describe your dataset..."
@@ -32,20 +48,21 @@ const Page = () => {
       />
 
       <SingleSelect
-        label="Type"
-        value={''}
-        onChange={() => {}}
-        placeholder="Select type"
+        label="Category"
+        value={information.category || undefined}
+        search={true}
+        onChange={(val) => setInformation((prev) => ({ ...prev, category: val }))}
+        placeholder="Select category"
         options={[
           { value: 'image', label: 'Image' },
           { value: 'text', label: 'Text me how to this perfectly' },
         ]}
       />
       <SingleSelect
-        label="Type"
-        value={''}
-        onChange={() => {}}
-        placeholder="Select type"
+        label="Status"
+        value={information.status || undefined}
+        onChange={(val) => setInformation((prev) => ({ ...prev, status: val }))}
+        placeholder="Select status"
         options={[
           { value: 'image', label: 'Image' },
           { value: 'text', label: 'Text me how to this perfectly' },
@@ -57,9 +74,19 @@ const Page = () => {
   const Security = (
     <div className="grid grid-cols-2 gap-x-4">
       <SingleSelect
-        label="Type"
-        value={''}
-        onChange={() => {}}
+        label="Visibility"
+        value={security.visibility || undefined}
+        onChange={(val) => setSetcurity((prev) => ({ ...prev, visibility: val }))}
+        placeholder="Select type"
+        options={[
+          { value: 'image', label: 'Image' },
+          { value: 'text', label: 'Text me how to this perfectly' },
+        ]}
+      />
+      <SingleSelect
+        label="License"
+        value={security.license || undefined}
+        onChange={(val) => setSetcurity((prev) => ({ ...prev, license: val }))}
         placeholder="Select type"
         options={[
           { value: 'image', label: 'Image' },
@@ -67,9 +94,9 @@ const Page = () => {
         ]}
       />
       <MultiSelect
-        label="Categories"
-        value={selectedCategories}
-        onChange={setSelectedCategories}
+        label="AccessibleUsers"
+        value={security.accessibleUsers || undefined}
+        onChange={(val) => setSetcurity((prev) => ({ ...prev, accessibleUsers: val }))}
         placeholder="Select categories..."
         options={[
           { value: 'economy', label: 'Economy' },

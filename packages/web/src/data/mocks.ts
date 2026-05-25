@@ -6,7 +6,7 @@ export const getDatasetsData = {
       title: 'Global Temperature Dataset 2025',
       description:
         'Annual global temperature readings from 1900 to 2025, collected from 500+ weather stations worldwide',
-      licenseId: 5,
+      licenseId: null,
       status: 'draft',
       visibility: 'public',
       averageRating: '4.50',
@@ -61,7 +61,7 @@ export const getDatasetsData = {
       title: 'Global Temperature Dataset 2026',
       description:
         'Annual global temperature readings from 1900 to 2024, collected from 500+ weather stations worldwide',
-      licenseId: 5,
+      license: null,
       status: 'draft',
       visibility: 'public',
       averageRating: '4.50',
