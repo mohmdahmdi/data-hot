@@ -1,0 +1,150 @@
+export enum DatasetLicense {
+  CC0_1_0 = 'CC0-1.0',
+  CC_BY_4_0 = 'CC-BY-4.0',
+  CC_BY_SA_4_0 = 'CC-BY-SA-4.0',
+  ODC_BY = 'ODC-BY',
+  ODbL = 'ODbL',
+  PDDL = 'PDDL',
+  CDLA_Permissive_2_0 = 'CDLA-Permissive-2.0',
+  CDLA_Sharing_1_0 = 'CDLA-Sharing-1.0',
+  PROPRIETARY_ALL_RIGHTS_RESERVED = 'Proprietary-ARR',
+  PROPRIETARY_COMMERCIAL = 'Proprietary-Commercial',
+  PROPRIETARY_RESEARCH_ONLY = 'Proprietary-Research-Only',
+  PROPRIETARY_INTERNAL_ONLY = 'Proprietary-Internal-Only',
+}
+
+// Metadata for each license
+export const LicenseMetadata: Record<
+  DatasetLicense,
+  {
+    name: string;
+    description: string;
+    allowsCommercial: boolean;
+    allowsModifications: boolean;
+    requiresAttribution: boolean;
+    requiresShareAlike: boolean;
+    isOpen: boolean;
+    url: string;
+  }
+> = {
+  [DatasetLicense.CC0_1_0]: {
+    name: 'CC0 1.0 Universal',
+    description: 'No copyright - freely use, modify, and share',
+    allowsCommercial: true,
+    allowsModifications: true,
+    requiresAttribution: false,
+    requiresShareAlike: false,
+    isOpen: true,
+    url: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  [DatasetLicense.CC_BY_4_0]: {
+    name: 'CC BY 4.0',
+    description: 'Attribution required - free to use and modify',
+    allowsCommercial: true,
+    allowsModifications: true,
+    requiresAttribution: true,
+    requiresShareAlike: false,
+    isOpen: true,
+    url: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  [DatasetLicense.CC_BY_SA_4_0]: {
+    name: 'CC BY-SA 4.0',
+    description: 'Attribution + ShareAlike required',
+    allowsCommercial: true,
+    allowsModifications: true,
+    requiresAttribution: true,
+    requiresShareAlike: true,
+    isOpen: true,
+    url: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  [DatasetLicense.ODC_BY]: {
+    name: 'ODC Attribution License',
+    description: 'Attribution required for any use',
+    allowsCommercial: true,
+    allowsModifications: true,
+    requiresAttribution: true,
+    requiresShareAlike: false,
+    isOpen: true,
+    url: 'https://opendatacommons.org/licenses/by/',
+  },
+  [DatasetLicense.ODbL]: {
+    name: 'ODC Open Database License',
+    description: 'Share-alike required for database',
+    allowsCommercial: true,
+    allowsModifications: true,
+    requiresAttribution: true,
+    requiresShareAlike: true,
+    isOpen: true,
+    url: 'https://opendatacommons.org/licenses/odbl/',
+  },
+  [DatasetLicense.PDDL]: {
+    name: 'ODC Public Domain Dedication',
+    description: 'Public domain - no restrictions',
+    allowsCommercial: true,
+    allowsModifications: true,
+    requiresAttribution: false,
+    requiresShareAlike: false,
+    isOpen: true,
+    url: 'https://opendatacommons.org/licenses/pddl/',
+  },
+  [DatasetLicense.CDLA_Permissive_2_0]: {
+    name: 'CDLA Permissive 2.0',
+    description: 'Community Data License - Permissive',
+    allowsCommercial: true,
+    allowsModifications: true,
+    requiresAttribution: true,
+    requiresShareAlike: false,
+    isOpen: true,
+    url: 'https://cdla.dev/permissive-2-0/',
+  },
+  [DatasetLicense.CDLA_Sharing_1_0]: {
+    name: 'CDLA Sharing 1.0',
+    description: 'Community Data License - Share-alike required',
+    allowsCommercial: true,
+    allowsModifications: true,
+    requiresAttribution: true,
+    requiresShareAlike: true,
+    isOpen: true,
+    url: 'https://cdla.dev/sharing-1-0/',
+  },
+  [DatasetLicense.PROPRIETARY_ALL_RIGHTS_RESERVED]: {
+    name: 'Proprietary - All Rights Reserved',
+    description: 'No copying, modification, or redistribution',
+    allowsCommercial: false,
+    allowsModifications: false,
+    requiresAttribution: true,
+    requiresShareAlike: false,
+    isOpen: false,
+    url: '',
+  },
+  [DatasetLicense.PROPRIETARY_COMMERCIAL]: {
+    name: 'Proprietary - Commercial License',
+    description: 'Commercial use only, no redistribution',
+    allowsCommercial: true,
+    allowsModifications: false,
+    requiresAttribution: true,
+    requiresShareAlike: false,
+    isOpen: false,
+    url: '',
+  },
+  [DatasetLicense.PROPRIETARY_RESEARCH_ONLY]: {
+    name: 'Proprietary - Research Only',
+    description: 'Academic and research use only',
+    allowsCommercial: false,
+    allowsModifications: true,
+    requiresAttribution: true,
+    requiresShareAlike: false,
+    isOpen: false,
+    url: '',
+  },
+  [DatasetLicense.PROPRIETARY_INTERNAL_ONLY]: {
+    name: 'Proprietary - Internal Use Only',
+    description: 'For internal company use only',
+    allowsCommercial: true,
+    allowsModifications: true,
+    requiresAttribution: true,
+    requiresShareAlike: false,
+    isOpen: false,
+    url: '',
+  },
+};

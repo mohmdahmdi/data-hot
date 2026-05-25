@@ -16,6 +16,7 @@ import {
 import { Type } from 'class-transformer';
 import { DatasetStatus, Visibility } from '../entities/dataset.entity';
 import { DataType } from '../../../shared/enums/datasets/datasets.enum';
+import { DatasetLicense } from 'src/shared/enums/datasets/licenses/licences.enum';
 
 export class CreateColumnDto {
   @IsString()
@@ -42,9 +43,9 @@ export class CreateDatasetDto {
   @IsOptional()
   description?: string;
 
-  @IsNumber()
+  @IsEnum(DatasetLicense)
   @IsOptional()
-  licenseId?: number;
+  license?: DatasetLicense;
 
   @IsEnum(DatasetStatus)
   @IsOptional()

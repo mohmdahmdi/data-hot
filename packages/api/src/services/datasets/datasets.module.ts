@@ -7,10 +7,11 @@ import { Version } from './entities/version.entity';
 import { Category } from './entities/category.entity';
 import { ColumnEntity } from './entities/column.entity';
 import { User } from '../users/entities/user.entity';
+import { LicenseController } from './licenses.controller';
 
 @Module({
   imports: [TypeOrmModule.forFeature([Dataset, Version, Category, ColumnEntity, User])],
-  controllers: [DatasetController],
+  controllers: [DatasetController, LicenseController],
   providers: [DatasetsService],
   exports: [TypeOrmModule],
 })

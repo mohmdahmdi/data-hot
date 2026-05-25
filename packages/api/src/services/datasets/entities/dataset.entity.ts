@@ -15,6 +15,7 @@ import { Category } from './category.entity';
 import { Version } from './version.entity';
 import { ColumnEntity } from './column.entity';
 import { Form } from 'src/services/contribution/entities/form.entity';
+import { DatasetLicense } from 'src/shared/enums/datasets/licenses/licences.enum';
 
 export enum DatasetStatus {
   DRAFT = 'draft',
@@ -44,8 +45,12 @@ export class Dataset {
   @Column({ type: 'text', nullable: true })
   description: string;
 
-  @Column({ name: 'license_id', nullable: true })
-  licenseId: number;
+  @Column({
+    type: 'enum',
+    enum: DatasetLicense,
+    default: DatasetLicense.CC_BY_4_0,
+  })
+  license: DatasetLicense;
 
   @Column({ type: 'enum', enum: DatasetStatus, default: DatasetStatus.DRAFT })
   status: DatasetStatus;

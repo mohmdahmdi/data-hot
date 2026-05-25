@@ -13,6 +13,7 @@ import { User } from '../users/entities/user.entity';
 import { Category } from './entities/category.entity';
 import { ColumnEntity } from './entities/column.entity';
 import { DataType } from 'src/shared/enums/datasets/datasets.enum';
+import { DatasetLicense, LicenseMetadata } from 'src/shared/enums/datasets/licenses/licences.enum';
 
 @Injectable()
 export class DatasetsService {
@@ -56,7 +57,7 @@ export class DatasetsService {
     const dataset = this.datasetRepository.create({
       title: datasetData.title,
       description: datasetData.description,
-      licenseId: datasetData.licenseId,
+      license: datasetData.license,
       status: datasetData.status || DatasetStatus.DRAFT,
       visibility: datasetData.visibility || Visibility.PUBLIC,
       averageRating: datasetData.averageRating || 0,
@@ -176,5 +177,12 @@ export class DatasetsService {
         userId,
       })
       .getMany();
+  }
+
+  getAllLicenses() {
+    return Object.values(DatasetLicense).map((code) => ({
+      code,
+      ...LicenseMetadata[code],
+    }));
   }
 }
