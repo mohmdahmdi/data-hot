@@ -8,7 +8,7 @@ import { CreateDatasetDto } from './dto/create-dataset.dto';
 // import { UpdateDatasetDto } from './dto/update-dataset.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Dataset, DatasetStatus, Visibility } from './entities/dataset.entity';
-import { In, Repository } from 'typeorm';
+import { In, IsNull, Repository } from 'typeorm';
 import { User } from '../users/entities/user.entity';
 import { Category } from './entities/category.entity';
 import { ColumnEntity } from './entities/column.entity';
@@ -184,5 +184,16 @@ export class DatasetsService {
       code,
       ...LicenseMetadata[code],
     }));
+  }
+
+  getAllVisibilities() {
+    return Object.entries(Visibility).map(([code, visibility]) => ({
+      code,
+      visibility,
+    }));
+  }
+
+  async getAllRootCategories() {
+    return this.categoryRepository.find({ where: { parentId: IsNull() } });
   }
 }

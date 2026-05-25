@@ -17,9 +17,6 @@ export class Category {
   @Column({ unique: true, length: 100 })
   name: string;
 
-  @Column({ length: 100 })
-  nameFa: string;
-
   @Column({ type: 'text', nullable: true })
   description: string;
 
