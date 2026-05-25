@@ -2,7 +2,7 @@ import Button from '@/components/Button';
 import React from 'react';
 import { FaPlus } from 'react-icons/fa';
 import { PageTitle } from '../../components/PageTitle';
-import services from '@/services';
+import services from '@/services/serverServices';
 import DatasetCard from '@/components/DatasetCard';
 import DatasetFilters from '@/components/DatasetFilters';
 

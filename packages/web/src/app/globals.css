@@ -158,3 +158,27 @@ body {
 .rtl {
   direction: rtl !important;
 }
+
+::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-neutral-800) !important;
+  border-radius: 10px !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-500) !important;
+  border-radius: 10px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neutral-400) !important;
+}
+
+* {
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--color-neutral-500) var(--color-neutral-800) !important;
+}

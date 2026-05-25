@@ -5,8 +5,6 @@ export type Column = {
   data_type: string;
 };
 
-export type Category = string | unknown;
-
 export type Version = string | unknown;
 
 export type MyDataset = {
@@ -14,7 +12,7 @@ export type MyDataset = {
   creatorId: string;
   title: string;
   description: string;
-  license: string;
+  license: string | null;
   status: string;
   visibility: string;
   averageRating: string;
@@ -23,7 +21,7 @@ export type MyDataset = {
   publishedAt: string | null;
   archivedAt: string | null;
   columns: Column[];
-  category: Category;
+  category: CategoryRoot[] | null;
   versions: Version[];
 };
 
@@ -31,3 +29,30 @@ export type MyDatasets = {
   data: MyDataset[];
   total: number;
 };
+
+export type License = {
+  code: string;
+  name: string;
+  description: string;
+  allowsCommercial: boolean;
+  allowsModifications: boolean;
+  requiresAttribution: boolean;
+  requiresShareAlike: boolean;
+  isOpen: boolean;
+  url: string;
+};
+
+export interface CategoryRoot {
+  id: number;
+  name: string;
+  description: string | null;
+  parentId: number | null;
+  icon: string | null;
+  color: string | null;
+  createdAt: string;
+}
+
+export interface Visibility {
+  code: string;
+  visibility: string;
+}

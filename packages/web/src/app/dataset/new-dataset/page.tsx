@@ -9,13 +9,16 @@ import TextArea from '@/components/TextArea';
 import Button from '@/components/Button';
 import { SchemaTable } from '@/components/SchemaTable';
 import { MultiSelect } from '@/components/MultiSelect';
-import { Visibility } from '../../../../../api/src/services/datasets/entities/dataset.entity';
+import { useLicenses } from '@/hooks/useLicenses';
+import { FaLock, FaUnlock } from 'react-icons/fa';
+import { useRootCategories } from '@/hooks/useRootCategories';
+import { useVisibilities } from '@/hooks/useVisibilities';
 
 type InformationState = {
   title: string;
   description?: string | null;
   status?: string | null;
-  category?: string | null;
+  category?: number[] | null;
 };
 
 type SecurityState = {
@@ -27,7 +30,24 @@ type SecurityState = {
 const Page = () => {
   const [information, setInformation] = useState<InformationState>({ title: '' });
   const [security, setSetcurity] = useState<SecurityState>({});
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+
+  //region Queries
+  const { Licenses } = useLicenses();
+
+  const { RootCategories } = useRootCategories();
+
+  const { Visibilities } = useVisibilities();
+
+  //region Variables
+  const licenseOptions = Licenses?.map((l) => ({
+    value: l.code,
+    label: l.name,
+    icon: l.isOpen ? <FaUnlock /> : <FaLock />,
+  }));
+
+  const rootCategoriesOptions = RootCategories?.map((cat) => ({ value: cat.id, label: cat.name }));
+
+  const visibilityOptions = Visibilities?.map((vis) => ({ value: vis.code, label: vis.visibility }));
 
   const GeneralInfo = (
     <div className="grid grid-cols-2 gap-x-4">
@@ -47,16 +67,13 @@ const Page = () => {
         className="col-span-2 mt-4"
       />
 
-      <SingleSelect
+      <MultiSelect<number>
         label="Category"
         value={information.category || undefined}
         search={true}
         onChange={(val) => setInformation((prev) => ({ ...prev, category: val }))}
         placeholder="Select category"
-        options={[
-          { value: 'image', label: 'Image' },
-          { value: 'text', label: 'Text me how to this perfectly' },
-        ]}
+        options={rootCategoriesOptions || []}
       />
       <SingleSelect
         label="Status"
@@ -78,23 +95,18 @@ const Page = () => {
         value={security.visibility || undefined}
         onChange={(val) => setSetcurity((prev) => ({ ...prev, visibility: val }))}
         placeholder="Select type"
-        options={[
-          { value: 'image', label: 'Image' },
-          { value: 'text', label: 'Text me how to this perfectly' },
-        ]}
+        options={visibilityOptions || []}
       />
       <SingleSelect
         label="License"
         value={security.license || undefined}
         onChange={(val) => setSetcurity((prev) => ({ ...prev, license: val }))}
         placeholder="Select type"
-        options={[
-          { value: 'image', label: 'Image' },
-          { value: 'text', label: 'Text me how to this perfectly' },
-        ]}
+        options={licenseOptions || []}
       />
       <MultiSelect
         label="AccessibleUsers"
+        className="mt-4"
         value={security.accessibleUsers || undefined}
         onChange={(val) => setSetcurity((prev) => ({ ...prev, accessibleUsers: val }))}
         placeholder="Select categories..."

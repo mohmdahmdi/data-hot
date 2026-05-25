@@ -5,17 +5,17 @@ import { useState, useRef, useEffect } from 'react';
 import clsx from 'clsx';
 import { FaChevronDown, FaCheck, FaTimes } from 'react-icons/fa';
 
-export interface Option {
-  value: string;
+export interface Option<T extends string | number = string | number> {
+  value: T;
   label: string;
   icon?: React.ReactNode;
   disabled?: boolean;
 }
 
-interface MultiSelectProps {
-  options: Option[];
-  value?: string[];
-  onChange: (value: string[]) => void;
+interface MultiSelectProps<T extends string | number> {
+  options: Option<T>[];
+  value?: T[];
+  onChange: (value: T[]) => void;
   placeholder?: string;
   search?: boolean;
   label?: string;
@@ -25,9 +25,9 @@ interface MultiSelectProps {
   maxSelections?: number;
 }
 
-export function MultiSelect({
+export function MultiSelect<T extends string | number>({
   options,
-  value = [],
+  value = [] as T[],
   onChange,
   placeholder = 'انتخاب کنید...',
   label,
@@ -36,7 +36,7 @@ export function MultiSelect({
   search = false,
   className,
   maxSelections,
-}: MultiSelectProps) {
+}: MultiSelectProps<T>) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const containerRef = useRef<HTMLDivElement>(null);
@@ -55,22 +55,21 @@ export function MultiSelect({
         setSearchTerm('');
       }
     };
+
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleSelect = (option: Option) => {
+  const handleSelect = (option: Option<T>) => {
     if (option.disabled) return;
 
-    if (maxSelections && value.length >= maxSelections) {
-      return;
-    }
+    if (maxSelections && value.length >= maxSelections) return;
 
     onChange([...value, option.value]);
     setSearchTerm('');
   };
 
-  const handleRemove = (optionValue: string) => {
+  const handleRemove = (optionValue: T) => {
     onChange(value.filter((v) => v !== optionValue));
   };
 
@@ -79,7 +78,7 @@ export function MultiSelect({
   };
 
   return (
-    <div ref={containerRef} className={clsx('transition-all ease-in-out duration-300', className)}>
+    <div ref={containerRef} className={clsx('transition-all duration-300', className)}>
       {label && <label className="block text-sm font-medium text-neutral-300 mb-1">{label}</label>}
 
       <div className="relative">
@@ -89,7 +88,7 @@ export function MultiSelect({
           disabled={disabled}
           className={clsx(
             'w-full flex items-center justify-between gap-2 px-3 py-1 rounded border',
-            'bg-neutral-900/50 text-right hover:bg-neutral-800/50',
+            'bg-neutral-900/50 hover:bg-neutral-800/50 text-right',
             'focus:outline-none',
             disabled && 'bg-neutral-100 cursor-not-allowed text-neutral-400',
             error ? 'border-red-500' : 'border-neutral-600',
@@ -101,11 +100,12 @@ export function MultiSelect({
               <div className="flex flex-wrap gap-1">
                 {selectedOptions.slice(0, 3).map((opt) => (
                   <span
-                    key={opt.value}
+                    key={String(opt.value)}
                     className="inline-flex items-center gap-1 px-2 py-1 bg-primary-500/20 text-primary-300 rounded-md text-xs"
                   >
                     {opt.icon && <span className="shrink-0">{opt.icon}</span>}
                     <span className="truncate max-w-[100px]">{opt.label}</span>
+
                     {!disabled && (
                       <button
                         type="button"
@@ -120,6 +120,7 @@ export function MultiSelect({
                     )}
                   </span>
                 ))}
+
                 {selectedOptions.length > 3 && (
                   <span className="text-neutral-400 text-xs px-1">
                     +{selectedOptions.length - 3} more
@@ -127,7 +128,7 @@ export function MultiSelect({
                 )}
               </div>
             ) : (
-              <span className="truncate block text-left text-neutral-400">{placeholder}</span>
+              <span className="block text-left text-neutral-400 truncate">{placeholder}</span>
             )}
           </span>
 
@@ -139,11 +140,12 @@ export function MultiSelect({
                   e.stopPropagation();
                   handleClearAll();
                 }}
-                className="text-neutral-400 hover:text-red-400 transition-colors"
+                className="text-neutral-400 hover:text-red-400"
               >
                 <FaTimes className="w-3 h-3" />
               </button>
             )}
+
             <FaChevronDown
               className={clsx(
                 'w-4 h-4 transition-transform text-neutral-300',
@@ -159,11 +161,10 @@ export function MultiSelect({
               <div className="p-2 border-b border-neutral-700">
                 <input
                   type="text"
-                  placeholder="جستجو..."
+                  placeholder="Search..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-3 py-1.5 text-sm border border-neutral-600 rounded-md focus:outline-none bg-neutral-700 text-white"
-                  dir="rtl"
+                  className="w-full px-3 py-1.5 text-sm border border-neutral-600 rounded-md bg-neutral-700 text-white"
                 />
               </div>
             )}
@@ -182,16 +183,13 @@ export function MultiSelect({
               ) : (
                 filteredOptions.map((option) => (
                   <button
-                    key={option.value}
+                    key={String(option.value)}
                     onClick={() => handleSelect(option)}
-                    disabled={option.disabled || (maxSelections && value.length >= maxSelections)}
+                    disabled={option.disabled || (!!maxSelections && value.length >= maxSelections)}
                     className={clsx(
                       'w-full flex items-center justify-between text-sm px-3 py-2 text-right transition-colors',
                       'hover:bg-neutral-700',
-                      option.disabled && 'opacity-50 cursor-not-allowed bg-neutral-800',
-                      maxSelections &&
-                        value.length >= maxSelections &&
-                        'opacity-50 cursor-not-allowed',
+                      option.disabled && 'opacity-50 cursor-not-allowed',
                     )}
                   >
                     <div className="flex items-center gap-3">
@@ -200,6 +198,7 @@ export function MultiSelect({
                       )}
                       <span className="text-neutral-200">{option.label}</span>
                     </div>
+
                     <FaCheck
                       className={clsx(
                         'w-3.5 h-3.5 transition-opacity',
