@@ -3,7 +3,7 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { User } from './entities/user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Like, Repository } from 'typeorm';
 
 @Injectable()
 export class UsersService {
@@ -17,7 +17,29 @@ export class UsersService {
   }
 
   findAll() {
-    return this.userRepository.find();
+    return this.userRepository.find({});
+  }
+
+  async findByUsername(search?: string) {
+    if (search && search.trim()) {
+      const users = await this.userRepository.find({
+        where: {
+          username: Like(`%${search}%`),
+        },
+        select: ['id', 'username'],
+        take: 20,
+        order: { username: 'ASC' },
+      });
+      return users;
+    }
+
+    // Return all usernames (limited)
+    const users = await this.userRepository.find({
+      select: ['id', 'username'],
+      take: 50,
+      order: { username: 'ASC' },
+    });
+    return users;
   }
 
   findOne(id: number) {
