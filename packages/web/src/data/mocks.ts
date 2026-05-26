@@ -1,4 +1,5 @@
 import { CategoryRoot, License, MyDatasets, Visibility } from '@/types/datasets';
+import { Username } from '@/types/users';
 
 export const getDatasetsData: MyDatasets = {
   data: [
@@ -413,5 +414,32 @@ export const getVisibilitiesData: Visibility[] = [
   {
     code: 'UNLISTED',
     visibility: 'unlisted',
+  },
+];
+
+export const getUsernamesData: Username[] = [
+  {
+    id: 'b236bcd6-c564-4d4f-877d-e4015c09925c',
+    username: 'mohamad',
+  },
+  {
+    id: '997f9b3a-de30-4c9d-a6ab-1fac04c31485',
+    username: 'mohamad1',
+  },
+  {
+    id: 'c1c4c1a7-9a78-43a5-8430-04990ec76d80',
+    username: 'mohamad2',
+  },
+  {
+    id: '2890ae03-6a4d-433d-a0e0-493279890b0b',
+    username: 'mohamadd',
+  },
+  {
+    id: 'c7336ff9-6e9d-43ce-87b5-b81d976bb569',
+    username: 'mohamadd2',
+  },
+  {
+    id: '551b6a8e-c5dd-4c89-bd45-bc9c6acf4643',
+    username: 'mohamadd3',
   },
 ];

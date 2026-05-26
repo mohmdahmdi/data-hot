@@ -1,18 +1,18 @@
-import { useQuery, UseQueryOptions, UseQueryResult } from "@tanstack/react-query";
+import { useQuery, UseQueryOptions, UseQueryResult } from '@tanstack/react-query';
 
 type NamedQueryResult<TData, TError, TName extends string> = {
-  [K in keyof UseQueryResult<TData, TError> as K extends "data"
+  [K in keyof UseQueryResult<TData, TError> as K extends 'data'
     ? TName
     : K extends `is${string}`
-    ? `${K}${Capitalize<TName>}`
-    : K]: UseQueryResult<TData, TError>[K];
+      ? `${K}${Capitalize<TName>}`
+      : K]: UseQueryResult<TData, TError>[K];
 };
 
 export function useApi<TQueryFnData, TName extends string, TError = unknown>(
-  key: (string | number)[],
+  key: unknown[],
   queryFn: () => Promise<TQueryFnData>,
   name: TName,
-  options?: Omit<UseQueryOptions<TQueryFnData, TError>, "queryKey" | "queryFn">
+  options?: Omit<UseQueryOptions<TQueryFnData, TError>, 'queryKey' | 'queryFn'>,
 ): NamedQueryResult<TQueryFnData, TError, TName> {
   const query = useQuery<TQueryFnData, TError>({
     queryKey: key,
@@ -28,7 +28,7 @@ export function useApi<TQueryFnData, TName extends string, TError = unknown>(
 
   // dynamically attach renamed flags
   for (const key of Object.keys(query)) {
-    if (key.startsWith("is")) {
+    if (key.startsWith('is')) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       result[`${key}${capitalize(name)}`] = (query as any)[key];
     }

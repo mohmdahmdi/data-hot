@@ -1,5 +1,6 @@
-import { getLicensesData, getRootCategoriesData, getVisibilitiesData } from '@/data/mocks';
+import { getLicensesData, getRootCategoriesData, getUsernamesData, getVisibilitiesData } from '@/data/mocks';
 import { CategoryRoot, License, Visibility } from '@/types/datasets';
+import { Username } from '@/types/users';
 
 export async function getLicenses(): Promise<License[]> {
   return new Promise((resolve) => {
@@ -11,8 +12,15 @@ export async function getRootCategories(): Promise<CategoryRoot[]> {
     setTimeout(() => resolve(getRootCategoriesData), 500);
   });
 }
+
 export async function getVisibilitiess(): Promise<Visibility[]> {
   return new Promise((resolve) => {
     setTimeout(() => resolve(getVisibilitiesData), 500);
+  });
+}
+
+export async function getUsernames(): Promise<Username[]> {
+  return new Promise((resolve) => {
+    setTimeout(() => resolve(getUsernamesData), 500);
   });
 }

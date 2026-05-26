@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { PageTitle } from '@/components/PageTitle';
 import { MultiStepForm } from '@/components/MultiStepForm';
 import TextInput from '@/components/TextInput';
@@ -10,9 +10,10 @@ import Button from '@/components/Button';
 import { SchemaTable } from '@/components/SchemaTable';
 import { MultiSelect } from '@/components/MultiSelect';
 import { useLicenses } from '@/hooks/useLicenses';
-import { FaLock, FaUnlock } from 'react-icons/fa';
+import { FaLock, FaUnlock, FaUser } from 'react-icons/fa';
 import { useRootCategories } from '@/hooks/useRootCategories';
 import { useVisibilities } from '@/hooks/useVisibilities';
+import { useUsernames } from '@/hooks/useUsernames';
 
 type InformationState = {
   title: string;
@@ -30,13 +31,25 @@ type SecurityState = {
 const Page = () => {
   const [information, setInformation] = useState<InformationState>({ title: '' });
   const [security, setSetcurity] = useState<SecurityState>({});
+  const [acUsersSearch, setAcUsersSearch] = useState<string>();
+  const [searchInput, setSearchInput] = useState<string>();
 
   //region Queries
   const { Licenses } = useLicenses();
 
   const { RootCategories } = useRootCategories();
-
   const { Visibilities } = useVisibilities();
+
+  const { Usernames, isLoadingUsernames } = useUsernames({ search: acUsersSearch });
+
+  //region Hooks
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setAcUsersSearch(searchInput);
+    }, 500);
+
+    return () => clearTimeout(timeout);
+  }, [searchInput]);
 
   //region Variables
   const licenseOptions = Licenses?.map((l) => ({
@@ -47,7 +60,12 @@ const Page = () => {
 
   const rootCategoriesOptions = RootCategories?.map((cat) => ({ value: cat.id, label: cat.name }));
 
-  const visibilityOptions = Visibilities?.map((vis) => ({ value: vis.code, label: vis.visibility }));
+  const usernameOptions = Usernames?.map((us) => ({ value: us.id, label: us.username, icon: <FaUser /> }));
+
+  const visibilityOptions = Visibilities?.map((vis) => ({
+    value: vis.code,
+    label: vis.visibility,
+  }));
 
   const GeneralInfo = (
     <div className="grid grid-cols-2 gap-x-4">
@@ -105,21 +123,20 @@ const Page = () => {
         options={licenseOptions || []}
       />
       <MultiSelect
-        label="AccessibleUsers"
+        label="Accessible users"
         className="mt-4"
         value={security.accessibleUsers || undefined}
         onChange={(val) => setSetcurity((prev) => ({ ...prev, accessibleUsers: val }))}
-        placeholder="Select categories..."
-        options={[
-          { value: 'economy', label: 'Economy' },
-          { value: 'health', label: 'Health' },
-          { value: 'traffic', label: 'Traffic' },
-          { value: 'weather', label: 'Weather' },
-          { value: 'sports', label: 'Sports' },
-          { value: 'technology', label: 'Technology' },
-        ]}
+        placeholder="Select accessible users"
+        options={usernameOptions || []}
         search={true}
+        externalSearch
+        searchValue={searchInput}
+        onSearchChange={(val) => {
+          setSearchInput(val);
+        }}
         maxSelections={5}
+        isLoading={isLoadingUsernames}
       />
     </div>
   );

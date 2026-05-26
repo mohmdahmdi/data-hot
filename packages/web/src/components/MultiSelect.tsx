@@ -4,6 +4,7 @@
 import { useState, useRef, useEffect } from 'react';
 import clsx from 'clsx';
 import { FaChevronDown, FaCheck, FaTimes } from 'react-icons/fa';
+import { OrbitProgress } from 'react-loading-indicators';
 
 export interface Option<T extends string | number = string | number> {
   value: T;
@@ -23,41 +24,73 @@ interface MultiSelectProps<T extends string | number> {
   disabled?: boolean;
   className?: string;
   maxSelections?: number;
+
+  // Loading
+  isLoading?: boolean;
+
+  // External search mode
+  externalSearch?: boolean;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
 }
 
 export function MultiSelect<T extends string | number>({
   options,
   value = [] as T[],
   onChange,
-  placeholder = 'انتخاب کنید...',
+  placeholder = 'Select...',
   label,
   error,
   disabled = false,
   search = false,
   className,
   maxSelections,
+
+  // Loading
+  isLoading = false,
+
+  // External search
+  externalSearch = false,
+  searchValue,
+  onSearchChange,
 }: MultiSelectProps<T>) {
   const [isOpen, setIsOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [internalSearch, setInternalSearch] = useState('');
+
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const searchTerm = externalSearch ? (searchValue ?? '') : internalSearch;
+
+  const handleSearchChange = (value: string) => {
+    if (externalSearch) {
+      onSearchChange?.(value);
+    } else {
+      setInternalSearch(value);
+    }
+  };
 
   const selectedOptions = options.filter((opt) => value.includes(opt.value));
 
-  const filteredOptions = options.filter(
-    (opt) =>
-      opt.label.toLowerCase().includes(searchTerm.toLowerCase()) && !value.includes(opt.value),
-  );
+  const filteredOptions = externalSearch
+    ? options.filter((opt) => !value.includes(opt.value))
+    : options.filter(
+        (opt) =>
+          opt.label.toLowerCase().includes(searchTerm.toLowerCase()) && !value.includes(opt.value),
+      );
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
         setIsOpen(false);
-        setSearchTerm('');
+        handleSearchChange('');
       }
     };
 
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
   }, []);
 
   const handleSelect = (option: Option<T>) => {
@@ -66,7 +99,8 @@ export function MultiSelect<T extends string | number>({
     if (maxSelections && value.length >= maxSelections) return;
 
     onChange([...value, option.value]);
-    setSearchTerm('');
+
+    handleSearchChange('');
   };
 
   const handleRemove = (optionValue: T) => {
@@ -104,6 +138,7 @@ export function MultiSelect<T extends string | number>({
                     className="inline-flex items-center gap-1 px-2 py-1 bg-primary-500/20 text-primary-300 rounded-md text-xs"
                   >
                     {opt.icon && <span className="shrink-0">{opt.icon}</span>}
+
                     <span className="truncate max-w-[100px]">{opt.label}</span>
 
                     {!disabled && (
@@ -132,7 +167,7 @@ export function MultiSelect<T extends string | number>({
             )}
           </span>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             {selectedOptions.length > 0 && !disabled && (
               <button
                 type="button"
@@ -157,13 +192,13 @@ export function MultiSelect<T extends string | number>({
 
         {isOpen && !disabled && (
           <div className="absolute z-50 min-w-full mt-1 bg-neutral-800 border border-neutral-400 rounded shadow-lg overflow-hidden">
-            {options.length > 5 && search && (
+            { search && (
               <div className="p-2 border-b border-neutral-700">
                 <input
                   type="text"
                   placeholder="Search..."
                   value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
+                  onChange={(e) => handleSearchChange(e.target.value)}
                   className="w-full px-3 py-1.5 text-sm border border-neutral-600 rounded-md bg-neutral-700 text-white"
                 />
               </div>
@@ -176,14 +211,19 @@ export function MultiSelect<T extends string | number>({
             )}
 
             <div className="max-h-60 overflow-y-auto">
-              {filteredOptions.length === 0 ? (
+              {isLoading ? (
+                <div className="flex items-center justify-center py-8">
+                  <OrbitProgress color="#ffffff" size="medium" />
+                </div>
+              ) : filteredOptions.length === 0 ? (
                 <div className="px-3 py-2 text-sm text-neutral-400 text-center">
-                  {searchTerm ? 'نتیجه‌ای یافت نشد' : 'گزینه‌ای موجود نیست'}
+                  {searchTerm ? 'No results found' : 'No options available'}
                 </div>
               ) : (
                 filteredOptions.map((option) => (
                   <button
                     key={String(option.value)}
+                    type="button"
                     onClick={() => handleSelect(option)}
                     disabled={option.disabled || (!!maxSelections && value.length >= maxSelections)}
                     className={clsx(
@@ -196,6 +236,7 @@ export function MultiSelect<T extends string | number>({
                       {option.icon && (
                         <span className="shrink-0 text-neutral-400">{option.icon}</span>
                       )}
+
                       <span className="text-neutral-200">{option.label}</span>
                     </div>
 
