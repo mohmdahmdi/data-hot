@@ -24,11 +24,7 @@ interface MultiSelectProps<T extends string | number> {
   disabled?: boolean;
   className?: string;
   maxSelections?: number;
-
-  // Loading
   isLoading?: boolean;
-
-  // External search mode
   externalSearch?: boolean;
   searchValue?: string;
   onSearchChange?: (value: string) => void;
@@ -45,11 +41,7 @@ export function MultiSelect<T extends string | number>({
   search = false,
   className,
   maxSelections,
-
-  // Loading
   isLoading = false,
-
-  // External search
   externalSearch = false,
   searchValue,
   onSearchChange,

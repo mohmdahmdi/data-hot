@@ -56,3 +56,8 @@ export interface Visibility {
   code: string;
   visibility: string;
 }
+
+export interface Status {
+  code: string;
+  status: string;
+}

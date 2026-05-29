@@ -1,4 +1,4 @@
-import { CategoryRoot, License, MyDatasets, Visibility } from '@/types/datasets';
+import { CategoryRoot, License, MyDatasets, Status, Visibility } from '@/types/datasets';
 import { Username } from '@/types/users';
 
 export const getDatasetsData: MyDatasets = {
@@ -441,5 +441,24 @@ export const getUsernamesData: Username[] = [
   {
     id: '551b6a8e-c5dd-4c89-bd45-bc9c6acf4643',
     username: 'mohamadd3',
+  },
+];
+
+export const getStatusData: Status[] = [
+  {
+    code: 'DRAFT',
+    status: 'draft',
+  },
+  {
+    code: 'PUBLISHED',
+    status: 'published',
+  },
+  {
+    code: 'ARCHIVED',
+    status: 'archived',
+  },
+  {
+    code: 'UNDER_REVIEW',
+    status: 'under_review',
   },
 ];

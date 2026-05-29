@@ -64,7 +64,9 @@ export function SingleSelect({
 
   return (
     <div ref={containerRef} className={clsx('transition-all ease-in-out duration-300', className)}>
-      {label && <label className="block text-sm font-medium text-neutral-300 mb-1">{label}</label>}
+      {label && (
+        <label className={clsx('block text-sm font-medium text-neutral-300 mb-1')}>{label}</label>
+      )}
 
       <div className="relative">
         <button

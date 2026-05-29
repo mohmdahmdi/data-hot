@@ -14,6 +14,7 @@ import { FaLock, FaUnlock, FaUser } from 'react-icons/fa';
 import { useRootCategories } from '@/hooks/useRootCategories';
 import { useVisibilities } from '@/hooks/useVisibilities';
 import { useUsernames } from '@/hooks/useUsernames';
+import { useStatus } from '@/hooks/useStatus';
 
 type InformationState = {
   title: string;
@@ -39,6 +40,7 @@ const Page = () => {
 
   const { RootCategories } = useRootCategories();
   const { Visibilities } = useVisibilities();
+  const { Status } = useStatus();
 
   const { Usernames, isLoadingUsernames } = useUsernames({ search: acUsersSearch });
 
@@ -60,12 +62,17 @@ const Page = () => {
 
   const rootCategoriesOptions = RootCategories?.map((cat) => ({ value: cat.id, label: cat.name }));
 
-  const usernameOptions = Usernames?.map((us) => ({ value: us.id, label: us.username, icon: <FaUser /> }));
+  const usernameOptions = Usernames?.map((us) => ({
+    value: us.id,
+    label: us.username,
+    icon: <FaUser />,
+  }));
 
   const visibilityOptions = Visibilities?.map((vis) => ({
     value: vis.code,
     label: vis.visibility,
   }));
+  const statusOptions = Status?.map((st) => ({ value: st.code, label: st.status }));
 
   const GeneralInfo = (
     <div className="grid grid-cols-2 gap-x-4">
@@ -92,16 +99,15 @@ const Page = () => {
         onChange={(val) => setInformation((prev) => ({ ...prev, category: val }))}
         placeholder="Select category"
         options={rootCategoriesOptions || []}
+        error='category select'
       />
       <SingleSelect
         label="Status"
         value={information.status || undefined}
         onChange={(val) => setInformation((prev) => ({ ...prev, status: val }))}
         placeholder="Select status"
-        options={[
-          { value: 'image', label: 'Image' },
-          { value: 'text', label: 'Text me how to this perfectly' },
-        ]}
+        options={statusOptions || []}
+        error='ef efe '
       />
     </div>
   );
@@ -179,9 +185,11 @@ const Page = () => {
         ]}
         showIcons={true}
       />
-      <Button style="primary" className="mt-2 mb-10" onClick={() => {}}>
-        Create dataset
-      </Button>
+      <div className='flex justify-end'>
+        <Button style="primary" className="mt-2 mb-10" onClick={() => {}}>
+          Create dataset
+        </Button>
+      </div>
     </section>
   );
 };
