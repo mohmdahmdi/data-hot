@@ -196,4 +196,8 @@ export class DatasetsService {
   async getAllRootCategories() {
     return this.categoryRepository.find({ where: { parentId: IsNull() } });
   }
+
+  getAllStatus() {
+    return Object.entries(DatasetStatus).map(([code, status]) => ({ code, status }));
+  }
 }

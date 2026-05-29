@@ -10,10 +10,17 @@ import { User } from '../users/entities/user.entity';
 import { LicenseController } from './licenses.controller';
 import { VisibilityController } from './visibilties.controller';
 import { CategoryController } from './categories.controller';
+import { StatusController } from './status.controller';
 
 @Module({
   imports: [TypeOrmModule.forFeature([Dataset, Version, Category, ColumnEntity, User])],
-  controllers: [DatasetController, LicenseController, VisibilityController, CategoryController],
+  controllers: [
+    DatasetController,
+    LicenseController,
+    VisibilityController,
+    CategoryController,
+    StatusController,
+  ],
   providers: [DatasetsService],
   exports: [TypeOrmModule],
 })
