@@ -1,6 +1,3 @@
-import Button from '@/components/Button';
-import React from 'react';
-import { FaPlus } from 'react-icons/fa';
 import { PageTitle } from '../../components/PageTitle';
 import services from '@/services/serverServices';
 import DatasetCard from '@/components/DatasetCard';
@@ -30,7 +27,7 @@ const Page = async ({ searchParams }: PageProps) => {
 
       <article className="grid grid-cols-2 gap-4 mt-4">
         {datasets.data.map((ds, idx) => (
-          <DatasetCard key={`ds-idx-${idx}`} dataset={ds} />
+          <DatasetCard key={`ds-idx-${idx}`} dataset={ds} href={`/dataset/view/${ds.id}`} />
         ))}
       </article>
     </section>
