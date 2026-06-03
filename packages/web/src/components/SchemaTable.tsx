@@ -2,21 +2,17 @@
 'use client';
 
 import React, { useState } from 'react';
-import { FaTrash, FaPlus, FaGripVertical } from 'react-icons/fa';
+import { FaTrash, FaPlus, FaGripVertical, FaLockOpen, FaLock } from 'react-icons/fa';
 import { MdDragIndicator } from 'react-icons/md';
 import clsx from 'clsx';
-
-interface Column {
-  id: string;
-  name: string;
-  dataType: string;
-  nullable: boolean;
-  description?: string;
-}
+import { DataType, Schema } from '@/types/datasets';
+import { v4 as uuidv4 } from 'uuid';
+import { Switch } from './Switch';
+import { SchemaRow } from './SchemaRow';
 
 interface SchemaTableProps {
-  columns?: Column[];
-  onChange?: (columns: Column[]) => void;
+  schemaState: Schema[];
+  setSchemaState: React.Dispatch<React.SetStateAction<Schema[]>>;
   readOnly?: boolean;
 }
 
@@ -31,55 +27,11 @@ const dataTypeOptions = [
   { value: 'json', label: 'json' },
 ];
 
-const mockColumns: Column[] = [
-  {
-    id: '1',
-    name: 'id',
-    dataType: 'int',
-    nullable: false,
-    description: 'Unique identifier',
-  },
-  {
-    id: '2',
-    name: 'name',
-    dataType: 'string',
-    nullable: false,
-    description: 'Full name of the person',
-  },
-  {
-    id: '3',
-    name: 'age',
-    dataType: 'int',
-    nullable: true,
-    description: 'Age in years',
-  },
-  {
-    id: '4',
-    name: 'email',
-    dataType: 'string',
-    nullable: false,
-    description: 'Email address',
-  },
-  {
-    id: '5',
-    name: 'created_at',
-    dataType: 'datetime',
-    nullable: false,
-    description: 'Record creation timestamp',
-  },
-  {
-    id: '6',
-    name: 'is_active',
-    dataType: 'boolean',
-    nullable: false,
-    description: 'Active status',
-  },
-];
-
-export const SchemaTable = ({ columns = mockColumns, readOnly = false }: SchemaTableProps) => {
-  const [localColumns, setLocalColumns] = useState<Column[]>(columns);
-  const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
-
+export const SchemaTable = ({
+  schemaState,
+  setSchemaState,
+  readOnly = false,
+}: SchemaTableProps) => {
   const getDataTypeLabel = (value: string) => {
     return dataTypeOptions.find((opt) => opt.value === value)?.label || value;
   };
@@ -98,105 +50,95 @@ export const SchemaTable = ({ columns = mockColumns, readOnly = false }: SchemaT
     return colors[dataType] || 'bg-neutral-500/10 text-neutral-400';
   };
 
+  const addColumn = () => {
+    setSchemaState((prev) => [
+      ...prev,
+      {
+        id: uuidv4(),
+        columnName: '',
+        dataType: DataType.STRING,
+        nullable: false,
+        description: '',
+      },
+    ]);
+  };
+
+  const removeColumn = (id: string) => {
+    setSchemaState((prev) => prev.filter((c) => c.id !== id));
+  };
+
+  const updateColumn = <K extends keyof Schema>(id: string, field: K, value: Schema[K]) => {
+    setSchemaState((prev) =>
+      prev.map((column) =>
+        column.id === id
+          ? {
+              ...column,
+              [field]: value,
+            }
+          : column,
+      ),
+    );
+  };
+
   return (
-    <div className="w-full overflow-x-auto">
-      <table className="w-full border-collapse">
-        <thead>
-          <tr className="border-b border-neutral-700">
-            <th className="w-10 py-3 px-2 text-left"></th>
-            <th className="py-3 px-3 text-left text-sm font-medium text-neutral-300">
-              Column Name
-            </th>
-            <th className="py-3 px-3 text-left text-sm font-medium text-neutral-300">Data Type</th>
-            <th className="py-3 px-3 text-left text-sm font-medium text-neutral-300">Nullable</th>
-            <th className="py-3 px-3 text-left text-sm font-medium text-neutral-300">
-              Description
-            </th>
-            {!readOnly && (
-              <th className="w-12 py-3 px-2 text-left text-sm font-medium text-neutral-400">
-                Actions
-              </th>
-            )}
-          </tr>
-        </thead>
+    <div className={'w-full overflow-x-auto overflow-y-visible h-full flex flex-col'}>
+      {schemaState.length !== 0 && (
+        <div className="flex-1 overflow-auto">
+          <table className="w-full border-collapse ">
+            <thead>
+              <tr className="border-b border-neutral-700 relative">
+                <th className="w-10 py-3 px-2 text-left"></th>
+                <th className="py-3 px-3 text-left text-sm font-medium text-neutral-300">
+                  Column Name
+                </th>
+                <th className="py-3 px-3 text-left text-sm font-medium text-neutral-300">
+                  Data Type
+                </th>
+                <th className="py-3 px-3 text-left text-sm font-medium text-neutral-300">
+                  Nullable
+                </th>
+                <th className="py-3 px-3 text-left text-sm font-medium text-neutral-300">
+                  Description
+                </th>
+                {!readOnly && (
+                  <th className="w-12 py-3 px-2 text-left text-sm font-medium text-neutral-400">
+                    Actions
+                  </th>
+                )}
+              </tr>
+            </thead>
 
-        <tbody>
-          {localColumns.map((column, index) => (
-            <tr
-              key={column.id}
-              className={clsx(
-                'border-b border-neutral-800/50 transition-colors',
-                dragOverIndex === index && 'bg-neutral-700/30',
-              )}
-            >
-              <td className="py-3 px-2 text-neutral-600 cursor-grab">
-                <MdDragIndicator className="w-4 h-4" />
-              </td>
+            <tbody>
+              {schemaState.map((column) => (
+                <SchemaRow
+                  key={column.id}
+                  column={column}
+                  readOnly={readOnly}
+                  onDelete={() => removeColumn(column.id)}
+                  onUpdate={(field, value) => updateColumn(column.id, field, value)}
+                />
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
 
-              <td className="py-3 px-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-mono text-neutral-200">{column.name}</span>
-                </div>
-              </td>
-
-              <td className="py-3 px-3">
-                <span
-                  className={clsx(
-                    'inline-flex px-2 py-1 rounded-md text-xs font-medium',
-                    getDataTypeColor(column.dataType),
-                  )}
-                >
-                  {getDataTypeLabel(column.dataType)}
-                </span>
-              </td>
-
-              <td className="py-3 px-3">
-                <span
-                  className={clsx(
-                    'text-xs',
-                    column.nullable ? 'text-yellow-400' : 'text-emerald-400',
-                  )}
-                >
-                  {column.nullable ? 'Yes' : 'No'}
-                </span>
-              </td>
-
-              <td className="py-3 px-3">
-                <span className="text-sm text-neutral-200 line-clamp-1">
-                  {column.description || '—'}
-                </span>
-              </td>
-
-              {!readOnly && (
-                <td className="py-3 px-2">
-                  <button
-                    type="button"
-                    className="p-1 text-neutral-500 hover:text-red-400 transition-colors"
-                  >
-                    <FaTrash className="w-3.5 h-3.5" />
-                  </button>
-                </td>
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {schemaState.length === 0 && (
+        <div className="flex-1 flex flex-col justify-center items-center text-neutral-500">
+          <p className="text-sm">No columns defined yet</p>
+          <p className="text-xs mt-1">{`Click "Add Column" to define your dataset schema`}</p>
+        </div>
+      )}
 
       {!readOnly && (
         <button
           type="button"
-          className="mt-4 flex items-center gap-2 px-4 py-2 rounded-lg border border-dashed border-neutral-600 text-neutral-400 hover:border-primary-500 hover:text-primary-400 transition-all duration-200 w-full justify-center"
+          onClick={addColumn}
+          className="flex items-center gap-2 px-4 py-2 rounded-lg border border-dashed border-neutral-600 text-neutral-400 hover:border-primary-500 hover:text-primary-400 transition-all duration-200 w-full justify-center"
         >
           <FaPlus className="w-3.5 h-3.5" />
           <span className="text-sm">Add Column</span>
         </button>
-      )}
-
-      {localColumns.length === 0 && (
-        <div className="text-center py-12 text-neutral-500">
-          <p className="text-sm">No columns defined yet</p>
-          <p className="text-xs mt-1">{`Click "Add Column" to define your dataset schema`}</p>
-        </div>
       )}
     </div>
   );

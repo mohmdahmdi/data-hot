@@ -15,6 +15,7 @@ import { useRootCategories } from '@/hooks/useRootCategories';
 import { useVisibilities } from '@/hooks/useVisibilities';
 import { useUsernames } from '@/hooks/useUsernames';
 import { useStatus } from '@/hooks/useStatus';
+import { DataType, Schema } from '@/types/datasets';
 
 type InformationState = {
   title: string;
@@ -34,7 +35,7 @@ const Page = () => {
   const [security, setSetcurity] = useState<SecurityState>({});
   const [acUsersSearch, setAcUsersSearch] = useState<string>();
   const [searchInput, setSearchInput] = useState<string>();
-
+  const [schema, setSchema] = useState<Schema[]>([]);
   //region Queries
   const { Licenses } = useLicenses();
 
@@ -52,6 +53,8 @@ const Page = () => {
 
     return () => clearTimeout(timeout);
   }, [searchInput]);
+
+  const handleCreateDataset = () => {};
 
   //region Variables
   const licenseOptions = Licenses?.map((l) => ({
@@ -99,7 +102,7 @@ const Page = () => {
         onChange={(val) => setInformation((prev) => ({ ...prev, category: val }))}
         placeholder="Select category"
         options={rootCategoriesOptions || []}
-        error='category select'
+        error="category select"
       />
       <SingleSelect
         label="Status"
@@ -107,7 +110,7 @@ const Page = () => {
         onChange={(val) => setInformation((prev) => ({ ...prev, status: val }))}
         placeholder="Select status"
         options={statusOptions || []}
-        error='ef efe '
+        error="ef efe "
       />
     </div>
   );
@@ -149,12 +152,14 @@ const Page = () => {
 
   const Schema = (
     <div className="space-y-4">
-      <div className="bg-neutral-800 rounded-lg p-4">
+      <div className="bg-neutral-800 rounded-lg p-4 overflow-visible h-105 flex flex-col">
         <h3 className="text-white text-sm font-medium mb-3">Column Definitions</h3>
         <p className="text-neutral-200 text-xs mb-4">
           Define the structure of your dataset. Each column represents a field in your data.
         </p>
-        <SchemaTable readOnly={false} />
+        <div className="flex-1 overflow-auto">
+          <SchemaTable schemaState={schema} setSchemaState={setSchema} readOnly={false} />
+        </div>
       </div>
     </div>
   );
@@ -185,7 +190,7 @@ const Page = () => {
         ]}
         showIcons={true}
       />
-      <div className='flex justify-end'>
+      <div className="flex justify-end">
         <Button style="primary" className="mt-2 mb-10" onClick={() => {}}>
           Create dataset
         </Button>

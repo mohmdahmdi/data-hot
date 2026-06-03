@@ -11,6 +11,9 @@ export class ColumnEntity {
   @Column()
   name: string;
 
+  @Column({ nullable: true })
+  description: string;
+
   @Column('boolean', { default: false })
   nullable: boolean;
 

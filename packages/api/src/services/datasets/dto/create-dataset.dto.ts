@@ -31,6 +31,10 @@ export class CreateColumnDto {
   @IsEnum(DataType)
   @IsOptional()
   data_type?: DataType;
+
+  @IsString()
+  @IsOptional()
+  description?: string;
 }
 
 export class CreateDatasetDto {

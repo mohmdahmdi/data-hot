@@ -61,3 +61,19 @@ export interface Status {
   code: string;
   status: string;
 }
+
+export enum DataType {
+  STRING = 'string',
+  INT = 'int',
+  FLOAT = 'float',
+  BOOLEAN = 'boolean',
+  TEXT = 'text',
+}
+
+export interface Schema {
+  id: string;
+  columnName: string;
+  dataType: DataType;
+  nullable: boolean;
+  description?: string;
+}

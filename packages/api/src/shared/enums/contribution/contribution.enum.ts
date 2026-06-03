@@ -7,3 +7,9 @@ export enum InputType {
   IMAGE = 'image',
   SWITCH = 'switcj',
 }
+
+export enum ContributionStatus {
+  PENDING = 'PENDING',
+  APPROVED = 'APPROVED',
+  REJECTED = 'REJECTED',
+}
