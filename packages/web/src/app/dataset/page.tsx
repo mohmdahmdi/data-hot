@@ -27,7 +27,7 @@ const Page = async ({ searchParams }: PageProps) => {
 
       <article className="grid grid-cols-2 gap-4 mt-4">
         {datasets.data.map((ds, idx) => (
-          <DatasetCard key={`ds-idx-${idx}`} dataset={ds} href={`/dataset/view/${ds.id}`} />
+          <DatasetCard key={`ds-idx-${idx}`} dataset={ds} href={`/dataset/${ds.id}`} />
         ))}
       </article>
     </section>
