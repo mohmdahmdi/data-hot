@@ -41,7 +41,7 @@ const Navbar = () => {
     <nav
       className={`fixed top-0 left-0 right-0 shadow-md z-50 transition-property-[transform,background-color] duration-300 ease-in-out border-b border-neutral-200/20 ${
         isVisible ? 'translate-y-0' : '-translate-y-full'
-      } ${lastScrollY < 1 ? 'bg-transparent shadow-none' : 'bg-neutral-700 border-none'} ${clsx(path === '/auth' ? 'hidden' : '')}`}
+      } ${lastScrollY < 1 ? 'bg-transparent shadow-none' : 'bg-neutral-800 border-none'} ${clsx(path === '/auth' ? 'hidden' : '')}`}
     >
       <div className="px-6 max-w-420 mx-auto py-5">
         <div className="flex justify-between items-center">

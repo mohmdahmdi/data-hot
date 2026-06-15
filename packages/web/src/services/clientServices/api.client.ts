@@ -1,5 +1,6 @@
 'use client';
 
+import { CreateDatasetPayload } from '@/app/dataset/new-dataset/page';
 import { axiosClient } from '@/lib/AxiosConfig';
 import { CategoryRoot, License, Status, Visibility } from '@/types/datasets';
 import { Username } from '@/types/users';
@@ -26,5 +27,10 @@ export async function getUsernames(search?: string): Promise<Username[]> {
 
 export async function getStatus(): Promise<Status[]> {
   const res = await axiosClient.get('/status');
+  return res.data;
+}
+
+export async function postDataset(body: CreateDatasetPayload): Promise<unknown> {
+  const res = await axiosClient.post('/datasets', body);
   return res.data;
 }

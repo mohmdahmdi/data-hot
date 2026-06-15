@@ -16,6 +16,9 @@ import { useVisibilities } from '@/hooks/useVisibilities';
 import { useUsernames } from '@/hooks/useUsernames';
 import { useStatus } from '@/hooks/useStatus';
 import { DataType, Schema } from '@/types/datasets';
+import { useCreateDataset } from '@/hooks/useCreateDataset';
+import clsx from 'clsx';
+import { errorMessage } from '@/utils/toasts';
 
 type InformationState = {
   title: string;
@@ -30,18 +33,33 @@ type SecurityState = {
   accessibleUsers?: string[] | null;
 };
 
+export type CreateDatasetPayload = InformationState &
+  SecurityState & {
+    columns?: { name: string; nullable?: boolean; data_type?: DataType; description?: string }[];
+  };
+
 const Page = () => {
   const [information, setInformation] = useState<InformationState>({ title: '' });
   const [security, setSetcurity] = useState<SecurityState>({});
   const [acUsersSearch, setAcUsersSearch] = useState<string>();
   const [searchInput, setSearchInput] = useState<string>();
   const [schema, setSchema] = useState<Schema[]>([]);
+  // const [errors, setErrors] = useState();
+
   //region Queries
   const { Licenses } = useLicenses();
 
   const { RootCategories } = useRootCategories();
   const { Visibilities } = useVisibilities();
   const { Status } = useStatus();
+  const {
+    mutate: mutateCreateDataset,
+    isPending: isPendingDataset,
+    isSuccess: isSuccessDataset,
+    error: errorDataset,
+  } = useCreateDataset((error) => {
+    errorMessage(error.message);
+  });
 
   const { Usernames, isLoadingUsernames } = useUsernames({ search: acUsersSearch });
 
@@ -54,7 +72,27 @@ const Page = () => {
     return () => clearTimeout(timeout);
   }, [searchInput]);
 
-  const handleCreateDataset = () => {};
+  const handleCreateDataset = () => {
+    const body = {
+      title: information.title,
+      description: information.description,
+      license: security.license,
+      status: Status?.find((predicate) => predicate.code === information.status)?.status,
+      visibility: Visibilities?.find((predicate) => predicate.code === security.visibility)
+        ?.visibility,
+      categoryId: information.category?.[0],
+      columns: schema.map((col) => ({
+        name: col.columnName,
+        description: col.description,
+        nullable: col.nullable,
+        data_type: col.dataType,
+      })),
+      accessibleUserIds: security.accessibleUsers,
+    };
+
+    mutateCreateDataset(body);
+    console.log(body);
+  };
 
   //region Variables
   const licenseOptions = Licenses?.map((l) => ({
@@ -102,7 +140,6 @@ const Page = () => {
         onChange={(val) => setInformation((prev) => ({ ...prev, category: val }))}
         placeholder="Select category"
         options={rootCategoriesOptions || []}
-        error="category select"
       />
       <SingleSelect
         label="Status"
@@ -110,7 +147,6 @@ const Page = () => {
         onChange={(val) => setInformation((prev) => ({ ...prev, status: val }))}
         placeholder="Select status"
         options={statusOptions || []}
-        error="ef efe "
       />
     </div>
   );
@@ -191,8 +227,12 @@ const Page = () => {
         showIcons={true}
       />
       <div className="flex justify-end">
-        <Button style="primary" className="mt-2 mb-10" onClick={() => {}}>
-          Create dataset
+        <Button
+          style="primary"
+          className={clsx('mt-2 mb-10 w-32!', isPendingDataset && 'bg-primary-400/50!')}
+          onClick={handleCreateDataset}
+        >
+          {!isPendingDataset ? 'Create dataset' : 'Creating...'}
         </Button>
       </div>
     </section>
