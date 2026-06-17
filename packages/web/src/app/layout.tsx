@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import { Roboto_Condensed  } from 'next/font/google';
+import { Roboto_Condensed } from 'next/font/google';
 import './globals.css';
 import ReactQueryProvider from '../providers/ReactQueryProvider';
-import Navbar from '../components/Navbar';
-import UiContextProvider from '@/components/UiContextProvider';
+import SideBar from '@/components/sideBar/SideBar';
+import TopBar from '../components/topBar/TopBar';
 
 const robotoCondensed = Roboto_Condensed({
   variable: '--font-roboto-condensed',
@@ -24,11 +24,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${robotoCondensed.variable} antialiased flex flex-col items-center`}>
+      <body className={`${robotoCondensed.variable} antialiased flex`}>
         <ReactQueryProvider>
-          <Navbar />
-          <UiContextProvider>{children}</UiContextProvider>
-          {/* <Footer /> */}
+          <SideBar />
+          <main className="flex-1 min-h-screen">
+            <TopBar />
+            {children}
+          </main>
         </ReactQueryProvider>
       </body>
     </html>

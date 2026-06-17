@@ -103,7 +103,7 @@
     var(--color-primary-900) 400%
   );
 
-  --color-background: #1e272e;
+  --color-background: #e8eaec;
 
   /* Border Radius */
   --radius-default: 16px;
@@ -135,7 +135,7 @@
 }
 
 body {
-  @apply bg-background text-white;
+  @apply bg-background text-black text-sm ;
   font-family: var(--font-roboto);
 }
 
@@ -149,14 +149,6 @@ body {
 
 .animate-marquee:hover {
   animation-play-state: paused;
-}
-
-.ltr {
-  direction: ltr !important;
-}
-
-.rtl {
-  direction: rtl !important;
 }
 
 ::-webkit-scrollbar {
