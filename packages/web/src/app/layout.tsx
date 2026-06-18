@@ -1,12 +1,19 @@
 import type { Metadata } from 'next';
-import { Roboto_Condensed } from 'next/font/google';
+import { Roboto, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import ReactQueryProvider from '../providers/ReactQueryProvider';
 import SideBar from '@/components/sideBar/SideBar';
 import TopBar from '../components/topBar/TopBar';
 
-const robotoCondensed = Roboto_Condensed({
+const robotoCondensed = Roboto({
   variable: '--font-roboto-condensed',
+  subsets: ['latin'],
+  weight: ['300', '400', '700'],
+  display: 'swap',
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  variable: '--font-jetbrains_mono',
   subsets: ['latin'],
   weight: ['300', '400', '700'],
   display: 'swap',
@@ -24,9 +31,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${robotoCondensed.variable} antialiased`}>
+      <body className={`${robotoCondensed.variable} ${jetBrainsMono.variable} antialiased`}>
         <ReactQueryProvider>
-          <div className='flex min-h-screen'>
+          <div className="flex min-h-screen">
             <SideBar />
             <main className="flex-1 min-h-screen">
               <TopBar />

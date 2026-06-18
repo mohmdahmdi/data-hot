@@ -124,7 +124,7 @@
   --screen-max-xl: (max-width: 1279px);
   --screen-max-2xl: (max-width: 1535px);
 
-  --font-roboto: 'Roboto Condensed', 'Vazirmatn', sans-serif;
+  --font-roboto: 'Lucida', 'Vazirmatn', sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -135,8 +135,12 @@
 }
 
 body {
-  @apply bg-background text-black text-sm ;
-  font-family: var(--font-roboto);
+  @apply bg-background text-black text-sm;
+  font-family: Tahoma;  
+}
+
+.font-jetbrains {
+  font-family: var(--font-jetbrains_mono);
 }
 
 .main {
@@ -144,7 +148,7 @@ body {
 }
 
 .container {
-  @apply pt-20 px-6 max-w-420 flex flex-col;
+  @apply pt-4 px-6 max-w-420 flex flex-col;
 }
 
 .animate-marquee:hover {
