@@ -24,13 +24,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${robotoCondensed.variable} antialiased flex`}>
+      <body className={`${robotoCondensed.variable} antialiased`}>
         <ReactQueryProvider>
-          <SideBar />
-          <main className="flex-1 min-h-screen">
-            <TopBar />
-            {children}
-          </main>
+          <div className='flex min-h-screen'>
+            <SideBar />
+            <main className="flex-1 min-h-screen">
+              <TopBar />
+              {children}
+            </main>
+          </div>
         </ReactQueryProvider>
       </body>
     </html>

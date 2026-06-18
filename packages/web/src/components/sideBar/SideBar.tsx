@@ -18,7 +18,7 @@ const SideBar = () => {
   const [open, setOpen] = useState(false);
   return (
     <nav
-      className="h-screen left-0 bg-black px-2"
+      className="h-screen left-0 top-0 bg-black px-2 sticky"
       onMouseOver={() => setOpen(true)}
       onMouseOut={() => setOpen(false)}
     >
