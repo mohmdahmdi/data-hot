@@ -6,17 +6,22 @@ type Props = {
   icon: IconType;
   title: string;
   onClick: () => void;
-  open: boolean
+  open: boolean;
 };
 
-const SideBarHeader = ({ icon, title, onClick, open }: Props) => {
+const SideBarHeader = ({ icon: Icon, title, onClick, open }: Props) => {
   return (
-    <div
-      onClick={onClick}
-      className={`flex items-center gap-2 cursor-pointer px-2 py-2 transition-colors duration-200 w-full font-bold text-lg h-11`}
-    >
-      {icon({ size: 15, color: 'white' })}
-      <span className={clsx("text-white", !open && 'hidden!')}>{title}</span>
+    <div onClick={onClick} className="flex items-center h-11 px-3 overflow-hidden cursor-pointer">
+      <Icon size={15} className="shrink-0 text-white" />
+
+      <span
+        className={clsx(
+          'ml-3 whitespace-nowrap font-bold text-lg text-white transition-all duration-200',
+          open ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2 pointer-events-none',
+        )}
+      >
+        {title}
+      </span>
     </div>
   );
 };
