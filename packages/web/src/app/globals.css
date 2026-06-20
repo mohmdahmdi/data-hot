@@ -4,7 +4,6 @@
   --background: #ffffff;
   --foreground: #171717;
   direction: ltr;
-  font-weight: 300;
 }
 
 @theme inline {
@@ -41,6 +40,10 @@
 
 @utility bg-gradient-mixed {
   background: var(--color-gradient-mixed);
+}
+
+@utility font-jetbrains {
+  font-family: var(--font-jetbrains-mono);
 }
 
 @theme {
@@ -136,11 +139,7 @@
 
 body {
   @apply bg-background text-black text-sm;
-  font-family: Tahoma;  
-}
-
-.font-jetbrains {
-  font-family: var(--font-jetbrains_mono);
+  font-family: var(--font-roboto-condensed);
 }
 
 .main {
@@ -148,7 +147,7 @@ body {
 }
 
 .container {
-  @apply pt-4 px-6 max-w-420 flex flex-col;
+  @apply pt-4 px-6 flex w-full flex-col;
 }
 
 .animate-marquee:hover {

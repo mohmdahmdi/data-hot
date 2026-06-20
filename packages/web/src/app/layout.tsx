@@ -8,14 +8,14 @@ import TopBar from '../components/topBar/TopBar';
 const robotoCondensed = Roboto({
   variable: '--font-roboto-condensed',
   subsets: ['latin'],
-  weight: ['300', '400', '700'],
+  weight: "variable",
   display: 'swap',
 });
 
 const jetBrainsMono = JetBrains_Mono({
-  variable: '--font-jetbrains_mono',
+  variable: '--font-jetbrains-mono', // Note: hyphen (-) 
+  weight: "variable",
   subsets: ['latin'],
-  weight: ['300', '400', '700'],
   display: 'swap',
 });
 
