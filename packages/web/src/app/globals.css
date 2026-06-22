@@ -146,7 +146,7 @@ body {
   @apply px-2;
 }
 
-.container {
+.page-container {
   @apply pt-4 px-6 flex w-full flex-col;
 }
 
