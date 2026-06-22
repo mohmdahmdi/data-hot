@@ -10,6 +10,7 @@ import SystemActivity from '../../components/systemActivity/SystemActivity';
 import Progress from '@/components/kpi/Progress';
 import KeyValue from '@/components/kpi/KeyValue';
 import Button from '@/components/Button';
+import ContributionTable from '../../components/contributionTable/contributionTable';
 
 const Page = () => {
   return (
@@ -108,7 +109,7 @@ const Page = () => {
       </section>
 
       <section className="grid grid-cols-4 gap-x-2 mt-4 h-200">
-        <div className="col-span-3">r</div>
+        <ContributionTable />
         <SystemActivity />
       </section>
 
