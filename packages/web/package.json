@@ -17,6 +17,8 @@
     "@tanstack/react-table": "^8.21.3",
     "@types/moment-jalaali": "^0.7.9",
     "axios": "^1.11.0",
+    "echarts": "^6.1.0",
+    "echarts-for-react": "^3.0.6",
     "framer-motion": "^12.23.27",
     "minidenticons": "4.2.1",
     "moment-jalaali": "^0.10.4",

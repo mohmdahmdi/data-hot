@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 import React from 'react';
 import { PageTitle } from '../../components/PageTitle';
@@ -11,6 +11,7 @@ import Progress from '@/components/kpi/Progress';
 import KeyValue from '@/components/kpi/KeyValue';
 import Button from '@/components/Button';
 import ContributionTable from '../../components/contributionTable/contributionTable';
+import ContributionTrend from '@/components/contributionChart/ContributionChart';
 
 const Page = () => {
   return (
@@ -98,7 +99,10 @@ const Page = () => {
                     { key: 'Normal', value: 2 },
                   ]}
                 />
-                <Button className="flex items-center gap-x-2 justify-center w-full mt-4" onClick={() => {}} >
+                <Button
+                  className="flex items-center gap-x-2 justify-center w-full mt-4"
+                  onClick={() => {}}
+                >
                   <FaArrowRight />
                   <p>Review Now</p>
                 </Button>
@@ -113,9 +117,12 @@ const Page = () => {
         <SystemActivity />
       </section>
 
-      <section className="w-full h-200"></section>
+      <section className="grid grid-cols-4 gap-x-2 mt-4">
+        <ContributionTrend />
+      </section>
     </main>
   );
 };
 
 export default Page;
+ 
