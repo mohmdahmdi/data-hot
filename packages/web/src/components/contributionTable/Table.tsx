@@ -89,11 +89,11 @@ const datasets: Dataset[] = [
   },
 ];
 
-function StatusBadge({ status }: { status: DatasetStatus }): React.ReactElement {
+function StatusBadge({ status }: { status: DatasetStatus }) {
   switch (status) {
     case 'Verified':
       return (
-        <div className="flex items-center justify-center gap-2 bg-black px-3 py-1.5 text-xs font-medium text-white">
+        <div className="flex items-center gap-2 bg-black px-3 py-1.5 text-xs font-medium text-white">
           <FiCheckCircle className="h-3.5 w-3.5" />
           Verified
         </div>
@@ -101,7 +101,7 @@ function StatusBadge({ status }: { status: DatasetStatus }): React.ReactElement 
 
     case 'Pending':
       return (
-        <div className="flex items-center justify-center gap-2 border border-neutral-400 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700">
+        <div className="flex items-center gap-2 border border-neutral-300 px-3 py-1.5 text-xs text-neutral-700">
           <FiClock className="h-3.5 w-3.5" />
           Pending
         </div>
@@ -109,7 +109,7 @@ function StatusBadge({ status }: { status: DatasetStatus }): React.ReactElement 
 
     case 'Draft':
       return (
-        <div className="flex items-center justify-center gap-2 border border-neutral-400 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700">
+        <div className="flex items-center gap-2 border border-neutral-300 px-3 py-1.5 text-xs text-neutral-700">
           <FiFileText className="h-3.5 w-3.5" />
           Draft
         </div>
@@ -117,115 +117,108 @@ function StatusBadge({ status }: { status: DatasetStatus }): React.ReactElement 
   }
 }
 
-export default function DatasetTable() {
+export default function Table() {
   return (
-    <div className="w-full overflow-hidden bg-white">
-      <div className="overflow-x-auto">
-        <table className="w-full">
-          <thead>
-            <tr className="bg-black text-left text-xs font-semibold uppercase tracking-wide text-white">
-              <th className="w-14 border-r border-neutral-800 px-4 py-4">
-                <input type="checkbox" />
-              </th>
+    <div className="flex-1 bg-white">
+      <div className="grid grid-cols-[56px_1fr_100px_170px_150px_100px_120px] bg-black text-xs font-semibold uppercase tracking-wide text-white h-12">
+        <div className="flex items-center border-r border-neutral-800 px-4">
+          <input type="checkbox" />
+        </div>
 
-              <th className="border-r border-neutral-800 px-5 py-4">Dataset Name</th>
+        <div className="flex items-center border-r border-neutral-800 px-5">Dataset Name</div>
 
-              <th className="w-28 border-r border-neutral-800 px-5 py-4 text-center">Ver</th>
+        <div className="flex items-center justify-center border-r border-neutral-800">Ver</div>
 
-              <th className="w-44 border-r border-neutral-800 px-5 py-4 text-center">Status</th>
+        <div className="flex items-center justify-center border-r border-neutral-800">Status</div>
 
-              <th className="w-48 border-r border-neutral-800 px-5 py-4 text-center">
-                Last Updated
-              </th>
+        <div className="flex items-center justify-center border-r border-neutral-800">
+          Last Updated
+        </div>
 
-              <th className="w-28 border-r border-neutral-800 px-5 py-4 text-center">Rows</th>
+        <div className="flex items-center justify-center border-r border-neutral-800">Rows</div>
 
-              <th className="w-40 px-5 py-4 text-center">Actions</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {datasets.map((dataset) => (
-              <tr key={dataset.id} className="border-b border-gray-100 hover:bg-neutral-50">
-                <td className="border-r border-gray-100 px-4 py-5">
-                  <input type="checkbox" defaultChecked={dataset.selected} />
-                </td>
-
-                <td className="border-r border-gray-100 px-5 py-5">
-                  <div className="flex items-start gap-3">
-                    <div
-                      className={`mt-2 h-2.5 w-2.5 rounded-full ${
-                        dataset.status === 'Verified' ? 'bg-black' : 'bg-neutral-400'
-                      }`}
-                    />
-
-                    <div>
-                      <div className="text-base font-medium text-neutral-900">{dataset.name}</div>
-
-                      <div className="mt-1 text-sm font-jetbrains text-gray-400">
-                        {dataset.tags.join(' · ')}
-                      </div>
-                    </div>
-                  </div>
-                </td>
-
-                <td className="border-r border-gray-100 px-5 py-5">
-                  <span className="flex justify-center items-center text-gray-500 px-3 py-1 text-sm">
-                    {dataset.version}
-                  </span>
-                </td>
-
-                <td className="border-r border-gray-100 px-5 py-5">
-                  <StatusBadge status={dataset.status} />
-                </td>
-
-                <td className="border-r border-gray-100 px-5 py-5 font-mono text-sm text-neutral-700 text-center">
-                  {dataset.lastUpdated}
-                </td>
-
-                <td className="border-r border-gray-100 px-5 py-5 font-mono text-sm text-neutral-700 text-center">
-                  {dataset.rows}
-                </td>
-
-                <td className="px-5 py-5 text-gray-500">
-                  <div className="flex items-center gap-2">
-                    <button className="cursor-pointer p-2 transition hover:text-gray-700">
-                      <FiEye className="h-4 w-4" />
-                    </button>
-
-                    <button className="cursor-pointer p-2 transition hover:text-gray-700">
-                      <FiEdit2 className="h-4 w-4" />
-                    </button>
-
-                    <button className="cursor-pointer p-2 transition hover:text-gray-700">
-                      <FiMoreHorizontal className="h-4 w-4" />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="flex items-center justify-center">Actions</div>
       </div>
 
-      {/* Footer */}
+      <div className="h-155 overflow-y-auto">
+        <div className="grid h-full grid-rows-7 divide-y divide-neutral-100">
+          {datasets.map((dataset) => (
+            <div
+              key={dataset.id}
+              className="grid grid-cols-[56px_1fr_100px_170px_150px_100px_120px] hover:bg-neutral-50"
+            >
+              <div className="flex items-center border-r border-neutral-100 px-4">
+                <input type="checkbox" defaultChecked={dataset.selected} />
+              </div>
 
-      <div className="flex items-center justify-between border-t border-gray-100 px-6 py-4">
-        <div className="flex items-center gap-3 text-sm text-gray-400 font-jetbrains">
+              <div className="flex items-center gap-3 border-r border-neutral-100 px-5 py-4">
+                <div
+                  className={`h-2.5 w-2.5 ${
+                    dataset.status === 'Verified' ? 'bg-black' : 'bg-neutral-400'
+                  }`}
+                />
+
+                <div className="min-w-0">
+                  <div className="truncate text-sm font-medium text-neutral-900">
+                    {dataset.name}
+                  </div>
+
+                  <div className="mt-1 truncate font-jetbrains text-xs text-neutral-400">
+                    {dataset.tags.join(' · ')}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-center border-r border-neutral-100 text-sm text-neutral-500">
+                {dataset.version} 
+              </div>
+
+              <div className="flex items-center justify-center border-r border-neutral-100">
+                <StatusBadge status={dataset.status} />
+              </div>
+
+              <div className="flex items-center justify-center border-r border-neutral-100 font-mono text-sm text-neutral-700">
+                {dataset.lastUpdated}
+              </div>
+
+              <div className="flex items-center justify-center border-r border-neutral-100 font-mono text-sm text-neutral-700">
+                {dataset.rows}
+              </div>
+
+              <div className="flex items-center justify-center gap-2 text-neutral-500">
+                <button className="p-2 hover:text-black">
+                  <FiEye />
+                </button>
+
+                <button className="p-2 hover:text-black">
+                  <FiEdit2 />
+                </button>
+
+                <button className="p-2 hover:text-black">
+                  <FiMoreHorizontal />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between border-t border-neutral-100 px-6 py-4 h-19">
+        <div className="flex items-center gap-3 text-sm text-neutral-400">
           <span>Showing 10</span>
-          <span>Of 12 datasets</span>
+          <span>of 12 datasets</span>
 
           <button className="underline hover:text-black">View all</button>
         </div>
 
         <div className="flex items-center gap-2">
-          <button className="border px-3 py-2 hover:bg-neutral-100">‹</button>
+          <button className="border border-neutral-200 px-3 py-2 hover:bg-neutral-100">‹</button>
 
           <button className="bg-black px-4 py-2 text-white">1</button>
 
-          <button className="border px-4 py-2 hover:bg-neutral-100">2</button>
+          <button className="border border-neutral-200 px-4 py-2 hover:bg-neutral-100">2</button>
 
-          <button className="border px-3 py-2 hover:bg-neutral-100">›</button>
+          <button className="border border-neutral-200 px-3 py-2 hover:bg-neutral-100">›</button>
         </div>
       </div>
     </div>

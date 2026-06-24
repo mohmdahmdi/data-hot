@@ -10,8 +10,9 @@ import SystemActivity from '../../components/systemActivity/SystemActivity';
 import Progress from '@/components/kpi/Progress';
 import KeyValue from '@/components/kpi/KeyValue';
 import Button from '@/components/Button';
-import ContributionTable from '../../components/contributionTable/contributionTable';
+import ContributionTable from '../../components/contributionTable/ContributionTable';
 import ContributionTrend from '@/components/contributionChart/ContributionChart';
+import DatasetBreakdown from '../../components/datasetBreakdown/DatasetBreakdown';
 
 const Page = () => {
   return (
@@ -50,7 +51,7 @@ const Page = () => {
                 <span>Level 4</span>
               </p>
             }
-            value="1,284"
+            value="8.4"
             valueSub="pts"
             footer={
               <Progress
@@ -70,7 +71,7 @@ const Page = () => {
                 <span>Live</span>
               </p>
             }
-            value="1,284"
+            value="12"
             footer={
               <KeyValue
                 fields={[
@@ -89,7 +90,7 @@ const Page = () => {
                 <GoGitMerge />
               </span>
             }
-            value="1,284"
+            value="3"
             valueSub="open"
             footer={
               <>
@@ -117,12 +118,12 @@ const Page = () => {
         <SystemActivity />
       </section>
 
-      <section className="grid grid-cols-4 gap-x-2 mt-4">
+      <section className="grid grid-cols-3 gap-x-2 mt-4">
         <ContributionTrend />
+        <DatasetBreakdown />
       </section>
     </main>
   );
 };
 
 export default Page;
- 

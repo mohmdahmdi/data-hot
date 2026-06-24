@@ -160,7 +160,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-neutral-800) !important;
+  background: var(--color-neutral-200) !important;
   border-radius: 10px !important;
 }
 
@@ -175,5 +175,5 @@ body {
 
 * {
   scrollbar-width: thin !important;
-  scrollbar-color: var(--color-neutral-500) var(--color-neutral-800) !important;
+  scrollbar-color: var(--color-neutral-500) var(--color-neutral-100) !important;
 }
