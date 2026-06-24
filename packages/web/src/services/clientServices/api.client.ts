@@ -1,6 +1,6 @@
 'use client';
 
-import { CreateDatasetPayload } from '@/app/dataset/new-dataset/page';
+import { CreateDatasetPayload } from '@/app/datasets/new-dataset/page';
 import { axiosClient } from '@/lib/AxiosConfig';
 import { CategoryRoot, License, Status, Visibility } from '@/types/datasets';
 import { Username } from '@/types/users';

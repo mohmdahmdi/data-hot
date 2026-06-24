@@ -1,4 +1,4 @@
-import { CreateDatasetPayload } from '@/app/dataset/new-dataset/page';
+import { CreateDatasetPayload } from '@/app/datasets/new-dataset/page';
 import services from '@/services/clientServices';
 import { useMutation } from '@tanstack/react-query';
 import type { DefaultError } from '@tanstack/react-query';
