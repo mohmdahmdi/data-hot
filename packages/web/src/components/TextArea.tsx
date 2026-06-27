@@ -36,7 +36,8 @@ const TextArea = (props: Props) => {
           `text-sm font-medium text-neutral-300 transition-all duration-200 ease-in-out pointer-events-none`,
           props.dynamicLabel && 'absolute z-10',
           props.dynamicLabel && !hasValue && 'top-3 left-3',
-          props.dynamicLabel && hasValue &&
+          props.dynamicLabel &&
+            hasValue &&
             '-top-2 left-3 bg-primary-600/20 text-primary-400 px-2 rounded-full backdrop-blur-sm text-xs',
         )}
       >
@@ -71,17 +72,13 @@ const TextArea = (props: Props) => {
         )}
       />
 
-      {/* Character counter */}
       {props.maxLength && (
         <div className="text-right text-xs text-neutral-500 mt-1">
           {internalValue.length} / {props.maxLength}
         </div>
       )}
 
-      {/* Error message */}
-      {props.error && (
-        <p className="mt-1 text-sm text-red-500">{props.error}</p>
-      )}
+      {props.error && <p className="mt-1 text-sm text-red-500">{props.error}</p>}
     </div>
   );
 };

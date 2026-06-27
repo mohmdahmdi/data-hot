@@ -5,7 +5,7 @@ const ButtonStyled = {
   primary: 'bg-black text-white hover:bg-neutral-800',
   'primary-outlined': 'border border-black text-black hover:bg-neutral-100',
   neutral: 'bg-neutral-200 text-black hover:bg-neutral-300',
-  'neutral-outlined': 'border border-neutral-400 text-black hover:bg-neutral-100',
+  'neutral-outlined': 'border border-gray-300 text-gray-500 hover:bg-gray-50 bg-white',
   secondary: 'bg-white text-black border border-neutral-300 hover:bg-neutral-100',
   'secondary-outlined': 'border border-neutral-500 text-black hover:border-black',
 };

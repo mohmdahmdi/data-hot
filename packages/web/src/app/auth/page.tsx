@@ -67,7 +67,7 @@ export default function LoginPage() {
       });
 
       router.push('/dataset');
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
       if (err.response?.status === 409) {
         setError('User with this email already exists');
@@ -191,7 +191,6 @@ export default function LoginPage() {
           </p>
         </div>
 
-        {/* spanning div */}
         <div
           className={`${clsx(
             'absolute top-0 w-1/2 h-full bg-gradient-neutral shadow-e3 flex flex-col items-center justify-center transition-all duration-700',

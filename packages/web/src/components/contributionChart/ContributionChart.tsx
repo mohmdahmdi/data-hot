@@ -145,8 +145,6 @@ export default function ContributionTrend() {
         </div>
       </div>
 
-      {/* Chart */}
-
       <div className="px-6 pt-6">
         <ReactECharts
           option={option}
@@ -156,8 +154,6 @@ export default function ContributionTrend() {
           }}
         />
       </div>
-
-      {/* Stats */}
 
       <div className="border-t border-gray-100 px-6 py-5">
         <div className="flex flex-wrap items-start justify-between gap-8">

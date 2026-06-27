@@ -1,36 +1,38 @@
+'use client';
+
+import React from 'react';
 import { PageTitle } from '../../components/PageTitle';
-import services from '@/services/serverServices';
-import DatasetCard from '@/components/DatasetCard';
-import DatasetFilters from '@/components/DatasetFilters';
+import Button from '@/components/Button';
+import { FaFileExport, FaPlus } from 'react-icons/fa';
+import DatasetFilters from '../../components/datasetExplorer/DatasetFilters';
+import DatasetCard from '@/components/datasetExplorer/DatasetCard';
 
-interface PageProps {
-  searchParams: Promise<{
-    search?: string;
-    type?: string;
-    sort?: string;
-  }>;
-}
-
-const Page = async ({ searchParams }: PageProps) => {
-  const params = await searchParams;
-  const datasets = await services.getDatasets();
-
+const Page = () => {
   return (
-    <section className="w-5xl">
-      <PageTitle title="Datasets" subtitle="create and manage your datasets!" />
-
-      <DatasetFilters
-        search={params.search ?? ''}
-        type={params.type ?? ''}
-        sort={params.sort ?? ''}
-      />
-
-      <article className="grid grid-cols-2 gap-4 mt-4">
-        {datasets.data.map((ds, idx) => (
-          <DatasetCard key={`ds-idx-${idx}`} dataset={ds} href={`/datasets/${ds.id}`} />
+    <main className="page-container">
+      <header className="flex justify-between items-center">
+        <PageTitle
+          title="Dataset Explorer"
+          subtitle="Browse, search and fork public datasets · 2,841 datasets indexed"
+        />
+        <div className="flex gap-x-2 h-fit">
+          <Button onClick={() => {}}>
+            <FaPlus />
+            New dataset
+          </Button>
+          <Button onClick={() => {}} style="neutral-outlined">
+            <FaFileExport />
+            New dataset
+          </Button>
+        </div>
+      </header>
+      <DatasetFilters />
+      <div className="grid grid-cols-4 gap-2 mt-4">
+        {[...Array(12)].map((_, idx) => (
+          <DatasetCard key={`dataset-idx-${idx}`} />
         ))}
-      </article>
-    </section>
+      </div>
+    </main>
   );
 };
 

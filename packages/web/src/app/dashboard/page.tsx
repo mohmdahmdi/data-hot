@@ -10,9 +10,9 @@ import SystemActivity from '../../components/systemActivity/SystemActivity';
 import Progress from '@/components/kpi/Progress';
 import KeyValue from '@/components/kpi/KeyValue';
 import Button from '@/components/Button';
-import ContributionTable from '../../components/contributionTable/ContributionTable';
 import ContributionTrend from '@/components/contributionChart/ContributionChart';
 import DatasetBreakdown from '../../components/datasetBreakdown/DatasetBreakdown';
+import ContributionTable from '@/components/contributionTable/contributionTable';
 
 const Page = () => {
   return (

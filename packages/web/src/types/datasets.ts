@@ -5,6 +5,8 @@ export type Column = {
   data_type: string;
 };
 
+export type DatasetStatus = 'Verified' | 'Pending' | 'Draft';
+
 export type Version = string | unknown;
 
 export type MyDataset = {
