@@ -46,12 +46,12 @@ const Page = () => {
         />
 
         <div className="flex gap-2">
-          <Button style="neutral-outlined">
+          <Button style="neutral-outlined" onClick={() => {}}>
             <FaSave />
             Save Draft
           </Button>
 
-          <Button>
+          <Button onClick={() => {}}>
             <FaUpload />
             Publish
           </Button>
