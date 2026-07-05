@@ -19,12 +19,16 @@ import { JwtAuthGuard } from 'src/shared/guards/jwt-auth.guard';
 import { CurrentUser } from 'src/shared/decorators/current-user.decorator';
 import type { CurrentUserType } from 'src/shared/decorators/current-user.decorator';
 import { ApiBearerAuth, ApiCookieAuth } from '@nestjs/swagger';
+import { UsersService } from '../users/users.service';
 
 @Controller('auth')
 @ApiBearerAuth('JWT-auth')
 @ApiCookieAuth('accessToken')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(
+    private readonly authService: AuthService,
+    private readonly usersService: UsersService,
+  ) {}
 
   @Post('register')
   async register(@Body() registerDto: RegisterDto, @Res({ passthrough: true }) response: Response) {
@@ -55,7 +59,7 @@ export class AuthController {
   @Post('login')
   @HttpCode(HttpStatus.OK)
   async login(@Body() loginDto: LoginDto, @Res({ passthrough: true }) response: Response) {
-    const { accessToken, refreshToken } = await this.authService.login(loginDto);
+    const { accessToken, refreshToken, user } = await this.authService.login(loginDto);
 
     response.cookie('accessToken', accessToken, {
       httpOnly: true,
@@ -73,6 +77,7 @@ export class AuthController {
       path: '/',
     });
 
+    await this.usersService.dailyLoginStreakIncrement(user.id);
     return {
       message: 'Login successful',
       user: {

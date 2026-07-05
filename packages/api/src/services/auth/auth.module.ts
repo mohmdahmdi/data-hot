@@ -9,6 +9,7 @@ import { User } from '../users/entities/user.entity';
 import { JwtStrategy } from 'src/shared/strategies/jwt.strategy';
 import { LocalStrategy } from 'src/shared/strategies/local.strategy';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { UsersModule } from '../users/users.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
       }),
       inject: [ConfigService],
     }),
+    UsersModule,
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtStrategy, LocalStrategy],

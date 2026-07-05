@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { User } from './entities/user.entity';
@@ -42,6 +42,56 @@ export class UsersService {
     return users;
   }
 
+  async dailyLoginStreakIncrement(userId: string) {
+    const user = await this.userRepository.findOne({
+      where: { id: userId },
+    });
+
+    if (!user) {
+      throw new NotFoundException(`User with ID ${userId} not found`);
+    }
+
+    const now = new Date();
+
+    if (!user.lastLoginAt) {
+      user.dailyLoginStreak = 1;
+      user.lastLoginAt = now;
+      return this.userRepository.save(user);
+    }
+
+    const lastLogin = new Date(user.lastLoginAt);
+
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const lastDay = new Date(lastLogin.getFullYear(), lastLogin.getMonth(), lastLogin.getDate());
+
+    const diffDays = Math.floor((today.getTime() - lastDay.getTime()) / (1000 * 60 * 60 * 24));
+
+    if (diffDays === 0) {
+      return user;
+    }
+
+    if (diffDays === 1) {
+      user.dailyLoginStreak += 1;
+    } else {
+      user.dailyLoginStreak = 1;
+    }
+
+    user.lastLoginAt = now;
+
+    return this.userRepository.save(user);
+  }
+
+  async getDailyLoginStreak(userId: string) {
+    const user = await this.userRepository.findOne({
+      where: { id: userId },
+    });
+
+    if (!user) {
+      throw new NotFoundException(`User with ID ${userId} not found`);
+    }
+
+    return { dailyLoginStreakCount: user.dailyLoginStreak };
+  }
   findOne(id: number) {
     return `This action returns a #${id} user`;
   }

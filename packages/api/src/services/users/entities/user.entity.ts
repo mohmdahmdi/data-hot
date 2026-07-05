@@ -52,6 +52,9 @@ export class User {
   @Column({ nullable: true })
   lastLoginAt: Date;
 
+  @Column({ nullable: true, default: 1, type: 'int' })
+  dailyLoginStreak: number;
+
   @DeleteDateColumn()
   deletedAt: Date;
 

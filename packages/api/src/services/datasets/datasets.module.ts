@@ -22,6 +22,6 @@ import { StatusController } from './status.controller';
     StatusController,
   ],
   providers: [DatasetsService],
-  exports: [TypeOrmModule],
+  exports: [TypeOrmModule, DatasetsService],
 })
 export class DatasetsModule {}
