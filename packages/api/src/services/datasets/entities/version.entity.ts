@@ -5,6 +5,7 @@ import {
   CreateDateColumn,
   ManyToOne,
   JoinColumn,
+  RelationId,
 } from 'typeorm';
 import { Dataset } from './dataset.entity';
 import { User } from 'src/services/users/entities/user.entity';
@@ -14,7 +15,7 @@ export class Version {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ name: 'dataset_id' })
+  @RelationId((version: Version) => version.dataset)
   datasetId: string;
 
   @Column()

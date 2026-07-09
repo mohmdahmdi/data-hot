@@ -55,7 +55,6 @@ export class UsersService {
 
     if (!user.lastLoginAt) {
       user.dailyLoginStreak = 1;
-      user.lastLoginAt = now;
       return this.userRepository.save(user);
     }
 
@@ -76,8 +75,6 @@ export class UsersService {
       user.dailyLoginStreak = 1;
     }
 
-    user.lastLoginAt = now;
-
     return this.userRepository.save(user);
   }
 
@@ -92,7 +89,7 @@ export class UsersService {
 
     return { dailyLoginStreakCount: user.dailyLoginStreak };
   }
-  findOne(id: number) {
+  async findOne(id: string) {
     return `This action returns a #${id} user`;
   }
 

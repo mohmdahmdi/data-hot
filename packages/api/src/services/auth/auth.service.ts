@@ -9,6 +9,7 @@ import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { AuthResponseDto } from './dto/response.dto';
 import { UserRole, UserStatus } from 'src/shared/enums/users/users.enum';
+import { UsersService } from '../users/users.service';
 
 type payload = {
   sub: string;
@@ -26,6 +27,7 @@ export class AuthService {
   constructor(
     @InjectRepository(User)
     private userRepository: Repository<User>,
+    private usersService: UsersService,
     private jwtService: JwtService,
   ) {}
 
@@ -75,6 +77,7 @@ export class AuthService {
       throw new UnauthorizedException('Invalid credentials');
     }
 
+    await this.usersService.dailyLoginStreakIncrement(user.id);
     await this.userRepository.update(user.id, { lastLoginAt: new Date() });
 
     // Generate tokens

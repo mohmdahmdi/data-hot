@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import {
   BadRequestException,
   ConflictException,
@@ -8,12 +9,16 @@ import { CreateFormDto } from './dto/createForm.dto';
 import { CreateFieldDto } from './dto/createField.dto';
 import { Field } from './entities/field.entity';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Between, Repository } from 'typeorm';
 import { Form } from './entities/form.entity';
 import { User } from '../users/entities/user.entity';
 import { ColumnEntity } from '../datasets/entities/column.entity';
 import { getAllowedInputType } from 'src/shared/helpers/allowedInputTypes';
 import { Dataset } from '../datasets/entities/dataset.entity';
+import { ContributionEntity } from './entities/contribution.entity';
+import { ContributionStatus } from 'src/shared/enums/contribution/contribution.enum';
+import { ReviewDecision } from 'src/shared/enums/contribution/review.enum';
+import { ReviewEntity } from './entities/review.entity';
 
 @Injectable()
 export class ContributionService {
@@ -28,8 +33,88 @@ export class ContributionService {
     private columnRepository: Repository<ColumnEntity>,
     @InjectRepository(Dataset)
     private datasetRepository: Repository<Dataset>,
+    @InjectRepository(ContributionEntity)
+    private contributionRepository: Repository<ContributionEntity>,
+    @InjectRepository(ReviewEntity)
+    private reviewRepository: Repository<ReviewEntity>,
   ) {}
 
+  async getPendingReviewsByReviewerId(userId: string) {
+    const user = await this.userRepository.findOne({ where: { id: userId } });
+    if (!user) {
+      throw new ConflictException(`User with ID ${userId} not found`);
+    }
+
+    const userDatasets = await this.datasetRepository.find({
+      where: { creatorId: userId },
+      select: ['id'],
+    });
+
+    const datasetIds = userDatasets.map((ds) => ds.id);
+
+    if (datasetIds.length === 0) {
+      return { data: [], count: 0 };
+    }
+
+
+    const [data, count] = await this.contributionRepository
+      .createQueryBuilder('contribution')
+      .leftJoinAndSelect('contribution.dataset', 'dataset')
+      .leftJoinAndSelect('contribution.contributor', 'contributor')
+      .where('contribution.status = :status', { status: ContributionStatus.PENDING })
+      .andWhere('dataset.id IN (:...datasetIds)', { datasetIds })
+      .orderBy('contribution.createdAt', 'ASC')
+      .getManyAndCount();
+
+    return { data, count };
+  }
+  async getUserReviews(userId: string, filters?: { decision?: ReviewDecision }) {
+    const user = await this.userRepository.findOne({ where: { id: userId } });
+    if (!user) {
+      throw new ConflictException(`User with ID ${userId} not found`);
+    }
+
+    const [data, count] = await this.reviewRepository.findAndCount({
+      where: { reviewerId: userId, decision: filters?.decision },
+      relations: [],
+      order: { createdAt: 'ASC' },
+    });
+
+    return { data, count };
+  }
+
+  async getUserContributions(
+    userId: string,
+    filters?: { status?: ContributionStatus; startDate?: Date; endDate?: Date },
+  ) {
+    const user = await this.userRepository.findOne({ where: { id: userId } });
+    if (!user) {
+      throw new ConflictException(`User with ID ${userId} not found`);
+    }
+
+    const where: any = { contributorId: userId };
+
+    if (filters?.status) {
+      where.status = filters?.status;
+    }
+
+    if (filters?.startDate && filters?.endDate) {
+      where.createdAt = Between(filters?.startDate, filters?.endDate);
+    } else if (filters?.startDate) {
+      where.createdAt = Between(filters?.startDate, new Date());
+    } else if (filters?.endDate) {
+      where.createdAt = Between(new Date(0), filters?.endDate);
+    }
+
+    const [data, count] = await this.contributionRepository.findAndCount({
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+      where,
+      relations: ['dataset', 'reviewer'],
+      order: { createdAt: 'DESC' },
+    });
+
+    return { data, count };
+  }
   async createForm(createFormDto: CreateFormDto, userId: string) {
     const { datasetId, fields: fieldDtos, ...formData } = createFormDto;
 
@@ -104,7 +189,7 @@ export class ContributionService {
     });
   }
 
-  async findByUserId(userId: string): Promise<Form[]> {
+  async findFormsByUserId(userId: string): Promise<Form[]> {
     return this.formRepository.find({ where: { owner: { id: userId } } });
   }
 
@@ -120,10 +205,6 @@ export class ContributionService {
 
     return form;
   }
-
-  // update(id: number, updateContributionDto: UpdateContributionDto) {
-  //   return `This action updates a #${id} contribution`;
-  // }
 
   async remove(id: string): Promise<void> {
     const result = await this.formRepository.delete(id);

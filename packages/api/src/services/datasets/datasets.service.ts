@@ -128,6 +128,28 @@ export class DatasetsService {
     return { data, total };
   }
 
+  async getDatasetStatusCounts(userId?: string) {
+    const queryBuilder = this.datasetRepository
+      .createQueryBuilder('dataset')
+      .select('dataset.status', 'status')
+      .addSelect('COUNT(dataset.id)', 'count');
+
+    if (userId) {
+      queryBuilder.where('dataset.creatorId = :userId', { userId });
+    }
+
+    queryBuilder.groupBy('dataset.status');
+
+    const result = await queryBuilder.getRawMany<{ status: string; count: string }>();
+
+    const total = result.reduce((acc, curr) => acc + Number(curr.count), 0);
+
+    return {
+      details: result.map((stat) => ({ ...stat, count: Number(stat.count) })),
+      total,
+    };
+  }
+
   async findOne(id: string): Promise<Dataset> {
     const dataset = await this.datasetRepository.findOne({
       where: { id },

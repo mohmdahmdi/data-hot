@@ -1,4 +1,12 @@
-import { Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  RelationId,
+} from 'typeorm';
 import { Dataset } from './dataset.entity';
 import { DataType } from 'src/shared/enums/datasets/datasets.enum';
 import { Field } from 'src/services/contribution/entities/field.entity';
@@ -10,6 +18,9 @@ export class ColumnEntity {
 
   @Column()
   name: string;
+
+  @RelationId((column: ColumnEntity) => column.dataset)
+  datasetId: string;
 
   @Column({ nullable: true })
   description: string;

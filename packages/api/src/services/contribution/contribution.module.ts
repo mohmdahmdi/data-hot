@@ -6,10 +6,24 @@ import { Field } from './entities/field.entity';
 import { Form } from './entities/form.entity';
 import { User } from '../users/entities/user.entity';
 import { DatasetsModule } from '../datasets/datasets.module';
+import { ContributionEntity } from './entities/contribution.entity';
+import { ContributionRecord } from './entities/contribution-record.entity';
+import { ReviewEntity } from './entities/review.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Field, Form, User]), DatasetsModule],
+  imports: [
+    TypeOrmModule.forFeature([
+      Field,
+      Form,
+      User,
+      ContributionEntity,
+      ContributionRecord,
+      ReviewEntity,
+    ]),
+    DatasetsModule,
+  ],
   controllers: [ContributionController],
   providers: [ContributionService],
+  exports: [ContributionService],
 })
 export class ContributionModule {}

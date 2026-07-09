@@ -6,6 +6,7 @@ import {
   ManyToOne,
   OneToMany,
   JoinColumn,
+  RelationId,
 } from 'typeorm';
 import { Dataset } from './dataset.entity';
 
@@ -20,7 +21,7 @@ export class Category {
   @Column({ type: 'text', nullable: true })
   description: string;
 
-  @Column({ name: 'parent_id', nullable: true })
+  @RelationId((category: Category) => category.parent)
   parentId: number;
 
   @Column({ length: 50, nullable: true })

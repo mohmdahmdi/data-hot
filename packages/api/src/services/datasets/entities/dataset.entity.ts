@@ -61,6 +61,18 @@ export class Dataset {
   @Column({ type: 'decimal', precision: 3, scale: 2, default: 0, nullable: true })
   averageRating: number;
 
+  @Column({ type: 'int', default: 0 })
+  totalRecords: number;
+
+  @Column({ type: 'int', default: 0 })
+  totalContributors: number;
+
+  @Column({ type: 'int', default: 0 })
+  totalDownloads: number;
+
+  @Column({ type: 'int', default: 0 })
+  totalViews: number;
+
   @CreateDateColumn()
   createdAt: Date;
 

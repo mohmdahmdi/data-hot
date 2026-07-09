@@ -21,7 +21,7 @@ export class ContributionController {
   @UseGuards(JwtAuthGuard)
   findAll(@CurrentUser() currentUser: CurrentUserType) {
     if (currentUser.role === 'admin') return this.contributionService.findAll();
-    return this.contributionService.findByUserId(currentUser.userId);
+    return this.contributionService.findFormsByUserId(currentUser.userId);
   }
 
   @Get(':id')

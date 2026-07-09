@@ -59,7 +59,7 @@ export class AuthController {
   @Post('login')
   @HttpCode(HttpStatus.OK)
   async login(@Body() loginDto: LoginDto, @Res({ passthrough: true }) response: Response) {
-    const { accessToken, refreshToken, user } = await this.authService.login(loginDto);
+    const { accessToken, refreshToken } = await this.authService.login(loginDto);
 
     response.cookie('accessToken', accessToken, {
       httpOnly: true,
@@ -77,7 +77,6 @@ export class AuthController {
       path: '/',
     });
 
-    await this.usersService.dailyLoginStreakIncrement(user.id);
     return {
       message: 'Login successful',
       user: {
