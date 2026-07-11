@@ -8,6 +8,7 @@ import { TypeOrmConfigModule } from './core/database/typeorm.module';
 import { UsersModule } from './services/users/users.module';
 import { DatasetsModule } from './services/datasets/datasets.module';
 import { ContributionModule } from './services/contribution/contribution.module';
+import { StorageModule } from './services/storage/storage.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { ContributionModule } from './services/contribution/contribution.module'
     UsersModule,
     DatasetsModule,
     ContributionModule,
+    StorageModule,
   ],
 })
 export class AppModule implements NestModule {
