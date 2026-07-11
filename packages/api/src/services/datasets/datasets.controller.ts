@@ -9,12 +9,14 @@ import {
   Param,
   UseGuards,
   HttpStatus,
+  Query,
 } from '@nestjs/common';
 import { DatasetsService } from './datasets.service';
 import { CreateDatasetDto } from './dto/create-dataset.dto';
 import { CurrentUser } from 'src/shared/decorators/current-user.decorator';
 import type { CurrentUserType } from 'src/shared/decorators/current-user.decorator';
 import { ApiBearerAuth } from '@nestjs/swagger';
+import { FindDatasetsDto } from './dto/query-datasets.dto';
 
 @Controller('datasets')
 @ApiBearerAuth('JWT-auth')
@@ -36,10 +38,8 @@ export class DatasetController {
   }
 
   @Get()
-  async findAll() {
-    const result = await this.datasetService.findAll();
-
-    return result;
+  async findAll(@Query() filters: FindDatasetsDto) {
+    return this.datasetService.findAll(filters);
   }
 
   @Get('my-datasets')

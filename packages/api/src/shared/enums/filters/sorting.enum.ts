@@ -1,0 +1,15 @@
+export enum SortBy {
+  MOST_RECENT = 'mostRecent',
+  OLDEST = 'oldest',
+  MOST_POPULAR = 'mostPopular',
+  TOP_RATED = 'topRated',
+  MOST_VIEWED = 'mostViewed',
+  MOST_DOWNLOADED = 'mostDownloaded',
+  MOST_CONTRIBUTORS = 'mostContributors',
+  LARGEST = 'largest',
+  SMALLEST = 'smallest',
+  NAME_ASC = 'nameAsc',
+  NAME_DESC = 'nameDesc',
+  RECENTLY_UPDATED = 'recentlyUpdated',
+  LEAST_RECENTLY_UPDATED = 'leastRecentlyUpdated',
+}

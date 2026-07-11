@@ -14,6 +14,7 @@ import { Category } from './entities/category.entity';
 import { ColumnEntity } from './entities/column.entity';
 import { DataType } from 'src/shared/enums/datasets/datasets.enum';
 import { DatasetLicense, LicenseMetadata } from 'src/shared/enums/datasets/licenses/licences.enum';
+import { SortBy } from 'src/shared/enums/filters/sorting.enum';
 
 @Injectable()
 export class DatasetsService {
@@ -111,11 +112,148 @@ export class DatasetsService {
 
     return this.findOne(savedDataset.id);
   }
-  async findAll(): Promise<Dataset[]> {
-    const dataset = await this.datasetRepository.find({
-      relations: ['creator', 'category', 'columns', 'versions'],
-    });
-    return dataset;
+  async findAll(filters?: {
+    datasetLicense?: DatasetLicense;
+    minAverageRating?: number;
+    maxAverageRating?: number;
+    minTotalRecords?: number;
+    maxTotalRecords?: number;
+    sortBy?: SortBy;
+    searchValue?: string;
+    size?: 'lg' | 'md' | 'sm';
+  }): Promise<Dataset[]> {
+    const qb = this.datasetRepository
+      .createQueryBuilder('dataset')
+      .leftJoinAndSelect('dataset.creator', 'creator')
+      .leftJoinAndSelect('dataset.category', 'category')
+      .leftJoinAndSelect('dataset.columns', 'columns')
+      .leftJoinAndSelect('dataset.versions', 'versions');
+
+    if (!filters) {
+      return qb.getMany();
+    }
+
+    if (filters.datasetLicense) {
+      qb.andWhere('dataset.license = :license', {
+        license: filters.datasetLicense,
+      });
+    }
+
+    if (filters.minAverageRating !== undefined) {
+      qb.andWhere('dataset.averageRating >= :minRating', {
+        minRating: filters.minAverageRating,
+      });
+    }
+
+    if (filters.maxAverageRating !== undefined) {
+      qb.andWhere('dataset.averageRating <= :maxRating', {
+        maxRating: filters.maxAverageRating,
+      });
+    }
+
+    if (filters.minTotalRecords !== undefined) {
+      qb.andWhere('dataset.totalRecords >= :minRecords', {
+        minRecords: filters.minTotalRecords,
+      });
+    }
+
+    if (filters.maxTotalRecords !== undefined) {
+      qb.andWhere('dataset.totalRecords <= :maxRecords', {
+        maxRecords: filters.maxTotalRecords,
+      });
+    }
+
+    if (filters.searchValue) {
+      qb.andWhere(
+        `(dataset.title ILIKE :search
+      OR dataset.description ILIKE :search)`,
+        {
+          search: `%${filters.searchValue}%`,
+        },
+      );
+    }
+
+    if (filters.size) {
+      switch (filters.size) {
+        case 'sm':
+          qb.andWhere('dataset.totalRecords < :sm', {
+            sm: 10000,
+          });
+          break;
+
+        case 'md':
+          qb.andWhere('dataset.totalRecords >= :sm AND dataset.totalRecords < :lg', {
+            sm: 10000,
+            lg: 1000000,
+          });
+          break;
+
+        case 'lg':
+          qb.andWhere('dataset.totalRecords >= :lg', {
+            lg: 1000000,
+          });
+          break;
+      }
+    }
+
+    switch (filters?.sortBy) {
+      case SortBy.MOST_RECENT:
+        qb.orderBy('dataset.createdAt', 'DESC');
+        break;
+
+      case SortBy.OLDEST:
+        qb.orderBy('dataset.createdAt', 'ASC');
+        break;
+
+      case SortBy.MOST_POPULAR:
+        qb.orderBy('dataset.popularityScore', 'DESC');
+        break;
+
+      case SortBy.TOP_RATED:
+        qb.orderBy('dataset.averageRating', 'DESC');
+        break;
+
+      case SortBy.MOST_VIEWED:
+        qb.orderBy('dataset.viewCount', 'DESC');
+        break;
+
+      case SortBy.MOST_DOWNLOADED:
+        qb.orderBy('dataset.downloadCount', 'DESC');
+        break;
+
+      case SortBy.MOST_CONTRIBUTORS:
+        qb.orderBy('dataset.contributorCount', 'DESC');
+        break;
+
+      case SortBy.LARGEST:
+        qb.orderBy('dataset.totalRecords', 'DESC');
+        break;
+
+      case SortBy.SMALLEST:
+        qb.orderBy('dataset.totalRecords', 'ASC');
+        break;
+
+      case SortBy.NAME_ASC:
+        qb.orderBy('dataset.name', 'ASC');
+        break;
+
+      case SortBy.NAME_DESC:
+        qb.orderBy('dataset.name', 'DESC');
+        break;
+
+      case SortBy.RECENTLY_UPDATED:
+        qb.orderBy('dataset.updatedAt', 'DESC');
+        break;
+
+      case SortBy.LEAST_RECENTLY_UPDATED:
+        qb.orderBy('dataset.updatedAt', 'ASC');
+        break;
+
+      default:
+        qb.orderBy('dataset.createdAt', 'DESC');
+    }
+
+    return qb.getMany();
   }
 
   async findUserDatasets(userId: string): Promise<{ data: Dataset[]; total: number }> {
@@ -162,10 +300,6 @@ export class DatasetsService {
 
     return dataset;
   }
-
-  // update(id: number, updateDatasetDto: UpdateDatasetDto) {
-  //   return `This action updates a #${id} dataset`;
-  // }
 
   remove(id: number) {
     return `This action removes a #${id} dataset`;
