@@ -6,6 +6,9 @@ import Button from '@/components/Button';
 import { FaFileExport, FaPlus } from 'react-icons/fa';
 import DatasetFilters from '../../components/datasetExplorer/DatasetFilters';
 import DatasetCard from '@/components/datasetExplorer/DatasetCard';
+import RecentSearches from '../../components/datasetExplorer/RecentSearches';
+import PopularTags from '../../components/datasetExplorer/PopularTags';
+import TopContributors from '../../components/datasetExplorer/TopContributors';
 
 const Page = () => {
   return (
@@ -27,11 +30,18 @@ const Page = () => {
         </div>
       </header>
       <DatasetFilters />
-      <div className="grid grid-cols-4 gap-2 mt-4">
-        {[...Array(12)].map((_, idx) => (
-          <DatasetCard key={`dataset-idx-${idx}`} />
-        ))}
-      </div>
+      <section className="grid grid-cols-5 mt-4 gap-4">
+        <div className="col-span-4 grid grid-cols-3 gap-2">
+          {[...Array(12)].map((_, idx) => (
+            <DatasetCard key={`dataset-idx-${idx}`} />
+          ))}
+        </div>
+        <div className='space-y-2 sticky top-2 self-start'>
+          <RecentSearches />
+          <PopularTags />
+          <TopContributors />
+        </div>
+      </section>
     </main>
   );
 };
