@@ -32,7 +32,7 @@ const Page = () => {
       <DatasetFilters />
       <section className="grid grid-cols-5 mt-4 gap-4">
         <div className="col-span-4 grid grid-cols-3 gap-2">
-          {[...Array(12)].map((_, idx) => (
+          {[...Array(18)].map((_, idx) => (
             <DatasetCard key={`dataset-idx-${idx}`} />
           ))}
         </div>

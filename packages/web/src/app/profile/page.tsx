@@ -1,0 +1,455 @@
+'use client';
+
+import React, { useMemo, useState } from 'react';
+import { StatusBadge } from '@/components/contributionTable/statusBadge';
+import Button from '@/components/Button';
+import { FaCodeFork } from 'react-icons/fa6';
+import {
+  FaMapMarkerAlt,
+  FaLink,
+  FaGithub,
+  FaCalendarAlt,
+  FaUserFriends,
+  FaDatabase,
+  FaStar,
+  FaFire,
+  FaTrophy,
+  FaSearch,
+  FaBolt,
+  FaShieldAlt,
+  FaLeaf,
+  FaBoxOpen,
+  FaTable,
+  FaGlobeAmericas,
+  FaEllipsisH,
+  FaCommentDots,
+  FaUserPlus,
+  FaLock,
+} from 'react-icons/fa';
+import { Style, Avatar } from '@dicebear/core';
+import definition from '@dicebear/styles/notionists.json' with { type: 'json' };
+import { DatasetStatus } from '@/types/datasets';
+
+const style = new Style(definition);
+const avatar = new Avatar(style, {
+  seed: 'sfsdf',
+  backgroundColor: '#f3f4f6',
+});
+const svg = avatar.toString();
+
+type TabKey = 'overview' | 'datasets' | 'reviews' | 'followers';
+
+const TABS: { key: TabKey; label: string; icon: React.ReactNode; count?: string }[] = [
+  { key: 'overview', label: 'Overview', icon: <FaGlobeAmericas /> },
+  { key: 'datasets', label: 'Datasets', icon: <FaDatabase />, count: '128' },
+  { key: 'reviews', label: 'Reviews', icon: <FaSearch />, count: '2.4k' },
+  { key: 'followers', label: 'Followers', icon: <FaUserFriends />, count: '1.3k' },
+];
+
+const REPUTATION_STATS: { label: string; value: string }[] = [
+  { label: 'Datasets', value: '128' },
+  { label: 'Reviews', value: '2,400' },
+  { label: 'Stars Received', value: '14,200' },
+  { label: 'Global Rank', value: '#47' },
+];
+
+type Achievement = {
+  key: string;
+  title: string;
+  icon: React.ReactNode;
+  unlocked: boolean;
+  date?: string;
+};
+
+const ACHIEVEMENTS: Achievement[] = [
+  {
+    key: 'guardian',
+    title: 'Data Guardian',
+    icon: <FaShieldAlt />,
+    unlocked: true,
+    date: '2026-02-01',
+  },
+  { key: 'seed', title: 'Seed Planter', icon: <FaLeaf />, unlocked: true, date: '2026-03-15' },
+  { key: 'eye', title: 'Polished Lens', icon: <FaSearch />, unlocked: true, date: '2026-04-22' },
+  { key: 'speed', title: 'Speed Demon', icon: <FaBolt />, unlocked: true, date: '2026-06-07' },
+  { key: 'pipeline', title: 'Pipeline Pro', icon: <FaBoxOpen />, unlocked: false },
+  { key: 'schema', title: 'Schema Sage', icon: <FaTable />, unlocked: false },
+  { key: 'collector', title: 'Star Collector', icon: <FaStar />, unlocked: false },
+  { key: 'reach', title: 'Global Reach', icon: <FaGlobeAmericas />, unlocked: false },
+];
+
+const STAT_CARDS: { label: string; value: string; icon: React.ReactNode }[] = [
+  { label: 'Datasets Contributed', value: '128', icon: <FaDatabase /> },
+  { label: 'Code Reviews', value: '2.4k', icon: <FaSearch /> },
+  { label: 'Stars Received', value: '14.2k', icon: <FaStar /> },
+];
+
+const POPULAR_DATASETS: {
+  name: string;
+  status: DatasetStatus;
+  role?: string;
+  description: string;
+  stars: string;
+  forks: string;
+  size: string;
+  version: string;
+}[] = [
+  {
+    name: 'global_hospital_records',
+    status: 'Verified',
+    role: 'Lead Maintainer',
+    description: 'Longitudinal patient records · 68 countries · 48.2M rows',
+    stars: '847',
+    forks: '219',
+    size: '31.4 GB',
+    version: 'v14',
+  },
+  {
+    name: 'clinical_nlp_corpus_v2',
+    status: 'Verified',
+    description: 'Anonymized clinical notes corpus · nlp-ready · 12.4m documents',
+    stars: '512',
+    forks: '104',
+    size: '18.7 GB',
+    version: 'v7',
+  },
+  {
+    name: 'ehr_icd10_mappings_2026',
+    status: 'Pending',
+    description: 'ICD-10 to ICD-11-CM mapping tables · updated Q1 2026 · 840k records',
+    stars: '341',
+    forks: '67',
+    size: '2.1 GB',
+    version: 'v3',
+  },
+];
+
+// Deterministic pseudo-random contribution grid (26 weeks x 7 days)
+const CONTRIBUTION_WEEKS = 26;
+const CONTRIBUTION_DAYS = 7;
+const MONTH_LABELS = ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'];
+
+function seededLevel(week: number, day: number): number {
+  const x = Math.sin(week * 12.9898 + day * 78.233) * 43758.5453;
+  const frac = x - Math.floor(x);
+  return Math.floor(frac * 5); // 0-4
+}
+
+const LEVEL_COLORS = ['bg-gray-100', 'bg-gray-300', 'bg-gray-500', 'bg-gray-700', 'bg-black'];
+
+const Page = () => {
+  const [activeTab, setActiveTab] = useState<TabKey>('overview');
+
+  const grid = useMemo(
+    () =>
+      Array.from({ length: CONTRIBUTION_WEEKS }, (_, w) =>
+        Array.from({ length: CONTRIBUTION_DAYS }, (_, d) => seededLevel(w, d)),
+      ),
+    [],
+  );
+
+  return (
+    <section className="page-container">
+      {/* Header */}
+      <div className="flex flex-col lg:flex-row justify-between gap-6">
+        <div className="flex gap-x-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={svg}
+            alt="J. Chen avatar"
+            className="h-20 w-20 rounded-full border border-gray-200 bg-gray-50"
+          />
+          <div>
+            <div className="flex items-center gap-x-2 flex-wrap">
+              <h1 className="text-xl font-medium">J. Chen</h1>
+              <StatusBadge status={'Verified'} />
+              <span className="text-[10px] px-2 py-1 border border-gray-300 text-gray-500">
+                MedTec CoreContributor
+              </span>
+            </div>
+            <p className="text-sm text-gray-500 mt-1">@j.chen · Contributor Level 4</p>
+            <p className="text-sm text-gray-600 mt-2 max-w-lg">
+              Specializing in longitudinal healthcare data and NLP-driven clinical record
+              anonymization. Lead maintainer for global_hospital_records.
+            </p>
+            <div className="flex gap-x-2 mt-3">
+              <Button onClick={() => {}}>
+                <FaUserPlus />
+                Follow
+              </Button>
+              <Button onClick={() => {}} style="neutral-outlined">
+                <FaCommentDots />
+                Message
+              </Button>
+              <Button onClick={() => {}} style="neutral-outlined">
+                <FaEllipsisH />
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {/* Info panel */}
+        <div className="border border-gray-200 p-4 w-full lg:w-72 flex-shrink-0">
+          <dl className="flex flex-col gap-y-2 text-sm">
+            <div className="flex items-center gap-x-2">
+              <FaCalendarAlt className="text-gray-400 flex-shrink-0" />
+              <dt className="text-gray-500 w-20">Joined</dt>
+              <dd>2023-03-15</dd>
+            </div>
+            <div className="flex items-center gap-x-2">
+              <FaMapMarkerAlt className="text-gray-400 flex-shrink-0" />
+              <dt className="text-gray-500 w-20">Location</dt>
+              <dd>Berlin, DE</dd>
+            </div>
+            <div className="flex items-center gap-x-2">
+              <FaLink className="text-gray-400 flex-shrink-0" />
+              <dt className="text-gray-500 w-20">Website</dt>
+              <dd className="text-blue-600 truncate">jchen.dev</dd>
+            </div>
+            <div className="flex items-center gap-x-2">
+              <FaGithub className="text-gray-400 flex-shrink-0" />
+              <dt className="text-gray-500 w-20">Github</dt>
+              <dd className="text-blue-600">@jchen-data</dd>
+            </div>
+            <div className="flex items-center gap-x-2">
+              <FaDatabase className="text-gray-400 flex-shrink-0" />
+              <dt className="text-gray-500 w-20">Following</dt>
+              <dd>1,204</dd>
+            </div>
+            <div className="flex items-center gap-x-2">
+              <FaUserFriends className="text-gray-400 flex-shrink-0" />
+              <dt className="text-gray-500 w-20">Followers</dt>
+              <dd>1.3k</dd>
+            </div>
+          </dl>
+          <div className="flex items-center gap-x-1.5 mt-3 pt-3 border-t border-gray-100 text-xs text-gray-500">
+            <span className="h-2 w-2 rounded-full bg-green-500" />
+            Active 2 hours ago
+          </div>
+        </div>
+      </div>
+
+      {/* Tabs */}
+      <div className="flex gap-x-6 border-b border-gray-200 mt-6">
+        {TABS.map((t) => (
+          <button
+            key={t.key}
+            onClick={() => setActiveTab(t.key)}
+            className={`flex items-center gap-x-2 pb-2 text-sm ${
+              activeTab === t.key ? 'border-b-2 border-black font-medium' : 'text-gray-500'
+            }`}
+          >
+            {t.icon}
+            {t.label}
+            {t.count && <span className="text-xs text-gray-400">{t.count}</span>}
+          </button>
+        ))}
+      </div>
+
+      {/* Body */}
+      <div className="mt-6 grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6">
+        {/* Reputation panel */}
+        <div className="bg-black text-white p-5 h-fit">
+          <p className="text-[10px] tracking-widest text-gray-400 mb-3">■ REPUTATION SCORE</p>
+          <p className="text-4xl font-light">
+            4,820<span className="text-sm text-gray-500 ml-1">XP</span>
+          </p>
+          <div className="mt-3 inline-flex items-center gap-x-1.5 px-2 py-1 border border-gray-700 text-[10px] text-gray-300">
+            <FaTrophy className="text-yellow-500" />
+            MASTER CONTRIBUTOR
+          </div>
+
+          <div className="mt-4">
+            <p className="text-[10px] text-gray-500 mb-1">Progress to Elite</p>
+            <div className="h-1.5 w-full bg-gray-800 rounded-full overflow-hidden">
+              <div className="h-full bg-white" style={{ width: '62%' }} />
+            </div>
+            <p className="text-[10px] text-gray-500 mt-1">1,820 / 3,000 XP</p>
+          </div>
+
+          <dl className="flex flex-col gap-y-2 mt-5 pt-4 border-t border-gray-800">
+            {REPUTATION_STATS.map((s) => (
+              <div key={s.label} className="flex justify-between text-sm">
+                <dt className="text-gray-400">{s.label}</dt>
+                <dd className="font-medium">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-5 pt-4 border-t border-gray-800">
+            <p className="text-[10px] text-gray-500">Current Level</p>
+            <div className="flex items-center justify-between mt-1">
+              <span className="text-sm font-medium text-green-400">Contributor L4</span>
+              <span className="h-7 w-7 flex items-center justify-center border border-gray-700 text-sm">
+                4
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right column */}
+        <div className="flex flex-col gap-y-6">
+          {/* Achievements */}
+          <div>
+            <div className="flex justify-between items-center mb-3">
+              <p className="text-[10px] tracking-widest text-gray-500">■ ACHIEVEMENTS</p>
+              <div className="flex items-center gap-x-3">
+                <span className="text-xs text-gray-400">4 / 24 unlocked</span>
+                <button className="text-xs text-blue-600">View All</button>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {ACHIEVEMENTS.map((a) => (
+                <div
+                  key={a.key}
+                  className={`p-4 flex flex-col gap-y-2 ${
+                    a.unlocked ? 'bg-black text-white' : 'bg-gray-100 text-gray-400'
+                  }`}
+                >
+                  <span
+                    className={`h-9 w-9 flex items-center justify-center rounded-full ${
+                      a.unlocked ? 'bg-white/10' : 'bg-gray-200'
+                    }`}
+                  >
+                    {a.unlocked ? a.icon : <FaLock className="text-xs" />}
+                  </span>
+                  <p className="text-xs font-medium uppercase tracking-wide">{a.title}</p>
+                  <p className="text-[10px] opacity-60">{a.unlocked ? a.date : 'Locked'}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Stat cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {STAT_CARDS.map((c) => (
+              <div key={c.label} className="border border-gray-200 p-4 flex items-center gap-x-3">
+                <span className="h-9 w-9 flex items-center justify-center bg-black text-white flex-shrink-0">
+                  {c.icon}
+                </span>
+                <div>
+                  <p className="text-lg font-medium leading-none">{c.value}</p>
+                  <p className="text-[10px] text-gray-500 mt-1">{c.label}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Contribution activity */}
+          <div className="border border-gray-200 p-4">
+            <div className="flex justify-between items-center mb-4">
+              <p className="text-[10px] tracking-widest text-gray-500">■ CONTRIBUTION ACTIVITY</p>
+              <div className="flex items-center gap-x-2 text-[10px] text-gray-400">
+                <span>1,204 contributions in 2026</span>
+                <span>Less</span>
+                <div className="flex gap-x-0.5">
+                  {LEVEL_COLORS.map((c) => (
+                    <span key={c} className={`h-2.5 w-2.5 ${c}`} />
+                  ))}
+                </div>
+                <span>More</span>
+              </div>
+            </div>
+
+            <div className="flex gap-x-1 overflow-x-auto pb-2">
+              <div className="flex flex-col gap-y-1 mr-1 text-[9px] text-gray-400 justify-around pt-4">
+                <span>M</span>
+                <span>W</span>
+                <span>F</span>
+              </div>
+              <div>
+                <div className="flex gap-x-1 mb-1 text-[9px] text-gray-400">
+                  {MONTH_LABELS.map((m) => (
+                    <span
+                      key={m}
+                      style={{ width: `${(CONTRIBUTION_WEEKS / MONTH_LABELS.length) * 12}px` }}
+                    >
+                      {m}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex gap-x-1">
+                  {grid.map((week, wi) => (
+                    <div key={wi} className="flex flex-col gap-y-1">
+                      {week.map((level, di) => (
+                        <span
+                          key={di}
+                          className={`h-2.5 w-2.5 ${LEVEL_COLORS[level]}`}
+                          title={`${level} contributions`}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-4 pt-4 border-t border-gray-100 text-xs">
+              <span className="flex items-center gap-x-1.5">
+                <FaFire className="text-orange-500" />
+                <span className="text-gray-500">Current Streak</span>
+                <span className="font-medium">12 days</span>
+              </span>
+              <span className="flex items-center gap-x-1.5">
+                <FaTrophy className="text-yellow-500" />
+                <span className="text-gray-500">Longest Streak</span>
+                <span className="font-medium">34 days</span>
+              </span>
+              <span className="flex items-center gap-x-1.5">
+                <FaCalendarAlt className="text-gray-400" />
+                <span className="text-gray-500">Active Days</span>
+                <span className="font-medium">218 / 365</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Popular datasets */}
+          <div className="border border-gray-200 p-4">
+            <div className="flex justify-between items-center mb-3">
+              <p className="text-[10px] tracking-widest text-gray-500">■ POPULAR DATASETS</p>
+              <button className="text-xs text-blue-600 flex items-center gap-x-1">
+                View All 128
+              </button>
+            </div>
+            <ul className="flex flex-col divide-y divide-gray-100">
+              {POPULAR_DATASETS.map((d) => (
+                <li key={d.name} className="flex items-center gap-x-3 py-3">
+                  <span className="h-9 w-9 flex items-center justify-center bg-black text-white flex-shrink-0">
+                    <FaDatabase />
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-x-2 flex-wrap">
+                      <span className="text-sm font-medium truncate">{d.name}</span>
+                      <StatusBadge status={d.status} />
+                      {d.role && (
+                        <span className="text-[9px] px-1.5 py-0.5 border border-gray-300 text-gray-500">
+                          {d.role}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-gray-500 truncate">{d.description}</p>
+                  </div>
+                  <div className="flex items-center gap-x-4 text-xs text-gray-500 flex-shrink-0">
+                    <span className="flex items-center gap-x-1">
+                      <FaStar className="text-gray-400" />
+                      {d.stars}
+                    </span>
+                    <span className="flex items-center gap-x-1">
+                      <FaCodeFork className="text-gray-400" />
+                      {d.forks}
+                    </span>
+                    <span className="hidden sm:inline">{d.size}</span>
+                    <span className="hidden sm:inline">{d.version}</span>
+                    <span>→</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Page;

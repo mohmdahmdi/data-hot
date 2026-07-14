@@ -10,7 +10,7 @@ const filterGroups = {
 
 const DatasetFilters = () => {
   return (
-    <div className="w-full rounded-md border-gray-300 border bg-white p-4 shadow-sm">
+    <div className="w-full border-gray-300 border bg-white p-4 shadow-sm">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
         <div className="flex flex-1 overflow-hidden rounded border-gray-300 border">
           <input

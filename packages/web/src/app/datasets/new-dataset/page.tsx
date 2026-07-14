@@ -1,239 +1,376 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { PageTitle } from '@/components/PageTitle';
-import { MultiStepForm } from '@/components/MultiStepForm';
-import TextInput from '@/components/TextInput';
-import { SingleSelect } from '../../../components/SingleSelect';
-import TextArea from '@/components/TextArea';
+import React, { useMemo, useState } from 'react';
+import { PageTitle } from '../../../components/PageTitle';
+import { StatusBadge } from '@/components/contributionTable/statusBadge';
 import Button from '@/components/Button';
-import { SchemaTable } from '@/components/SchemaTable';
-import { MultiSelect } from '@/components/MultiSelect';
-import { useLicenses } from '@/hooks/useLicenses';
-import { FaLock, FaUnlock, FaUser } from 'react-icons/fa';
-import { useRootCategories } from '@/hooks/useRootCategories';
-import { useVisibilities } from '@/hooks/useVisibilities';
-import { useUsernames } from '@/hooks/useUsernames';
-import { useStatus } from '@/hooks/useStatus';
-import { DataType, Schema } from '@/types/datasets';
-import { useCreateDataset } from '@/hooks/useCreateDataset';
-import clsx from 'clsx';
-import { errorMessage } from '@/utils/toasts';
+import {
+  FaCloudUploadAlt,
+  FaLock,
+  FaGlobeAmericas,
+  FaDatabase,
+  FaCheckCircle,
+  FaCircle,
+  FaPlus,
+  FaTimes,
+  FaSave,
+  FaRocket,
+} from 'react-icons/fa';
 
-type InformationState = {
-  title: string;
-  description?: string | null;
-  status?: string | null;
-  category?: number[] | null;
-};
+type Visibility = 'public' | 'private';
+type Category =
+  | 'Healthcare'
+  | 'Finance'
+  | 'NLP'
+  | 'Computer Vision'
+  | 'Geospatial'
+  | 'Other';
 
-type SecurityState = {
-  visibility?: string | null;
-  license?: string | null;
-  accessibleUsers?: string[] | null;
-};
+const CATEGORIES: Category[] = [
+  'Healthcare',
+  'Finance',
+  'NLP',
+  'Computer Vision',
+  'Geospatial',
+  'Other',
+];
 
-export type CreateDatasetPayload = InformationState &
-  SecurityState & {
-    columns?: { name: string; nullable?: boolean; data_type?: DataType; description?: string }[];
-  };
+const LICENSES = ['CC BY 4.0', 'CC BY-SA 4.0', 'CC0 1.0', 'ODC-BY', 'Proprietary'];
 
 const Page = () => {
-  const [information, setInformation] = useState<InformationState>({ title: '' });
-  const [security, setSetcurity] = useState<SecurityState>({});
-  const [acUsersSearch, setAcUsersSearch] = useState<string>();
-  const [searchInput, setSearchInput] = useState<string>();
-  const [schema, setSchema] = useState<Schema[]>([]);
-  // const [errors, setErrors] = useState();
+  const [name, setName] = useState('');
+  const [shortDescription, setShortDescription] = useState('');
+  const [category, setCategory] = useState<Category>('Healthcare');
+  const [tags, setTags] = useState<string[]>(['healthcare', 'longitudinal']);
+  const [tagDraft, setTagDraft] = useState('');
+  const [license, setLicense] = useState(LICENSES[0]);
+  const [visibility, setVisibility] = useState<Visibility>('public');
+  const [gdpr, setGdpr] = useState(false);
+  const [hipaa, setHipaa] = useState(false);
+  const [fileName, setFileName] = useState<string | null>(null);
 
-  //region Queries
-  const { Licenses } = useLicenses();
+  const slug = useMemo(
+    () =>
+      name
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '') || 'your_dataset_name',
+    [name]
+  );
 
-  const { RootCategories } = useRootCategories();
-  const { Visibilities } = useVisibilities();
-  const { Status } = useStatus();
-  const {
-    mutate: mutateCreateDataset,
-    isPending: isPendingDataset,
-    isSuccess: isSuccessDataset,
-    error: errorDataset,
-  } = useCreateDataset((error) => {
-    errorMessage(error.message);
-  });
+  const checklist = [
+    { label: 'Dataset name', done: name.trim().length > 0 },
+    { label: 'Short description', done: shortDescription.trim().length > 0 },
+    { label: 'Data file uploaded', done: !!fileName },
+    { label: 'License selected', done: !!license },
+    { label: 'Compliance confirmed', done: gdpr || hipaa },
+  ];
+  const completedCount = checklist.filter((c) => c.done).length;
 
-  const { Usernames, isLoadingUsernames } = useUsernames({ search: acUsersSearch });
-
-  //region Hooks
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      setAcUsersSearch(searchInput);
-    }, 500);
-
-    return () => clearTimeout(timeout);
-  }, [searchInput]);
-
-  const handleCreateDataset = () => {
-    const body = {
-      title: information.title,
-      description: information.description,
-      license: security.license,
-      status: Status?.find((predicate) => predicate.code === information.status)?.status,
-      visibility: Visibilities?.find((predicate) => predicate.code === security.visibility)
-        ?.visibility,
-      categoryId: information.category?.[0],
-      columns: schema.map((col) => ({
-        name: col.columnName,
-        description: col.description,
-        nullable: col.nullable,
-        data_type: col.dataType,
-      })),
-      accessibleUserIds: security.accessibleUsers,
-    };
-
-    mutateCreateDataset(body);
-    console.log(body);
+  const addTag = () => {
+    const t = tagDraft.trim().toLowerCase().replace(/\s+/g, '-');
+    if (t && !tags.includes(t)) setTags([...tags, t]);
+    setTagDraft('');
   };
 
-  //region Variables
-  const licenseOptions = Licenses?.map((l) => ({
-    value: l.code,
-    label: l.name,
-    icon: l.isOpen ? <FaUnlock /> : <FaLock />,
-  }));
-
-  const rootCategoriesOptions = RootCategories?.map((cat) => ({ value: cat.id, label: cat.name }));
-
-  const usernameOptions = Usernames?.map((us) => ({
-    value: us.id,
-    label: us.username,
-    icon: <FaUser />,
-  }));
-
-  const visibilityOptions = Visibilities?.map((vis) => ({
-    value: vis.code,
-    label: vis.visibility,
-  }));
-  const statusOptions = Status?.map((st) => ({ value: st.code, label: st.status }));
-
-  const GeneralInfo = (
-    <div className="grid grid-cols-2 gap-x-4">
-      <TextInput
-        label="Title"
-        onChange={(e) => setInformation((prev) => ({ ...prev, title: e.target.value }))}
-        value={information.title}
-        placeholder="short and memorable name"
-      />
-      <TextArea
-        label="Description"
-        value={information.description}
-        onChange={(e) => setInformation((prev) => ({ ...prev, description: e.target.value }))}
-        rows={5}
-        maxLength={1000}
-        placeholder="Describe your dataset..."
-        className="col-span-2 mt-4"
-      />
-
-      <MultiSelect<number>
-        label="Category"
-        value={information.category || undefined}
-        search={true}
-        onChange={(val) => setInformation((prev) => ({ ...prev, category: val }))}
-        placeholder="Select category"
-        options={rootCategoriesOptions || []}
-      />
-      <SingleSelect
-        label="Status"
-        value={information.status || undefined}
-        onChange={(val) => setInformation((prev) => ({ ...prev, status: val }))}
-        placeholder="Select status"
-        options={statusOptions || []}
-      />
-    </div>
-  );
-
-  const Security = (
-    <div className="grid grid-cols-2 gap-x-4">
-      <SingleSelect
-        label="Visibility"
-        value={security.visibility || undefined}
-        onChange={(val) => setSetcurity((prev) => ({ ...prev, visibility: val }))}
-        placeholder="Select type"
-        options={visibilityOptions || []}
-      />
-      <SingleSelect
-        label="License"
-        value={security.license || undefined}
-        onChange={(val) => setSetcurity((prev) => ({ ...prev, license: val }))}
-        placeholder="Select type"
-        options={licenseOptions || []}
-      />
-      <MultiSelect
-        label="Accessible users"
-        className="mt-4"
-        value={security.accessibleUsers || undefined}
-        onChange={(val) => setSetcurity((prev) => ({ ...prev, accessibleUsers: val }))}
-        placeholder="Select accessible users"
-        options={usernameOptions || []}
-        search={true}
-        externalSearch
-        searchValue={searchInput}
-        onSearchChange={(val) => {
-          setSearchInput(val);
-        }}
-        maxSelections={5}
-        isLoading={isLoadingUsernames}
-      />
-    </div>
-  );
-
-  const Schema = (
-    <div className="space-y-4">
-      <div className="bg-neutral-800 rounded-lg p-4 overflow-visible h-105 flex flex-col">
-        <h3 className="text-white text-sm font-medium mb-3">Column Definitions</h3>
-        <p className="text-neutral-200 text-xs mb-4">
-          Define the structure of your dataset. Each column represents a field in your data.
-        </p>
-        <div className="flex-1 overflow-auto">
-          <SchemaTable schemaState={schema} setSchemaState={setSchema} readOnly={false} />
-        </div>
-      </div>
-    </div>
-  );
+  const removeTag = (t: string) => setTags(tags.filter((x) => x !== t));
 
   return (
-    <section className="w-5xl">
-      <PageTitle title="Create new dataset" subtitle="and lot of cool stuff" />
-      <MultiStepForm
-        steps={[
-          {
-            title: 'General informations',
-            description: 'string',
-            content: GeneralInfo,
-            status: 'pending',
-          },
-          {
-            title: 'Schema',
-            description: 'Dataset schema definition',
-            content: Schema,
-            status: 'pending',
-          },
-          {
-            title: 'Security',
-            description: 'Set up your dataset security',
-            content: Security,
-            status: 'pending',
-          },
-        ]}
-        showIcons={true}
-      />
-      <div className="flex justify-end">
-        <Button
-          style="primary"
-          className={clsx('mt-2 mb-10 w-32!', isPendingDataset && 'bg-primary-400/50!')}
-          onClick={handleCreateDataset}
-        >
-          {!isPendingDataset ? 'Create dataset' : 'Creating...'}
-        </Button>
+    <section className="page-container">
+      <div className="flex justify-between items-start flex-wrap gap-4">
+        <PageTitle
+          title="Create New Dataset"
+          topClass="font-jetbrains font-light mb-2"
+          subtitle={
+            <p className="text-sm text-gray-500">
+              Publish a new dataset to the registry. You can save a draft and come back later.
+            </p>
+          }
+        />
+        <div className="flex gap-x-2 items-center">
+          <Button onClick={() => {}} style="neutral-outlined">
+            <FaSave />
+            Save Draft
+          </Button>
+          <Button onClick={() => {}}>
+            <FaRocket />
+            Publish Dataset
+          </Button>
+        </div>
+      </div>
+
+      <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
+        {/* Main form */}
+        <div className="flex flex-col gap-y-6">
+          {/* Basic details */}
+          <div className="border border-gray-200 p-5">
+            <p className="text-[10px] tracking-widest text-gray-500 mb-4">■ BASIC DETAILS</p>
+
+            <div className="flex flex-col gap-y-4">
+              <div>
+                <p className="text-[10px] tracking-widest text-gray-500 mb-1">DATASET NAME</p>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. Global Hospital Records"
+                  className="w-full border border-gray-300 px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:border-black"
+                />
+                <p className="text-[10px] text-gray-400 mt-1">
+                  Slug: <span className="font-mono">{slug}</span>
+                </p>
+              </div>
+
+              <div>
+                <p className="text-[10px] tracking-widest text-gray-500 mb-1">
+                  SHORT DESCRIPTION
+                </p>
+                <textarea
+                  rows={3}
+                  value={shortDescription}
+                  onChange={(e) => setShortDescription(e.target.value)}
+                  placeholder="One or two sentences describing what this dataset contains and who it's for..."
+                  className="w-full border border-gray-300 px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:border-black resize-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <p className="text-[10px] tracking-widest text-gray-500 mb-1">CATEGORY</p>
+                  <select
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value as Category)}
+                    className="w-full border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:border-black"
+                  >
+                    {CATEGORIES.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <p className="text-[10px] tracking-widest text-gray-500 mb-1">VISIBILITY</p>
+                  <div className="flex border border-gray-300">
+                    <button
+                      onClick={() => setVisibility('public')}
+                      className={`flex-1 flex items-center justify-center gap-x-1.5 py-2 text-sm ${
+                        visibility === 'public' ? 'bg-black text-white' : 'text-gray-500'
+                      }`}
+                    >
+                      <FaGlobeAmericas className="text-xs" />
+                      Public
+                    </button>
+                    <button
+                      onClick={() => setVisibility('private')}
+                      className={`flex-1 flex items-center justify-center gap-x-1.5 py-2 text-sm border-l border-gray-300 ${
+                        visibility === 'private' ? 'bg-black text-white' : 'text-gray-500'
+                      }`}
+                    >
+                      <FaLock className="text-xs" />
+                      Private
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <p className="text-[10px] tracking-widest text-gray-500 mb-1">TAGS</p>
+                <div className="flex flex-wrap gap-2 mb-2">
+                  {tags.map((t) => (
+                    <span
+                      key={t}
+                      className="flex items-center gap-x-1.5 text-xs px-2 py-1 border border-gray-300 text-gray-600"
+                    >
+                      #{t}
+                      <button onClick={() => removeTag(t)} aria-label={`Remove tag ${t}`}>
+                        <FaTimes className="text-[9px] text-gray-400 hover:text-black" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+                <div className="flex gap-x-2">
+                  <input
+                    type="text"
+                    value={tagDraft}
+                    onChange={(e) => setTagDraft(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addTag())}
+                    placeholder="Add a tag and press Enter"
+                    className="flex-1 border border-gray-300 px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:border-black"
+                  />
+                  <Button onClick={addTag} style="neutral-outlined">
+                    <FaPlus />
+                    Add
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Data source */}
+          <div className="bg-black text-white p-5">
+            <p className="text-[10px] tracking-widest text-gray-400 mb-4">■ DATA SOURCE</p>
+            <label className="flex flex-col items-center justify-center gap-y-3 border-2 border-dashed border-gray-600 rounded-sm py-14 px-6 cursor-pointer hover:border-gray-400 transition-colors">
+              <input
+                type="file"
+                accept=".csv,.json,.parquet,.jsonl"
+                className="hidden"
+                onChange={(e) => setFileName(e.target.files?.[0]?.name ?? null)}
+              />
+              <FaCloudUploadAlt className="text-2xl text-gray-400" />
+              <p className="text-sm text-gray-300">
+                {fileName ? fileName : 'Drag & drop CSV or JSON file here'}
+              </p>
+              <p className="text-xs text-gray-500">or click to browse · Max 5 GB</p>
+              <span className="mt-2 px-4 py-2 border border-gray-600 text-xs text-gray-200">
+                Browse Files
+              </span>
+            </label>
+            <div className="mt-4">
+              <p className="text-[10px] tracking-widest text-gray-500 mb-2">ACCEPTED FORMATS</p>
+              <div className="flex gap-x-2">
+                {['.csv', '.json', '.parquet', '.jsonl'].map((f) => (
+                  <span
+                    key={f}
+                    className="px-2 py-1 border border-gray-700 text-[10px] text-gray-400"
+                  >
+                    {f}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* License & compliance */}
+          <div className="border border-gray-200 p-5">
+            <p className="text-[10px] tracking-widest text-gray-500 mb-4">
+              ■ LICENSE & COMPLIANCE
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <p className="text-[10px] tracking-widest text-gray-500 mb-1">SOURCE LICENSE</p>
+                <select
+                  value={license}
+                  onChange={(e) => setLicense(e.target.value)}
+                  className="w-full border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:border-black"
+                >
+                  {LICENSES.map((l) => (
+                    <option key={l} value={l}>
+                      {l}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <p className="text-[10px] tracking-widest text-gray-500 mb-1">ROW ESTIMATE</p>
+                <input
+                  type="text"
+                  placeholder="e.g. 2,400,000"
+                  className="w-full border border-gray-300 px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:border-black"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-y-2 mt-4 pt-4 border-t border-gray-100">
+              <label className="flex items-start gap-x-2 text-sm text-gray-600">
+                <input
+                  type="checkbox"
+                  checked={gdpr}
+                  onChange={(e) => setGdpr(e.target.checked)}
+                  className="mt-0.5"
+                />
+                This dataset complies with GDPR data protection requirements
+              </label>
+              <label className="flex items-start gap-x-2 text-sm text-gray-600">
+                <input
+                  type="checkbox"
+                  checked={hipaa}
+                  onChange={(e) => setHipaa(e.target.checked)}
+                  className="mt-0.5"
+                />
+                This dataset complies with HIPAA de-identification standards
+              </label>
+            </div>
+          </div>
+        </div>
+
+        {/* Sidebar */}
+        <div className="flex flex-col gap-y-6">
+          {/* Live preview */}
+          <div className="border border-gray-200 p-4">
+            <p className="text-[10px] tracking-widest text-gray-500 mb-3">■ LISTING PREVIEW</p>
+            <div className="flex items-start gap-x-3">
+              <span className="h-9 w-9 flex items-center justify-center bg-black text-white flex-shrink-0">
+                <FaDatabase />
+              </span>
+              <div className="min-w-0">
+                <div className="flex items-center gap-x-2 flex-wrap">
+                  <span className="text-sm font-medium truncate">{slug}</span>
+                  <StatusBadge status={'Pending'} />
+                </div>
+                <p className="text-xs text-gray-500 mt-1">
+                  {shortDescription || 'Your short description will appear here.'}
+                </p>
+                <div className="flex items-center gap-x-2 mt-2 text-[10px] text-gray-400">
+                  <span>{category}</span>
+                  <span>·</span>
+                  <span>{license}</span>
+                  <span>·</span>
+                  <span className="flex items-center gap-x-1">
+                    {visibility === 'public' ? (
+                      <FaGlobeAmericas />
+                    ) : (
+                      <FaLock />
+                    )}
+                    {visibility}
+                  </span>
+                </div>
+                {tags.length > 0 && (
+                  <div className="flex flex-wrap gap-1 mt-2">
+                    {tags.map((t) => (
+                      <span key={t} className="text-[10px] text-blue-600">
+                        #{t}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Checklist */}
+          <div className="border border-gray-200 p-4">
+            <div className="flex justify-between items-center mb-3">
+              <p className="text-[10px] tracking-widest text-gray-500">■ PUBLISH CHECKLIST</p>
+              <span className="text-xs text-gray-400">
+                {completedCount} / {checklist.length}
+              </span>
+            </div>
+            <ul className="flex flex-col gap-y-2">
+              {checklist.map((c) => (
+                <li key={c.label} className="flex items-center gap-x-2 text-sm">
+                  {c.done ? (
+                    <FaCheckCircle className="text-green-600 flex-shrink-0" />
+                  ) : (
+                    <FaCircle className="text-gray-200 flex-shrink-0" />
+                  )}
+                  <span className={c.done ? 'text-gray-700' : 'text-gray-400'}>{c.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Tips */}
+          <div className="bg-black text-white p-4">
+            <p className="text-[10px] tracking-widest text-gray-400 mb-3">■ TIPS</p>
+            <ul className="flex flex-col gap-y-2 text-xs text-gray-300 list-disc list-inside">
+              <li>Datasets with a clear schema get reviewed faster.</li>
+              <li>Include coverage period and known caveats in the description.</li>
+              <li>Public datasets are indexed and searchable once verified.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );

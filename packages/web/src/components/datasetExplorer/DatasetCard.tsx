@@ -15,7 +15,7 @@ interface DatasetCardProps {
 
 const DatasetCard = () => {
   return (
-    <div className="w-full border border-gray-300 bg-white p-4 text-sm shadow-sm transition hover:shadow-md">
+    <div className="w-full border border-gray-300 bg-white p-4 text-sm  transition hover:shadow-md">
       <div className="flex items-start justify-between gap-3">
         <h3 className="flex items-center gap-2 font-jetbrains text-base font-light">
           <span>•</span>
