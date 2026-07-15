@@ -1,12 +1,14 @@
 import React, { ReactNode } from 'react';
+import clsx from 'clsx';
 
 type Props = {
   fields: { key: string; value: ReactNode }[];
+  className?: string;
 };
 
-const KeyValue = ({ fields }: Props) => {
+const KeyValue = ({ fields, className }: Props) => {
   return (
-    <div className='w-full flex flex-col gap-y-2'>
+    <div className={clsx('w-full flex flex-col gap-y-2', className)}>
       {fields.map((item, idx) => (
         <div key={`key-val-${idx}`} className="flex justify-between">
           <p className='text-gray-500'>{item.key}</p>

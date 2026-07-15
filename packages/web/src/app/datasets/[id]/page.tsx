@@ -6,6 +6,10 @@ import { StatusBadge } from '@/components/contributionTable/statusBadge';
 import Button from '@/components/Button';
 import { FaDownload, FaStar, FaUpload, FaCloudUploadAlt, FaLock } from 'react-icons/fa';
 import { FaCodeFork } from 'react-icons/fa6';
+import FileInput from '../../../components/datasetProfile/FileInput';
+import TabNavigator from '../../../components/datasetProfile/TabNavigator';
+import RecordsTable from '../../../components/datasetProfile/RecordsTable';
+import KeyValue from '../../../components/kpi/KeyValue';
 
 const PageTitleSub = (
   <div className="flex items-center gap-x-2">
@@ -17,9 +21,7 @@ const PageTitleSub = (
   </div>
 );
 
-type TabKey = 'preview' | 'changelog' | 'quality' | 'lineage';
-
-const TABS: { key: TabKey; label: string }[] = [
+const TABS: { key: string; label: string }[] = [
   { key: 'preview', label: 'Data Preview' },
   { key: 'changelog', label: 'Changelog' },
   { key: 'quality', label: 'Quality Report' },
@@ -282,7 +284,7 @@ const COMMITS: {
 ];
 
 const Page = () => {
-  const [activeTab, setActiveTab] = useState<TabKey>('preview');
+  const [activeTab, setActiveTab] = useState<string>('preview');
 
   return (
     <section className="page-container">
@@ -318,35 +320,15 @@ const Page = () => {
         demographic vectors. Maintained under CC BY 4.0 with GDPR/HIPAA compliance metadata.
       </p>
 
-      {/* Contribute panel */}
       <div className="mt-6 bg-black text-white p-6">
-        <p className="text-xs tracking-widest text-gray-400 mb-4">
-          ■ CONTRIBUTE TO GLOBAL_HOSPITAL_RECORDS
-        </p>
+        <div className="mb-4 flex items-center gap-x-2">
+          <span className="w-2 h-2 bg-gray-100"></span>
+          <p className="text-xs tracking-widest text-gray-100 ">
+            CONTRIBUTE TO <span className="font-jetbrains">GLOBAL_HOSPITAL_RECORDS</span>
+          </p>
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <label className="flex flex-col items-center justify-center gap-y-3 border-2 border-dashed border-gray-600 rounded-sm py-14 px-6 cursor-pointer hover:border-gray-400 transition-colors">
-            <input type="file" accept=".csv,.json,.parquet,.jsonl" className="hidden" />
-            <FaCloudUploadAlt className="text-2xl text-gray-400" />
-            <p className="text-sm text-gray-300">Drag & drop CSV or JSON file here</p>
-            <p className="text-xs text-gray-500">or click to browse · Max 5 GB</p>
-            <span className="mt-2 px-4 py-2 border border-gray-600 text-xs text-gray-200">
-              Browse Files
-            </span>
-            <div className="mt-4 text-center">
-              <p className="text-[10px] tracking-widest text-gray-500 mb-2">ACCEPTED FORMATS</p>
-              <div className="flex gap-x-2">
-                {['.csv', '.json', '.parquet', '.jsonl'].map((f) => (
-                  <span
-                    key={f}
-                    className="px-2 py-1 border border-gray-700 text-[10px] text-gray-400"
-                  >
-                    {f}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </label>
-
+          <FileInput />
           <div className="flex flex-col gap-y-4">
             <div>
               <p className="text-[10px] tracking-widest text-gray-400 mb-1">CONTRIBUTION TITLE</p>
@@ -395,30 +377,35 @@ const Page = () => {
         </div>
       </div>
 
-      {/* Main content: sidebar + tabs */}
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6">
-        {/* Sidebar */}
+        {/* ********************************************************************** */}
         <div className="flex flex-col gap-y-6">
-          <div className="border border-gray-200 p-4">
-            <p className="text-[10px] tracking-widest text-gray-500 mb-3">■ DATASET STATS</p>
-            <dl className="flex flex-col gap-y-2">
-              {STATS.map((s) => (
-                <div key={s.label} className="flex justify-between text-sm">
-                  <dt className="text-gray-500">{s.label}</dt>
-                  <dd className="font-medium">{s.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="text-[10px] tracking-widest text-gray-500 mt-4 mb-2">TAGS</p>
-            <div className="flex flex-wrap gap-1">
-              {TAGS.map((t) => (
-                <span key={t} className="text-xs text-blue-600">
-                  {t}
-                </span>
-              ))}
+          <div className="col-span-1 h-fit justify-between border border-neutral-100 min-h-0 relative">
+            <div className="flex items-center justify-between p-3 border-b border-neutral-100 bg-gray-100 h-14">
+              <p className="flex text-black items-center gap-x-2">
+                <span className="w-2 h-2 bg-black"></span>
+                <span>DATASET STATS</span>
+              </p>
+            </div>
+            <div className="p-4 bg-white">
+              <KeyValue
+                fields={STATS.map((s) => ({
+                  key: s.label,
+                  value: <span className="font-jetbrains font-light text-xs">{s.value}</span>,
+                }))}
+              />
+              <p className="text-[10px] tracking-widest text-gray-500 mt-4 mb-2">TAGS</p>
+              <div className="flex flex-wrap gap-1">
+                {TAGS.map((t) => (
+                  <span key={t} className="text-xs text-blue-600">
+                    {t}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
+          {/* ********************************************************************** */}
           <div className="border border-gray-200 p-4">
             <p className="text-[10px] tracking-widest text-gray-500 mb-3">■ SCHEMA · 62 fields</p>
             <ul className="flex flex-col gap-y-2">
@@ -458,95 +445,18 @@ const Page = () => {
           </div>
         </div>
 
-        {/* Tabs + content */}
-        <div className="flex flex-col gap-y-4">
-          <div className="flex gap-x-6 border-b border-gray-200">
-            {TABS.map((t) => (
-              <button
-                key={t.key}
-                onClick={() => setActiveTab(t.key)}
-                className={`pb-2 text-sm ${
-                  activeTab === t.key ? 'border-b-2 border-black font-medium' : 'text-gray-500'
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
+        <div className="flex flex-col">
+          <TabNavigator
+            tabs={TABS}
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+            className="mb-4"
+          />
 
           {activeTab === 'preview' && (
             <>
-              <div className="flex justify-between items-center">
-                <p className="text-xs text-gray-500">
-                  Showing rows 1-13 of 48,204,771 · 62 columns · Sample partition 2026-01
-                </p>
-                <div className="flex gap-x-2">
-                  <Button onClick={() => {}} style="neutral-outlined">
-                    Filter
-                  </Button>
-                  <Button onClick={() => {}} style="neutral-outlined">
-                    Columns
-                  </Button>
-                  <Button onClick={() => {}} style="neutral-outlined">
-                    Copy
-                  </Button>
-                </div>
-              </div>
+              <RecordsTable />
 
-              <div className="overflow-x-auto border border-gray-200">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="bg-gray-50 border-b border-gray-200">
-                      {[
-                        '#',
-                        'ENCOUNTER_ID',
-                        'PATIENT_HASH',
-                        'ADMISSION_TS',
-                        'HOSPITAL_ID',
-                        'COUNTRY_ISO',
-                        'ICD10_PRIMARY',
-                        'LOS_DAYS',
-                        'READMIT_90D',
-                        'TOTAL_CHARGE_USD',
-                      ].map((h) => (
-                        <th
-                          key={h}
-                          className="text-left px-3 py-2 text-[10px] tracking-wide text-gray-500 font-medium whitespace-nowrap"
-                        >
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {ROWS.map((r, i) => (
-                      <tr key={r.encounterId} className="border-b border-gray-100 hover:bg-gray-50">
-                        <td className="px-3 py-2 text-gray-400">{i + 1}</td>
-                        <td className="px-3 py-2 text-blue-600 whitespace-nowrap">
-                          {r.encounterId}
-                        </td>
-                        <td className="px-3 py-2 text-gray-500 whitespace-nowrap">
-                          {r.patientHash}
-                        </td>
-                        <td className="px-3 py-2 whitespace-nowrap">{r.admissionTs}</td>
-                        <td className="px-3 py-2 whitespace-nowrap">{r.hospitalId}</td>
-                        <td className="px-3 py-2">{r.countryIso}</td>
-                        <td className="px-3 py-2 text-blue-600">{r.icd10Primary}</td>
-                        <td className="px-3 py-2">{r.losDays}</td>
-                        <td className="px-3 py-2">{r.readmit90d ? 'true' : 'false'}</td>
-                        <td className="px-3 py-2 whitespace-nowrap">{r.totalChargeUsd}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-
-                <button className="w-full flex items-center justify-center gap-x-2 py-3 text-xs text-gray-500 bg-gray-50 hover:bg-gray-100 border-t border-gray-200">
-                  <FaLock className="text-[10px]" />
-                  Load full dataset preview · 48M rows available
-                </button>
-              </div>
-
-              {/* Changelog / commits list */}
               <div className="flex justify-between items-center mt-2">
                 <p className="text-xs text-gray-500">1,204 commits · Latest: 2026-01-15</p>
                 <div className="flex gap-x-2">
