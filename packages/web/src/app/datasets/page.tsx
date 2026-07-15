@@ -19,11 +19,11 @@ const Page = () => {
           subtitle="Browse, search and fork public datasets · 2,841 datasets indexed"
         />
         <div className="flex gap-x-2 h-fit">
-          <Button onClick={() => {}}>
+          <Button onClick={() => {}} href='/datasets/new-dataset'>
             <FaPlus />
             New dataset
           </Button>
-          <Button onClick={() => {}} style="neutral-outlined">
+          <Button onClick={() => {}} style="neutral-outlined" href='/'>
             <FaFileExport />
             New dataset
           </Button>

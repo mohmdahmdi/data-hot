@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import React from 'react';
 import { FaCheckCircle, FaCodeBranch, FaArrowRight } from 'react-icons/fa';
 import { FiDownload } from 'react-icons/fi';
@@ -70,9 +71,9 @@ const DatasetCard = () => {
             CSV
           </button>
 
-          <button className="border border-gray-300 p-2 hover:bg-gray-100">
+          <Link className="border border-gray-300 p-2 hover:bg-gray-100" href='/datasets/21414225'>
             <FaArrowRight size={10} />
-          </button>
+          </Link>
         </div>
       </div>
     </div>
