@@ -1,19 +1,26 @@
 'use client';
 
 import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { PageTitle } from '../../../components/PageTitle';
 import { StatusBadge } from '@/components/contributionTable/statusBadge';
 import Button from '@/components/Button';
-import { FaDownload, FaStar, FaUpload, FaCloudUploadAlt, FaLock } from 'react-icons/fa';
+import { FaDownload, FaStar, FaUpload } from 'react-icons/fa';
 import { FaCodeFork } from 'react-icons/fa6';
 import FileInput from '../../../components/datasetProfile/FileInput';
 import TabNavigator from '../../../components/datasetProfile/TabNavigator';
 import RecordsTable from '../../../components/datasetProfile/RecordsTable';
 import KeyValue from '../../../components/kpi/KeyValue';
+import { avatarSvg, CornerMarks, Diamond, Panel } from '@/components/decorative/decorative';
+import ChangelogTab from '@/components/datasetProfile/ChangeLog';
+import QualityReportTab from '@/components/datasetProfile/QualityReport';
 
+// ---------------------------------------------------------------------------
+// Page content
+// ---------------------------------------------------------------------------
 const PageTitleSub = (
   <div className="flex items-center gap-x-2">
-    <span className="h-1 w-1 bg-black rounded-full"></span>
+    <span className="h-1 w-1 bg-black rounded-full" />
     <div className="text-gray-500">HEALTHCARE</div>
     <StatusBadge status={'Verified'} />
     <span className="p-1 bg-white border border-gray-300">v14</span>
@@ -41,7 +48,7 @@ const STATS: { label: string; value: React.ReactNode }[] = [
     label: 'Uptime SLA',
     value: (
       <span className="flex items-center gap-x-1">
-        <span className="h-2 w-2 rounded-full bg-green-500" />
+        <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
         99.97%
       </span>
     ),
@@ -66,173 +73,6 @@ const CONTRIBUTORS: { rank: number; name: string; level: string; commits: number
   { rank: 2, name: 'm.patel', level: 'Lvl 6', commits: 7210 },
   { rank: 3, name: 'a.novak', level: 'Lvl 5', commits: 5480 },
   { rank: 4, name: 'j.chen', level: 'Lvl 4', commits: 3920 },
-];
-
-const ROWS: {
-  encounterId: string;
-  patientHash: string;
-  admissionTs: string;
-  hospitalId: string;
-  countryIso: string;
-  icd10Primary: string;
-  losDays: string;
-  readmit90d: boolean;
-  totalChargeUsd: string;
-}[] = [
-  {
-    encounterId: 'ENC-00481920',
-    patientHash: 'a8f3c2d91...',
-    admissionTs: '2026-01-03 08:14:22',
-    hospitalId: 'HSP-DE-0042',
-    countryIso: 'DEU',
-    icd10Primary: 'I21.0',
-    losDays: '4.50',
-    readmit90d: false,
-    totalChargeUsd: '12,840.00',
-  },
-  {
-    encounterId: 'ENC-00481921',
-    patientHash: 'b7e2a1c84...',
-    admissionTs: '2026-01-03 09:02:11',
-    hospitalId: 'HSP-US-1187',
-    countryIso: 'USA',
-    icd10Primary: 'J18.9',
-    losDays: '2.00',
-    readmit90d: false,
-    totalChargeUsd: '8,310.50',
-  },
-  {
-    encounterId: 'ENC-00481922',
-    patientHash: 'c4d9f7b22...',
-    admissionTs: '2026-01-03 10:45:08',
-    hospitalId: 'HSP-JP-0281',
-    countryIso: 'JPN',
-    icd10Primary: 'K80.2',
-    losDays: '3.25',
-    readmit90d: false,
-    totalChargeUsd: '6,720.00',
-  },
-  {
-    encounterId: 'ENC-00481923',
-    patientHash: 'd1a8e573...',
-    admissionTs: '2026-01-03 11:30:44',
-    hospitalId: 'HSP-GB-0094',
-    countryIso: 'GBR',
-    icd10Primary: 'N18.3',
-    losDays: '7.00',
-    readmit90d: true,
-    totalChargeUsd: '19,480.00',
-  },
-  {
-    encounterId: 'ENC-00481924',
-    patientHash: 'e9c3b6a11...',
-    admissionTs: '2026-01-03 13:18:55',
-    hospitalId: 'HSP-FR-0033',
-    countryIso: 'FRA',
-    icd10Primary: 'E11.9',
-    losDays: '1.00',
-    readmit90d: false,
-    totalChargeUsd: '3,100.00',
-  },
-  {
-    encounterId: 'ENC-00481925',
-    patientHash: 'f2d7e9c44...',
-    admissionTs: '2026-01-03 14:55:22',
-    hospitalId: 'HSP-AU-0512',
-    countryIso: 'AUS',
-    icd10Primary: 'S72.0',
-    losDays: '8.75',
-    readmit90d: false,
-    totalChargeUsd: '24,900.00',
-  },
-  {
-    encounterId: 'ENC-00481926',
-    patientHash: 'g5f1c8b77...',
-    admissionTs: '2026-01-03 16:00:01',
-    hospitalId: 'HSP-CA-0228',
-    countryIso: 'CAN',
-    icd10Primary: 'I63.4',
-    losDays: '5.50',
-    readmit90d: true,
-    totalChargeUsd: '31,200.00',
-  },
-  {
-    encounterId: 'ENC-00481927',
-    patientHash: 'h8a4d2e66...',
-    admissionTs: '2026-01-03 17:42:19',
-    hospitalId: 'HSP-BR-0091',
-    countryIso: 'BRA',
-    icd10Primary: 'A90',
-    losDays: '3.00',
-    readmit90d: false,
-    totalChargeUsd: '4,550.00',
-  },
-  {
-    encounterId: 'ENC-00481928',
-    patientHash: 'i3b6f9a55...',
-    admissionTs: '2026-01-03 18:11:37',
-    hospitalId: 'HSP-IN-0774',
-    countryIso: 'IND',
-    icd10Primary: 'O60',
-    losDays: '2.00',
-    readmit90d: false,
-    totalChargeUsd: '1,820.00',
-  },
-  {
-    encounterId: 'ENC-00481929',
-    patientHash: 'j7c1e4b33...',
-    admissionTs: '2026-01-03 19:29:05',
-    hospitalId: 'HSP-ZA-0044',
-    countryIso: 'ZAF',
-    icd10Primary: 'B20',
-    losDays: '14.00',
-    readmit90d: false,
-    totalChargeUsd: '2,240.00',
-  },
-  {
-    encounterId: 'ENC-00481930',
-    patientHash: 'k9d2f8c22...',
-    admissionTs: '2026-01-03 20:00:44',
-    hospitalId: 'HSP-US-0330',
-    countryIso: 'USA',
-    icd10Primary: 'C34.1',
-    losDays: '12.00',
-    readmit90d: true,
-    totalChargeUsd: '48,720.00',
-  },
-  {
-    encounterId: 'ENC-00481931',
-    patientHash: 'l2e7a1d11...',
-    admissionTs: '2026-01-03 21:14:09',
-    hospitalId: 'HSP-KR-0119',
-    countryIso: 'KOR',
-    icd10Primary: 'M54.5',
-    losDays: '1.00',
-    readmit90d: false,
-    totalChargeUsd: '2,960.00',
-  },
-  {
-    encounterId: 'ENC-00481932',
-    patientHash: 'm5f3b9e00...',
-    admissionTs: '2026-01-03 22:07:31',
-    hospitalId: 'HSP-MX-0068',
-    countryIso: 'MEX',
-    icd10Primary: 'G35',
-    losDays: '9.00',
-    readmit90d: false,
-    totalChargeUsd: '7,650.00',
-  },
-  {
-    encounterId: 'ENC-00481933',
-    patientHash: 'n8g4c7a99...',
-    admissionTs: '2026-01-03 23:55:48',
-    hospitalId: 'HSP-IT-0204',
-    countryIso: 'ITA',
-    icd10Primary: 'I50.0',
-    losDays: '6.00',
-    readmit90d: true,
-    totalChargeUsd: '16,400.00',
-  },
 ];
 
 const COMMITS: {
@@ -285,6 +125,7 @@ const COMMITS: {
 
 const Page = () => {
   const [activeTab, setActiveTab] = useState<string>('preview');
+  const reduceMotion = useReducedMotion();
 
   return (
     <section className="page-container">
@@ -320,14 +161,26 @@ const Page = () => {
         demographic vectors. Maintained under CC BY 4.0 with GDPR/HIPAA compliance metadata.
       </p>
 
-      <div className="mt-6 bg-black text-white p-6">
-        <div className="mb-4 flex items-center gap-x-2">
-          <span className="w-2 h-2 bg-gray-100"></span>
-          <p className="text-xs tracking-widest text-gray-100 ">
+      {/* Contribute panel */}
+      <div className="relative mt-6 bg-black text-white p-6 overflow-hidden">
+        <CornerMarks tone="light" />
+        <svg className="absolute inset-0 h-full w-full opacity-[0.07] pointer-events-none">
+          <defs>
+            <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="white" strokeWidth="1" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
+
+        <div className="relative mb-4 flex items-center gap-x-2">
+          <span className="w-2 h-2 bg-gray-100" />
+          <p className="text-xs tracking-widest text-gray-100">
             CONTRIBUTE TO <span className="font-jetbrains">GLOBAL_HOSPITAL_RECORDS</span>
           </p>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-6">
           <FileInput />
           <div className="flex flex-col gap-y-4">
             <div>
@@ -335,7 +188,7 @@ const Page = () => {
               <input
                 type="text"
                 placeholder="e.g. Add Q1 2026 hospital records — APAC region"
-                className="w-full bg-transparent border border-gray-700 px-3 py-2 text-sm placeholder:text-gray-600 focus:outline-none focus:border-gray-400"
+                className="w-full bg-transparent border border-gray-700 px-3 py-2 text-sm placeholder:text-gray-600 focus:outline-none focus:border-gray-400 transition-colors"
               />
             </div>
             <div>
@@ -343,13 +196,13 @@ const Page = () => {
               <textarea
                 rows={4}
                 placeholder="Describe the data source, coverage period, any known caveats or preprocessing applied..."
-                className="w-full bg-transparent border border-gray-700 px-3 py-2 text-sm placeholder:text-gray-600 focus:outline-none focus:border-gray-400 resize-none"
+                className="w-full bg-transparent border border-gray-700 px-3 py-2 text-sm placeholder:text-gray-600 focus:outline-none focus:border-gray-400 resize-none transition-colors"
               />
             </div>
             <div className="grid grid-cols-2 gap-x-4">
               <div>
                 <p className="text-[10px] tracking-widest text-gray-400 mb-1">SOURCE LICENSE</p>
-                <select className="w-full bg-transparent border border-gray-700 px-3 py-2 text-sm focus:outline-none focus:border-gray-400">
+                <select className="w-full bg-transparent border border-gray-700 px-3 py-2 text-sm focus:outline-none focus:border-gray-400 transition-colors">
                   <option>CC BY 4.0</option>
                   <option>CC BY-SA 4.0</option>
                   <option>CC0 1.0</option>
@@ -361,7 +214,7 @@ const Page = () => {
                 <input
                   type="text"
                   placeholder="e.g. 2,400,000"
-                  className="w-full bg-transparent border border-gray-700 px-3 py-2 text-sm placeholder:text-gray-600 focus:outline-none focus:border-gray-400"
+                  className="w-full bg-transparent border border-gray-700 px-3 py-2 text-sm placeholder:text-gray-600 focus:outline-none focus:border-gray-400 transition-colors"
                 />
               </div>
             </div>
@@ -369,8 +222,8 @@ const Page = () => {
               <input type="checkbox" className="mt-0.5" />I confirm this data complies with GDPR,
               HIPAA, and dataset license terms
             </label>
-            <button className="w-full bg-white text-black text-sm font-medium py-3 mt-2 flex items-center justify-center gap-x-2 hover:bg-gray-200 transition-colors">
-              <FaUpload className="text-xs" />
+            <button className="group w-full bg-white text-black text-sm font-medium py-3 mt-2 flex items-center justify-center gap-x-2 hover:bg-gray-200 active:scale-[0.99] transition-all">
+              <FaUpload className="text-xs transition-transform group-hover:-translate-y-0.5" />
               Submit Contribution for Review
             </button>
           </div>
@@ -378,73 +231,77 @@ const Page = () => {
       </div>
 
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6">
-        {/* ********************************************************************** */}
+        {/* Sidebar */}
         <div className="flex flex-col gap-y-6">
-          <div className="col-span-1 h-fit justify-between border border-neutral-100 min-h-0 relative">
-            <div className="flex items-center justify-between p-3 border-b border-neutral-100 bg-gray-100 h-14">
-              <p className="flex text-black items-center gap-x-2">
-                <span className="w-2 h-2 bg-black"></span>
-                <span>DATASET STATS</span>
-              </p>
+          <Panel title="DATASET STATS">
+            <KeyValue
+              fields={STATS.map((s) => ({
+                key: s.label,
+                value: (
+                  <span className="font-jetbrains font-light text-xs tabular-nums">{s.value}</span>
+                ),
+              }))}
+            />
+            <p className="text-[10px] tracking-widest text-gray-500 mt-4 mb-2">TAGS</p>
+            <div className="flex flex-wrap gap-1.5">
+              {TAGS.map((t) => (
+                <span
+                  key={t}
+                  className="text-[10px] px-1.5 py-0.5 border border-neutral-300 text-neutral-600 hover:bg-black hover:text-white hover:border-black transition-colors cursor-default"
+                >
+                  {t}
+                </span>
+              ))}
             </div>
-            <div className="p-4 bg-white">
-              <KeyValue
-                fields={STATS.map((s) => ({
-                  key: s.label,
-                  value: <span className="font-jetbrains font-light text-xs">{s.value}</span>,
-                }))}
-              />
-              <p className="text-[10px] tracking-widest text-gray-500 mt-4 mb-2">TAGS</p>
-              <div className="flex flex-wrap gap-1">
-                {TAGS.map((t) => (
-                  <span key={t} className="text-xs text-blue-600">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+          </Panel>
 
-          {/* ********************************************************************** */}
-          <div className="border border-gray-200 p-4">
-            <p className="text-[10px] tracking-widest text-gray-500 mb-3">■ SCHEMA · 62 fields</p>
-            <ul className="flex flex-col gap-y-2">
+          <Panel title="SCHEMA · 62 FIELDS">
+            <ul className="flex flex-col -mx-4">
               {SCHEMA_FIELDS.map((f) => (
-                <li key={f.name} className="flex justify-between items-center text-sm">
-                  <span>{f.name}</span>
+                <li
+                  key={f.name}
+                  className="group relative flex justify-between items-center text-sm px-4 py-1.5 hover:bg-neutral-50 transition-colors"
+                >
+                  <span className="absolute left-0 top-0 bottom-0 w-0.5 bg-black scale-y-0 group-hover:scale-y-100 origin-center transition-transform" />
+                  <span className="font-mono text-[13px]">{f.name}</span>
                   <span className="text-[10px] px-1.5 py-0.5 border border-gray-300 text-gray-500">
                     {f.type}
                   </span>
                 </li>
               ))}
             </ul>
-          </div>
+          </Panel>
 
-          <div className="border border-gray-200 p-4">
-            <div className="flex justify-between items-center mb-3">
-              <p className="text-[10px] tracking-widest text-gray-500">■ TOP CONTRIBUTORS</p>
-              <button className="text-xs text-blue-600">View All</button>
-            </div>
+          <Panel
+            title="TOP CONTRIBUTORS"
+            action={<button className="text-xs text-blue-600 hover:underline">View All</button>}
+          >
             <ul className="flex flex-col gap-y-3">
               {CONTRIBUTORS.map((c) => (
-                <li key={c.rank} className="flex items-center gap-x-3">
-                  <span className="text-xs text-gray-400 w-3">{c.rank}</span>
-                  <span className="h-7 w-7 rounded-full bg-gray-200" />
+                <li key={c.rank} className="flex items-center gap-x-3 group">
+                  <span className="text-xs text-gray-400 w-3 font-mono">{c.rank}</span>
+                  <div
+                    className="h-7 w-7 bg-gray-100 border border-neutral-200 flex-shrink-0 overflow-hidden [&>svg]:h-full [&>svg]:w-full"
+                    dangerouslySetInnerHTML={{ __html: avatarSvg(c.name) }}
+                  />
                   <div className="flex-1">
                     <div className="flex items-center gap-x-2">
-                      <span className="text-sm font-medium">{c.name}</span>
+                      <span className="text-sm font-medium group-hover:underline underline-offset-2 decoration-neutral-300">
+                        {c.name}
+                      </span>
                       <span className="text-[9px] px-1 py-0.5 bg-black text-white">{c.level}</span>
                     </div>
-                    <p className="text-[10px] text-gray-500">
+                    <p className="text-[10px] text-gray-500 tabular-nums">
                       {c.commits.toLocaleString()} commits
                     </p>
                   </div>
                 </li>
               ))}
             </ul>
-          </div>
+          </Panel>
         </div>
 
+        {/* Main content */}
         <div className="flex flex-col">
           <TabNavigator
             tabs={TABS}
@@ -455,10 +312,16 @@ const Page = () => {
 
           {activeTab === 'preview' && (
             <>
-              <RecordsTable />
+              <div className="relative border border-neutral-200">
+                <CornerMarks />
+                <RecordsTable />
+              </div>
 
-              <div className="flex justify-between items-center mt-2">
-                <p className="text-xs text-gray-500">1,204 commits · Latest: 2026-01-15</p>
+              <div className="flex justify-between items-center mt-6 mb-3">
+                <p className="text-xs text-gray-500 flex items-center gap-x-1.5">
+                  <span className="h-1.5 w-1.5 bg-black" />
+                  1,204 commits · Latest: 2026-01-15
+                </p>
                 <div className="flex gap-x-2">
                   <Button onClick={() => {}} style="neutral-outlined">
                     <FaCodeFork />
@@ -470,73 +333,95 @@ const Page = () => {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-y-3">
-                {COMMITS.map((c) => (
-                  <div
-                    key={c.version}
-                    className="border border-gray-200 p-4 flex items-start justify-between gap-x-4"
-                  >
-                    <div className="flex items-start gap-x-3">
-                      <span className="h-3 w-3 border border-gray-400 mt-1 flex-shrink-0" />
-                      <div>
-                        <div className="flex items-center gap-x-2 flex-wrap">
-                          <span className="text-sm font-medium">{c.title}</span>
-                          {c.isLatest && (
-                            <span className="text-[9px] px-1.5 py-0.5 bg-black text-white">
-                              Latest
-                            </span>
-                          )}
+              {/* Commit timeline */}
+              <div className="relative pl-7">
+                <motion.div
+                  className="absolute left-[9px] top-2 bottom-2 w-px bg-gradient-to-b from-black via-neutral-300 to-neutral-100 origin-top"
+                  initial={reduceMotion ? false : { scaleY: 0 }}
+                  animate={{ scaleY: 1 }}
+                  transition={{ duration: 0.9, ease: 'easeOut' }}
+                />
+
+                <div className="flex flex-col gap-y-3">
+                  {COMMITS.map((c, i) => (
+                    <motion.div
+                      key={c.version}
+                      initial={reduceMotion ? false : { opacity: 0, x: -8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.08, duration: 0.4 }}
+                      className="relative"
+                    >
+                      <span className="absolute -left-7 top-4">
+                        <Diamond filled={c.isLatest} pulse={c.isLatest} />
+                      </span>
+
+                      <div className="group border border-gray-200 p-4 flex items-start justify-between gap-x-4 hover:border-black transition-colors">
+                        <div className="flex items-start gap-x-3">
+                          <div
+                            className="h-6 w-6 bg-gray-100 border border-neutral-200 flex-shrink-0 overflow-hidden mt-0.5 [&>svg]:h-full [&>svg]:w-full"
+                            dangerouslySetInnerHTML={{ __html: avatarSvg(c.author) }}
+                          />
+                          <div>
+                            <div className="flex items-center gap-x-2 flex-wrap">
+                              <span className="text-sm font-medium">{c.title}</span>
+                              {c.isLatest && (
+                                <span className="text-[9px] px-1.5 py-0.5 bg-black text-white">
+                                  Latest
+                                </span>
+                              )}
+                            </div>
+                            {c.description && (
+                              <p className="text-xs text-gray-500 mt-1 max-w-2xl">
+                                {c.description}
+                              </p>
+                            )}
+                            <div className="flex items-center gap-x-2 mt-2 text-[10px] text-gray-400 flex-wrap">
+                              <span>{c.author}</span>
+                              <span className="px-1 py-0.5 bg-gray-900 text-white">
+                                {c.authorLevel}
+                              </span>
+                              <span>·</span>
+                              <span className="font-mono">{c.version}</span>
+                              {c.rowsDelta && (
+                                <>
+                                  <span>·</span>
+                                  <span className="text-green-600">{c.rowsDelta}</span>
+                                </>
+                              )}
+                              {c.sizeDelta && (
+                                <>
+                                  <span>·</span>
+                                  <span>{c.sizeDelta}</span>
+                                </>
+                              )}
+                              {c.columnsDelta && (
+                                <>
+                                  <span>·</span>
+                                  <span className="text-green-600">{c.columnsDelta}</span>
+                                </>
+                              )}
+                              {c.schemaDiff && (
+                                <>
+                                  <span>·</span>
+                                  <span>Schema diff</span>
+                                </>
+                              )}
+                            </div>
+                          </div>
                         </div>
-                        {c.description && (
-                          <p className="text-xs text-gray-500 mt-1 max-w-2xl">{c.description}</p>
-                        )}
-                        <div className="flex items-center gap-x-2 mt-2 text-[10px] text-gray-400">
-                          <span>{c.author}</span>
-                          <span className="px-1 py-0.5 bg-gray-900 text-white">
-                            {c.authorLevel}
-                          </span>
-                          <span>·</span>
-                          <span>{c.version}</span>
-                          {c.rowsDelta && (
-                            <>
-                              <span>·</span>
-                              <span className="text-green-600">{c.rowsDelta}</span>
-                            </>
-                          )}
-                          {c.sizeDelta && (
-                            <>
-                              <span>·</span>
-                              <span>{c.sizeDelta}</span>
-                            </>
-                          )}
-                          {c.columnsDelta && (
-                            <>
-                              <span>·</span>
-                              <span className="text-green-600">{c.columnsDelta}</span>
-                            </>
-                          )}
-                          {c.schemaDiff && (
-                            <>
-                              <span>·</span>
-                              <span>Schema diff</span>
-                            </>
-                          )}
-                        </div>
+                        <span className="text-[10px] text-gray-400 whitespace-nowrap font-mono">
+                          {c.date}
+                        </span>
                       </div>
-                    </div>
-                    <span className="text-[10px] text-gray-400 whitespace-nowrap">{c.date}</span>
-                  </div>
-                ))}
+                    </motion.div>
+                  ))}
+                </div>
               </div>
             </>
           )}
 
-          {activeTab === 'changelog' && (
-            <p className="text-sm text-gray-500">Changelog content goes here.</p>
-          )}
-          {activeTab === 'quality' && (
-            <p className="text-sm text-gray-500">Quality report content goes here.</p>
-          )}
+          {activeTab === 'changelog' && <ChangelogTab />}
+          {activeTab === 'quality' && <QualityReportTab />}
           {activeTab === 'lineage' && (
             <p className="text-sm text-gray-500">Lineage content goes here.</p>
           )}

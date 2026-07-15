@@ -1,0 +1,67 @@
+import { Avatar, Style } from '@dicebear/core';
+import { motion } from 'framer-motion';
+import definition from '@dicebear/styles/notionists.json' with { type: 'json' };
+
+const avatarStyle = new Style(definition);
+export function avatarSvg(seed: string, bg = '#f3f4f6') {
+  return new Avatar(avatarStyle, { seed, backgroundColor: bg }).toString();
+}
+
+export const CornerMarks = ({ tone = 'dark' }: { tone?: 'dark' | 'light' }) => {
+  const c = tone === 'dark' ? 'border-black/60' : 'border-white/40';
+  return (
+    <>
+      <span
+        className={`pointer-events-none absolute -top-px -left-px h-2.5 w-2.5 border-l-2 border-t-2 ${c}`}
+      />
+      <span
+        className={`pointer-events-none absolute -top-px -right-px h-2.5 w-2.5 border-r-2 border-t-2 ${c}`}
+      />
+      <span
+        className={`pointer-events-none absolute -bottom-px -left-px h-2.5 w-2.5 border-l-2 border-b-2 ${c}`}
+      />
+      <span
+        className={`pointer-events-none absolute -bottom-px -right-px h-2.5 w-2.5 border-r-2 border-b-2 ${c}`}
+      />
+    </>
+  );
+};
+
+export const Panel = ({
+  title,
+  action,
+  children,
+}: {
+  title: string;
+  action?: React.ReactNode;
+  children: React.ReactNode;
+}) => (
+  <div className="relative border border-neutral-200 bg-white">
+    <CornerMarks />
+    <div className="flex items-center justify-between px-3 h-11 border-b border-neutral-100 bg-neutral-50">
+      <p className="flex items-center gap-x-2 text-[10px] tracking-widest text-black font-medium">
+        <span className="h-1.5 w-1.5 bg-black" />
+        {title}
+      </p>
+      {action}
+    </div>
+    <div className="p-4">{children}</div>
+  </div>
+);
+
+export const Diamond = ({ filled, pulse }: { filled?: boolean; pulse?: boolean }) => (
+  <span className="relative flex items-center justify-center h-3 w-3">
+    {pulse && (
+      <motion.span
+        className="absolute h-3 w-3 rotate-45 bg-black"
+        animate={{ opacity: [0.5, 0, 0.5], scale: [1, 1.9, 1] }}
+        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+      />
+    )}
+    <span
+      className={`relative block h-3 w-3 rotate-45 ${
+        filled ? 'bg-black' : 'bg-white border-2 border-neutral-300'
+      }`}
+    />
+  </span>
+);
