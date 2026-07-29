@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { PageTitle } from '../../../components/PageTitle';
+import { PageTitle } from '@/components/PageTitle';
 import { StatusBadge } from '@/components/contributionTable/statusBadge';
 import Button from '@/components/Button';
 import {

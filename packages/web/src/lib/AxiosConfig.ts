@@ -76,7 +76,10 @@ axiosClient.interceptors.response.use(
       if (typeof window !== 'undefined') {
         localStorage.removeItem('user');
         sessionStorage.removeItem('accessToken');
-        window.location.href = '/login';
+        const publicPaths = ['/auth', '/'];
+        if (!publicPaths.includes(window.location.pathname)) {
+          window.location.href = '/auth';
+        }
       }
       
       return Promise.reject(refreshError);

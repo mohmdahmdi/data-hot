@@ -83,4 +83,9 @@ export class CreateDatasetDto {
   @IsOptional()
   @IsUUID('4', { each: true })
   accessibleUserIds?: string[];
+
+  @IsArray()
+  @IsOptional()
+  @IsString({ each: true })
+  tags?: string[];
 }

@@ -73,6 +73,9 @@ export class Dataset {
   @Column({ type: 'int', default: 0 })
   totalViews: number;
 
+  @Column({ type: 'simple-array', nullable: true })
+  tags: string[];
+
   @CreateDateColumn()
   createdAt: Date;
 

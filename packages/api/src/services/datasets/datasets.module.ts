@@ -11,9 +11,14 @@ import { LicenseController } from './licenses.controller';
 import { VisibilityController } from './visibilties.controller';
 import { CategoryController } from './categories.controller';
 import { StatusController } from './status.controller';
+import { StorageModule } from '../storage/storage.module';
+import { ParquetService } from './parquet.service';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Dataset, Version, Category, ColumnEntity, User])],
+  imports: [
+    TypeOrmModule.forFeature([Dataset, Version, Category, ColumnEntity, User]),
+    StorageModule,
+  ],
   controllers: [
     DatasetController,
     LicenseController,
@@ -21,7 +26,7 @@ import { StatusController } from './status.controller';
     CategoryController,
     StatusController,
   ],
-  providers: [DatasetsService],
+  providers: [DatasetsService, ParquetService],
   exports: [TypeOrmModule, DatasetsService],
 })
 export class DatasetsModule {}

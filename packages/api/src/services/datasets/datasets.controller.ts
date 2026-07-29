@@ -1,5 +1,6 @@
 import { JwtAuthGuard } from 'src/shared/guards/jwt-auth.guard';
 import {
+  BadRequestException,
   Controller,
   Get,
   Post,
@@ -8,15 +9,21 @@ import {
   Body,
   Param,
   UseGuards,
+  UseInterceptors,
+  UploadedFile,
   HttpStatus,
   Query,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { DatasetsService } from './datasets.service';
 import { CreateDatasetDto } from './dto/create-dataset.dto';
+import { CreateVersionDto } from './dto/create-version.dto';
 import { CurrentUser } from 'src/shared/decorators/current-user.decorator';
 import type { CurrentUserType } from 'src/shared/decorators/current-user.decorator';
-import { ApiBearerAuth } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiConsumes } from '@nestjs/swagger';
 import { FindDatasetsDto } from './dto/query-datasets.dto';
+
+const MAX_UPLOAD_SIZE_MB = Number(process.env.MAX_UPLOAD_SIZE_MB) || 100;
 
 @Controller('datasets')
 @ApiBearerAuth('JWT-auth')
@@ -58,6 +65,46 @@ export class DatasetController {
       message: 'Dataset retrieved successfully',
       data: dataset,
     };
+  }
+
+  @Post(':id/versions')
+  @UseGuards(JwtAuthGuard)
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(
+    FileInterceptor('file', { limits: { fileSize: MAX_UPLOAD_SIZE_MB * 1024 * 1024 } }),
+  )
+  async createVersion(
+    @Param('id') id: string,
+    @Body() createVersionDto: CreateVersionDto,
+    @UploadedFile() file: Express.Multer.File,
+    @CurrentUser() currentUser: CurrentUserType,
+  ) {
+    if (!file) {
+      throw new BadRequestException('A file is required');
+    }
+
+    const version = await this.datasetService.createVersion(
+      id,
+      currentUser.userId,
+      createVersionDto.changelog,
+      file,
+    );
+
+    return {
+      statusCode: HttpStatus.CREATED,
+      message: 'Version uploaded and converted successfully',
+      data: version,
+    };
+  }
+
+  @Get(':id/preview')
+  async getPreview(@Param('id') id: string, @Query('limit') limit?: string) {
+    return this.datasetService.getPreview(id, limit ? Number(limit) : undefined);
+  }
+
+  @Get(':id/download')
+  async getDownload(@Param('id') id: string) {
+    return this.datasetService.getDownloadUrl(id);
   }
 
   // @Put(':id')

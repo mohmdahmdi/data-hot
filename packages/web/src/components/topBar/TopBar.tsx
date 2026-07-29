@@ -54,7 +54,7 @@ const TopBar = () => {
       <div className="flex items-center gap-x-3">
         <SearchSection />
         <Notification />
-        <UserSection username="j.chen" />
+        <UserSection />
       </div>
     </div>
   );

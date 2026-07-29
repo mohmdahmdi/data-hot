@@ -1,5 +1,5 @@
 import { DatasetStatus } from '@/types/datasets';
-import { FiCheckCircle, FiClock, FiFileText } from 'react-icons/fi';
+import { FiArchive, FiCheckCircle, FiClock, FiFileText } from 'react-icons/fi';
 
 export function StatusBadge({ status }: { status: DatasetStatus }) {
   switch (status) {
@@ -26,5 +26,26 @@ export function StatusBadge({ status }: { status: DatasetStatus }) {
           Draft
         </div>
       );
+
+    case 'Archived':
+      return (
+        <div className="flex items-center gap-2 border border-neutral-300 px-3 py-1.5 text-xs text-neutral-500">
+          <FiArchive className="h-3.5 w-3.5" />
+          Archived
+        </div>
+      );
+  }
+}
+
+export function mapDatasetStatus(status: string): DatasetStatus {
+  switch (status) {
+    case 'published':
+      return 'Verified';
+    case 'under_review':
+      return 'Pending';
+    case 'archived':
+      return 'Archived';
+    default:
+      return 'Draft';
   }
 }

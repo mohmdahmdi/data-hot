@@ -1,4 +1,4 @@
-import { CreateDatasetPayload } from '@/app/datasets/new-dataset/ref';
+import { CreateDatasetPayload } from '@/types/datasets';
 import services from '@/services/clientServices';
 import { useMutation } from '@tanstack/react-query';
 import type { DefaultError } from '@tanstack/react-query';
@@ -9,7 +9,7 @@ export const useCreateDataset = (onError: (error: DefaultError) => void) => {
     mutationFn: (body: CreateDatasetPayload) => services.postDataset(body),
     onError,
     onSuccess: () => {
-      redirect('/dataset');
+      redirect('/datasets');
     },
   });
 };

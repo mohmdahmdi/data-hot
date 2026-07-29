@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -12,9 +13,12 @@ import { In, IsNull, Repository } from 'typeorm';
 import { User } from '../users/entities/user.entity';
 import { Category } from './entities/category.entity';
 import { ColumnEntity } from './entities/column.entity';
+import { Version } from './entities/version.entity';
 import { DataType } from 'src/shared/enums/datasets/datasets.enum';
 import { DatasetLicense, LicenseMetadata } from 'src/shared/enums/datasets/licenses/licences.enum';
 import { SortBy } from 'src/shared/enums/filters/sorting.enum';
+import { ParquetService } from './parquet.service';
+import { StorageService } from '../storage/storage.service';
 
 @Injectable()
 export class DatasetsService {
@@ -27,9 +31,19 @@ export class DatasetsService {
     private userRepository: Repository<User>,
     @InjectRepository(Category)
     private categoryRepository: Repository<Category>,
+    @InjectRepository(Version)
+    private versionRepository: Repository<Version>,
+    private parquetService: ParquetService,
+    private storageService: StorageService,
   ) {}
   async create(createDatasetDto: CreateDatasetDto, userId: string): Promise<Dataset> {
-    const { columns: columnDtos, categoryId, accessibleUserIds, ...datasetData } = createDatasetDto;
+    const {
+      columns: columnDtos,
+      categoryId,
+      accessibleUserIds,
+      tags,
+      ...datasetData
+    } = createDatasetDto;
 
     const user = await this.userRepository.findOne({ where: { id: userId } });
     if (!user) {
@@ -64,6 +78,7 @@ export class DatasetsService {
       averageRating: datasetData.averageRating || 0,
       creatorId: userId,
       accessibleUserIds: accessibleUserIds || [],
+      tags: tags || [],
       category: category || undefined,
     });
 
@@ -355,5 +370,77 @@ export class DatasetsService {
 
   getAllStatus() {
     return Object.entries(DatasetStatus).map(([code, status]) => ({ code, status }));
+  }
+
+  async createVersion(
+    datasetId: string,
+    userId: string,
+    changelog: string | undefined,
+    file: { buffer: Buffer; originalname: string },
+  ): Promise<Version> {
+    const dataset = await this.datasetRepository.findOne({
+      where: { id: datasetId },
+      relations: ['versions'],
+    });
+
+    if (!dataset) {
+      throw new NotFoundException(`Dataset with ID ${datasetId} not found`);
+    }
+
+    if (dataset.creatorId !== userId) {
+      throw new ForbiddenException('Only the dataset owner can upload a new version');
+    }
+
+    const versionNumber = `v${dataset.versions.length + 1}`;
+
+    const conversion = await this.parquetService.convertToParquet({
+      datasetId,
+      versionNumber,
+      buffer: file.buffer,
+      originalName: file.originalname,
+    });
+
+    await this.versionRepository.update({ dataset: { id: datasetId } }, { isCurrent: false });
+
+    const version = this.versionRepository.create({
+      dataset,
+      versionNumber,
+      changelog,
+      fileUrl: conversion.parquetObjectKey,
+      fileSize: conversion.fileSize,
+      totalRecords: conversion.rowCount,
+      schema: conversion.schema,
+      isCurrent: true,
+      creator: { id: userId } as User,
+    });
+    const savedVersion = await this.versionRepository.save(version);
+
+    await this.datasetRepository.update(datasetId, { totalRecords: conversion.rowCount });
+
+    return savedVersion;
+  }
+
+  private async getCurrentVersion(datasetId: string): Promise<Version> {
+    const version = await this.versionRepository.findOne({
+      where: { dataset: { id: datasetId }, isCurrent: true },
+      order: { createdAt: 'DESC' },
+    });
+
+    if (!version) {
+      throw new NotFoundException('This dataset has no uploaded data yet');
+    }
+
+    return version;
+  }
+
+  async getPreview(datasetId: string, limit = 50) {
+    const version = await this.getCurrentVersion(datasetId);
+    return this.parquetService.previewParquet(version.fileUrl, limit);
+  }
+
+  async getDownloadUrl(datasetId: string) {
+    const version = await this.getCurrentVersion(datasetId);
+    const url = await this.storageService.getPresignedUrl(version.fileUrl);
+    return { url, versionNumber: version.versionNumber };
   }
 }

@@ -1,4 +1,4 @@
-import { PageTitle } from '../../components/PageTitle';
+import { PageTitle } from '@/components/PageTitle';
 import services from '@/services/serverServices';
 import DatasetCard from '@/components/DatasetCard';
 import DatasetFilters from '@/components/DatasetFilters';

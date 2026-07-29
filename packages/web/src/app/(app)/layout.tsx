@@ -1,0 +1,18 @@
+import SideBar from '@/components/sideBar/SideBar';
+import TopBar from '@/components/topBar/TopBar';
+
+export default function AppLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <div className="flex min-h-screen">
+      <SideBar />
+      <main className="flex-1 min-h-screen">
+        <TopBar />
+        {children}
+      </main>
+    </div>
+  );
+}

@@ -1,9 +1,17 @@
 'use client';
 
-import { CreateDatasetPayload } from '@/app/datasets/new-dataset/ref';
 import { axiosClient } from '@/lib/AxiosConfig';
-import { CategoryRoot, License, Status, Visibility } from '@/types/datasets';
-import { Username } from '@/types/users';
+import {
+  ApiDataset,
+  CategoryRoot,
+  CreateDatasetPayload,
+  DatasetFilters,
+  DatasetPreview,
+  License,
+  Status,
+  Visibility,
+} from '@/types/datasets';
+import { UserKpis, Username } from '@/types/users';
 
 export async function getLicenses(): Promise<License[]> {
   const res = await axiosClient.get('/licenses');
@@ -32,5 +40,51 @@ export async function getStatus(): Promise<Status[]> {
 
 export async function postDataset(body: CreateDatasetPayload): Promise<unknown> {
   const res = await axiosClient.post('/datasets', body);
+  return res.data;
+}
+
+export async function getDatasets(filters?: DatasetFilters): Promise<ApiDataset[]> {
+  const res = await axiosClient.get('/datasets', { params: filters });
+  return res.data;
+}
+
+export async function getDataset(id: string): Promise<ApiDataset> {
+  const res = await axiosClient.get(`/datasets/${id}`);
+  return res.data.data;
+}
+
+export async function getDatasetPreview(id: string, limit = 50): Promise<DatasetPreview> {
+  const res = await axiosClient.get(`/datasets/${id}/preview`, { params: { limit } });
+  return res.data;
+}
+
+export async function createDatasetVersion(
+  id: string,
+  file: File,
+  changelog: string | undefined,
+  onUploadProgress?: (percent: number) => void,
+): Promise<unknown> {
+  const formData = new FormData();
+  formData.append('file', file);
+  if (changelog) formData.append('changelog', changelog);
+
+  const res = await axiosClient.post(`/datasets/${id}/versions`, formData, {
+    headers: { 'Content-Type': undefined },
+    onUploadProgress: (evt) => {
+      if (onUploadProgress && evt.total) {
+        onUploadProgress(Math.round((evt.loaded / evt.total) * 100));
+      }
+    },
+  });
+  return res.data;
+}
+
+export async function getDatasetDownloadUrl(id: string): Promise<{ url: string; versionNumber: string }> {
+  const res = await axiosClient.get(`/datasets/${id}/download`);
+  return res.data;
+}
+
+export async function getMyKpis(): Promise<UserKpis> {
+  const res = await axiosClient.get('/users/kpis');
   return res.data;
 }

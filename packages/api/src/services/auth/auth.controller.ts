@@ -11,7 +11,7 @@ import {
   Req,
   UnauthorizedException,
 } from '@nestjs/common';
-import { type Response, type Request as ExpressRequest, response } from 'express';
+import { type Response, type Request as ExpressRequest } from 'express';
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
@@ -59,7 +59,7 @@ export class AuthController {
   @Post('login')
   @HttpCode(HttpStatus.OK)
   async login(@Body() loginDto: LoginDto, @Res({ passthrough: true }) response: Response) {
-    const { accessToken, refreshToken } = await this.authService.login(loginDto);
+    const { accessToken, refreshToken, user } = await this.authService.login(loginDto);
 
     response.cookie('accessToken', accessToken, {
       httpOnly: true,
@@ -79,9 +79,7 @@ export class AuthController {
 
     return {
       message: 'Login successful',
-      user: {
-        email: loginDto.email,
-      },
+      user,
     };
   }
 

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { PageTitle } from '@/components/PageTitle';
 import { MultiStepForm } from '@/components/MultiStepForm';
 import TextInput from '@/components/TextInput';
-import { SingleSelect } from '../../../components/SingleSelect';
+import { SingleSelect } from '@/components/SingleSelect';
 import TextArea from '@/components/TextArea';
 import Button from '@/components/Button';
 import { SchemaTable } from '@/components/SchemaTable';
@@ -15,7 +15,7 @@ import { useRootCategories } from '@/hooks/useRootCategories';
 import { useVisibilities } from '@/hooks/useVisibilities';
 import { useUsernames } from '@/hooks/useUsernames';
 import { useStatus } from '@/hooks/useStatus';
-import { DataType, Schema } from '@/types/datasets';
+import { Schema } from '@/types/datasets';
 import { useCreateDataset } from '@/hooks/useCreateDataset';
 import clsx from 'clsx';
 import { errorMessage } from '@/utils/toasts';
@@ -32,11 +32,6 @@ type SecurityState = {
   license?: string | null;
   accessibleUsers?: string[] | null;
 };
-
-export type CreateDatasetPayload = InformationState &
-  SecurityState & {
-    columns?: { name: string; nullable?: boolean; data_type?: DataType; description?: string }[];
-  };
 
 const Page = () => {
   const [information, setInformation] = useState<InformationState>({ title: '' });
@@ -55,7 +50,6 @@ const Page = () => {
   const {
     mutate: mutateCreateDataset,
     isPending: isPendingDataset,
-    isSuccess: isSuccessDataset,
     error: errorDataset,
   } = useCreateDataset((error) => {
     errorMessage(error.message);
@@ -91,7 +85,6 @@ const Page = () => {
     };
 
     mutateCreateDataset(body);
-    console.log(body);
   };
 
   //region Variables
@@ -186,7 +179,7 @@ const Page = () => {
     </div>
   );
 
-  const Schema = (
+  const SchemaStep = (
     <div className="space-y-4">
       <div className="bg-neutral-800 rounded-lg p-4 overflow-visible h-105 flex flex-col">
         <h3 className="text-white text-sm font-medium mb-3">Column Definitions</h3>
@@ -201,8 +194,16 @@ const Page = () => {
   );
 
   return (
-    <section className="w-5xl">
-      <PageTitle title="Create new dataset" subtitle="and lot of cool stuff" />
+    <section className="page-container">
+      <PageTitle
+        title="Create new dataset"
+        subtitle="Define the structure, visibility, and license — you can upload the actual data file afterwards from the dataset page."
+      />
+      {errorDataset && (
+        <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+          <p className="text-red-600 text-sm">{errorDataset.message}</p>
+        </div>
+      )}
       <MultiStepForm
         steps={[
           {
@@ -214,7 +215,7 @@ const Page = () => {
           {
             title: 'Schema',
             description: 'Dataset schema definition',
-            content: Schema,
+            content: SchemaStep,
             status: 'pending',
           },
           {
@@ -231,6 +232,7 @@ const Page = () => {
           style="primary"
           className={clsx('mt-2 mb-10 w-32!', isPendingDataset && 'bg-primary-400/50!')}
           onClick={handleCreateDataset}
+          disabled={isPendingDataset || !information.title.trim()}
         >
           {!isPendingDataset ? 'Create dataset' : 'Creating...'}
         </Button>

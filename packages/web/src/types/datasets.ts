@@ -5,7 +5,7 @@ export type Column = {
   data_type: string;
 };
 
-export type DatasetStatus = 'Verified' | 'Pending' | 'Draft';
+export type DatasetStatus = 'Verified' | 'Pending' | 'Draft' | 'Archived';
 
 export type Version = string | unknown;
 
@@ -79,3 +79,78 @@ export interface Schema {
   nullable: boolean;
   description?: string;
 }
+
+export type DatasetCreator = {
+  id: string;
+  username: string;
+  email?: string;
+};
+
+export type InferredColumn = {
+  name: string;
+  type: DataType | string;
+};
+
+export type DatasetVersion = {
+  id: string;
+  versionNumber: string;
+  changelog: string | null;
+  fileUrl: string | null;
+  fileSize: number | null;
+  totalRecords: number;
+  schema: InferredColumn[] | null;
+  isCurrent: boolean;
+  createdAt: string;
+  creator?: DatasetCreator;
+};
+
+export type ApiDataset = {
+  id: string;
+  creatorId: string;
+  title: string;
+  description: string | null;
+  license: string;
+  status: string;
+  visibility: string;
+  averageRating: string | number;
+  totalRecords: number;
+  totalContributors: number;
+  totalDownloads: number;
+  totalViews: number;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt: string | null;
+  archivedAt: string | null;
+  tags: string[] | null;
+  columns: Column[];
+  category: CategoryRoot | null;
+  versions: DatasetVersion[];
+  creator?: DatasetCreator;
+};
+
+export type DatasetPreview = {
+  columns: InferredColumn[];
+  rows: Record<string, unknown>[];
+};
+
+export type CreateDatasetPayload = {
+  title: string;
+  description?: string | null;
+  status?: string | null;
+  category?: number[] | null;
+  visibility?: string | null;
+  license?: string | null;
+  accessibleUsers?: string[] | null;
+  columns?: { name: string; nullable?: boolean; data_type?: DataType; description?: string }[];
+};
+
+export type DatasetFilters = {
+  searchValue?: string;
+  sortBy?: string;
+  datasetLicense?: string;
+  minAverageRating?: number;
+  maxAverageRating?: number;
+  minTotalRecords?: number;
+  maxTotalRecords?: number;
+  size?: 'sm' | 'md' | 'lg';
+};

@@ -33,6 +33,9 @@ export class Version {
   @Column({ default: 0 })
   totalRecords: number;
 
+  @Column({ type: 'jsonb', nullable: true })
+  schema: { name: string; type: string }[];
+
   @Column({ default: false })
   isCurrent: boolean;
 

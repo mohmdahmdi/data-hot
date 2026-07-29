@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { Style, Avatar } from '@dicebear/core';
 import definition from '@dicebear/styles/notionists.json' with { type: 'json' };
-import { PageTitle } from '../../components/PageTitle';
+import { PageTitle } from '@/components/PageTitle';
 import { StatusBadge } from '@/components/contributionTable/statusBadge';
 import Button from '@/components/Button';
 import { FaSeedling, FaCalendarAlt, FaUsers, FaLayerGroup, FaCircle } from 'react-icons/fa';
