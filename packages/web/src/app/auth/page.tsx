@@ -70,7 +70,7 @@ function PasswordField({
         {label.toUpperCase()}
       </label>
       <div
-        className={`flex items-center gap-x-2 rounded-lg border bg-white/5 px-3 py-2.5 transition-colors focus-within:border-primary-400/60 ${
+        className={`flex items-center gap-x-2 rounded-lg border bg-white/5 px-3 py-2.5 transition-colors focus-within:border-white/60 ${
           error ? 'border-red-500/60' : 'border-white/10'
         }`}
       >
@@ -80,7 +80,7 @@ function PasswordField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="••••••••"
-          className="w-full bg-transparent text-sm text-white placeholder:text-neutral-600 focus:outline-none"
+          className="w-full bg-transparent text-sm text-white placeholder:text-neutral-400 focus:outline-none"
         />
         <button
           type="button"
@@ -117,7 +117,7 @@ function TextField({
         {label.toUpperCase()}
       </label>
       <div
-        className={`flex items-center gap-x-2 rounded-lg border bg-white/5 px-3 py-2.5 transition-colors focus-within:border-primary-400/60 ${
+        className={`flex items-center gap-x-2 rounded-lg border bg-white/5 px-3 py-2.5 transition-colors focus-within:border-white/60 ${
           error ? 'border-red-500/60' : 'border-white/10'
         }`}
       >
@@ -207,17 +207,17 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-neutral-950 flex items-center justify-center px-4 py-10">
+    <div className="relative min-h-screen w-full overflow-hidden bg-white flex items-center justify-center px-4 py-10">
       {/* Ambient glow blobs */}
-      <div className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-primary-500/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -bottom-40 -right-20 h-[28rem] w-[28rem] rounded-full bg-secondary-500/15 blur-[130px]" />
+      <div className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-neutral-500/20 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-40 -right-20 h-112 w-md rounded-full bg-gray-500/15 blur-[130px]" />
       <div className="pointer-events-none absolute top-1/3 right-1/4 h-72 w-72 rounded-full bg-orange-500/10 blur-[110px]" />
 
       {/* Grid texture */}
       <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.05]">
         <defs>
           <pattern id="auth-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-            <path d="M32 0 L0 0 0 32" fill="none" stroke="white" strokeWidth="1" />
+            <path d="M32 0 L0 0 0 32" fill="none" stroke="black" strokeWidth="1" />
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#auth-grid)" />
@@ -233,7 +233,7 @@ export default function AuthPage() {
               y1={p.y}
               x2="50%"
               y2="50%"
-              stroke="url(#line-gradient)"
+              stroke="#999"
               strokeWidth={1}
               initial={{ opacity: 0 }}
               animate={{ opacity: [0, 0.25, 0] }}
@@ -251,7 +251,7 @@ export default function AuthPage() {
       {PARTICLES.map((p, i) => (
         <motion.span
           key={`dot-${i}`}
-          className="pointer-events-none absolute rounded-full bg-primary-400/70"
+          className="pointer-events-none absolute rounded-full bg-black/70"
           style={{ left: p.x, top: p.y, width: p.size * 2, height: p.size * 2 }}
           animate={
             reduceMotion
@@ -267,16 +267,16 @@ export default function AuthPage() {
         initial={reduceMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-white/[0.06] p-8 shadow-2xl backdrop-blur-2xl"
+        className="relative z-10 w-full max-w-md border border-white/10 bg-black p-8 shadow-2xl backdrop-blur-2xl"
       >
         <CornerMarks tone="light" />
 
         <div className="mb-7 flex flex-col items-center text-center">
-          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-white/10">
-            <FaFire className="text-2xl text-orange-500" />
+          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-white/20">
+            <FaFire className="text-2xl text-white" />
           </div>
-          <h1 className="font-jetbrains text-xl font-light tracking-tight text-white">
-            Data<span className="text-orange-500">hot</span>
+          <h1 className="font-jetbrains text-xl font-light tracking-tight text-white ">
+            Data<span className="text-white">hot</span>
           </h1>
           <p className="mt-1 text-xs text-neutral-400">
             Version-controlled datasets. Real pipelines. No CSV emails.
@@ -384,7 +384,7 @@ export default function AuthPage() {
         </AnimatePresence>
 
         <div className="mt-6 flex items-center justify-center gap-x-2 border-t border-white/10 pt-4 text-[11px] text-neutral-500">
-          <FaCheckCircle className="text-primary-400" />
+          <FaCheckCircle className="text-black-400" />
           Parquet-backed storage · schema inference on every upload
         </div>
       </motion.div>
