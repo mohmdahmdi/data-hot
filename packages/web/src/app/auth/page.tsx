@@ -4,18 +4,11 @@ import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import {
-  FaFire,
-  FaEye,
-  FaEyeSlash,
-  FaEnvelope,
-  FaLock,
-  FaUser,
-  FaArrowRight,
-  FaCheckCircle,
-} from 'react-icons/fa';
+import { FaFire, FaEnvelope, FaUser, FaArrowRight, FaCheckCircle } from 'react-icons/fa';
 import { OrbitProgress } from 'react-loading-indicators';
 import { CornerMarks, Diamond } from '@/components/decorative/decorative';
+import TextField from '@/components/auth/TextField';
+import PasswordField from '@/components/auth/PasswordField';
 import { login, register } from '@/services/authService';
 import { successMessage } from '@/utils/toasts';
 
@@ -44,95 +37,6 @@ const PARTICLES = [
   { x: '15%', y: '40%', size: 2, delay: 1.2 },
   { x: '88%', y: '38%', size: 3, delay: 0.9 },
 ];
-
-function FieldError({ message }: { message?: string }) {
-  if (!message) return null;
-  return <p className="mt-1 text-xs text-red-400">{message}</p>;
-}
-
-function PasswordField({
-  label,
-  value,
-  onChange,
-  error,
-  icon = <FaLock />,
-}: {
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  error?: string;
-  icon?: React.ReactNode;
-}) {
-  const [visible, setVisible] = useState(false);
-  return (
-    <div>
-      <label className="mb-1.5 block text-[11px] tracking-widest text-neutral-400">
-        {label.toUpperCase()}
-      </label>
-      <div
-        className={`flex items-center gap-x-2 rounded-lg border bg-white/5 px-3 py-2.5 transition-colors focus-within:border-white/60 ${
-          error ? 'border-red-500/60' : 'border-white/10'
-        }`}
-      >
-        <span className="text-neutral-500 text-sm">{icon}</span>
-        <input
-          type={visible ? 'text' : 'password'}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder="••••••••"
-          className="w-full bg-transparent text-sm text-white placeholder:text-neutral-400 focus:outline-none"
-        />
-        <button
-          type="button"
-          onClick={() => setVisible((v) => !v)}
-          className="text-neutral-500 hover:text-neutral-300 transition-colors"
-          aria-label={visible ? 'Hide password' : 'Show password'}
-        >
-          {visible ? <FaEyeSlash size={13} /> : <FaEye size={13} />}
-        </button>
-      </div>
-      <FieldError message={error} />
-    </div>
-  );
-}
-
-function TextField({
-  label,
-  value,
-  onChange,
-  error,
-  type = 'text',
-  icon,
-}: {
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  error?: string;
-  type?: string;
-  icon: React.ReactNode;
-}) {
-  return (
-    <div>
-      <label className="mb-1.5 block text-[11px] tracking-widest text-neutral-400">
-        {label.toUpperCase()}
-      </label>
-      <div
-        className={`flex items-center gap-x-2 rounded-lg border bg-white/5 px-3 py-2.5 transition-colors focus-within:border-white/60 ${
-          error ? 'border-red-500/60' : 'border-white/10'
-        }`}
-      >
-        <span className="text-neutral-500 text-sm">{icon}</span>
-        <input
-          type={type}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          className="w-full bg-transparent text-sm text-white placeholder:text-neutral-600 focus:outline-none"
-        />
-      </div>
-      <FieldError message={error} />
-    </div>
-  );
-}
 
 export default function AuthPage() {
   const router = useRouter();
@@ -335,6 +239,7 @@ export default function AuthPage() {
               label="Email"
               type="email"
               icon={<FaEnvelope />}
+              placeholder="you@example.com"
               value={form.email}
               onChange={(v) => setForm((p) => ({ ...p, email: v }))}
               error={errors.email}
@@ -344,6 +249,7 @@ export default function AuthPage() {
               <TextField
                 label="Username"
                 icon={<FaUser />}
+                placeholder="janedoe"
                 value={form.username}
                 onChange={(v) => setForm((p) => ({ ...p, username: v }))}
                 error={errors.username}

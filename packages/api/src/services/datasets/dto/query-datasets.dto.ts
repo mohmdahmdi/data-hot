@@ -39,4 +39,9 @@ export class FindDatasetsDto {
   @IsOptional()
   @IsEnum(['sm', 'md', 'lg'])
   size?: 'sm' | 'md' | 'lg';
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  categoryId?: number;
 }

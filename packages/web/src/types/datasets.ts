@@ -153,4 +153,5 @@ export type DatasetFilters = {
   minTotalRecords?: number;
   maxTotalRecords?: number;
   size?: 'sm' | 'md' | 'lg';
+  categoryId?: number;
 };

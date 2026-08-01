@@ -38,7 +38,7 @@ const DatasetCard = ({ dataset }: DatasetCardProps) => {
         )}
       </div>
 
-      <p className="mt-3 line-clamp-2 text-gray-700">
+      <p className="mt-3 line-clamp-2 min-h-10 leading-5 text-gray-700">
         {dataset.description || 'No description provided.'}
       </p>
 

@@ -136,6 +136,7 @@ export class DatasetsService {
     sortBy?: SortBy;
     searchValue?: string;
     size?: 'lg' | 'md' | 'sm';
+    categoryId?: number;
   }): Promise<Dataset[]> {
     const qb = this.datasetRepository
       .createQueryBuilder('dataset')
@@ -186,6 +187,12 @@ export class DatasetsService {
           search: `%${filters.searchValue}%`,
         },
       );
+    }
+
+    if (filters.categoryId !== undefined) {
+      qb.andWhere('category.id = :categoryId', {
+        categoryId: filters.categoryId,
+      });
     }
 
     if (filters.size) {
@@ -249,11 +256,11 @@ export class DatasetsService {
         break;
 
       case SortBy.NAME_ASC:
-        qb.orderBy('dataset.name', 'ASC');
+        qb.orderBy('dataset.title', 'ASC');
         break;
 
       case SortBy.NAME_DESC:
-        qb.orderBy('dataset.name', 'DESC');
+        qb.orderBy('dataset.title', 'DESC');
         break;
 
       case SortBy.RECENTLY_UPDATED:

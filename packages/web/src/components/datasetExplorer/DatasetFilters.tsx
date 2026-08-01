@@ -1,32 +1,111 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FaSearch } from 'react-icons/fa';
-import { RiListSettingsLine } from 'react-icons/ri';
+import { useRootCategories } from '@/hooks/useRootCategories';
+import { DatasetFilters as DatasetFiltersType } from '@/types/datasets';
 
-const filterGroups = {
-  dataType: ['All', 'Tabular', 'Image', 'Text', 'ML Features'],
-  industry: ['Healthcare', 'Finance', 'Tech', 'Retail'],
-  size: ['S', 'M', 'L', 'XL'],
-};
+const SIZE_OPTIONS: { label: string; value: DatasetFiltersType['size'] }[] = [
+  { label: 'All', value: undefined },
+  { label: 'S', value: 'sm' },
+  { label: 'M', value: 'md' },
+  { label: 'L', value: 'lg' },
+];
 
-const DatasetFilters = () => {
+const SORT_OPTIONS: { label: string; value: DatasetFiltersType['sortBy'] }[] = [
+  { label: 'Newest', value: 'mostRecent' },
+  { label: 'Oldest', value: 'oldest' },
+  { label: 'Most popular', value: 'mostPopular' },
+  { label: 'Top rated', value: 'topRated' },
+  { label: 'Most downloaded', value: 'mostDownloaded' },
+  { label: 'Most viewed', value: 'mostViewed' },
+  { label: 'Name A–Z', value: 'nameAsc' },
+  { label: 'Name Z–A', value: 'nameDesc' },
+];
+
+interface DatasetFiltersProps {
+  filters: DatasetFiltersType;
+  onFiltersChange: (filters: DatasetFiltersType) => void;
+  resultsCount?: number;
+}
+
+const DatasetFilters = ({ filters, onFiltersChange, resultsCount }: DatasetFiltersProps) => {
+  const { RootCategories } = useRootCategories();
+  const [searchInput, setSearchInput] = useState(filters.searchValue ?? '');
+  const [syncedSearchValue, setSyncedSearchValue] = useState(filters.searchValue);
+
+  if (filters.searchValue !== syncedSearchValue) {
+    setSyncedSearchValue(filters.searchValue);
+    setSearchInput(filters.searchValue ?? '');
+  }
+
+  const commitSearch = () => {
+    onFiltersChange({ ...filters, searchValue: searchInput.trim() || undefined });
+  };
+
+  const toggleCategory = (categoryId: number) => {
+    onFiltersChange({
+      ...filters,
+      categoryId: filters.categoryId === categoryId ? undefined : categoryId,
+    });
+  };
+
+  const setSize = (size: DatasetFiltersType['size']) => {
+    onFiltersChange({ ...filters, size });
+  };
+
+  const chips: { key: string; label: string; onRemove: () => void }[] = [];
+
+  if (filters.searchValue) {
+    chips.push({
+      key: 'search',
+      label: `"${filters.searchValue}"`,
+      onRemove: () => {
+        setSearchInput('');
+        onFiltersChange({ ...filters, searchValue: undefined });
+      },
+    });
+  }
+
+  if (filters.categoryId !== undefined) {
+    const category = RootCategories?.find((c) => c.id === filters.categoryId);
+    chips.push({
+      key: 'category',
+      label: category?.name ?? 'Category',
+      onRemove: () => onFiltersChange({ ...filters, categoryId: undefined }),
+    });
+  }
+
+  if (filters.size) {
+    chips.push({
+      key: 'size',
+      label: `Size: ${filters.size.toUpperCase()}`,
+      onRemove: () => onFiltersChange({ ...filters, size: undefined }),
+    });
+  }
+
+  const clearAll = () => {
+    setSearchInput('');
+    onFiltersChange({});
+  };
+
   return (
     <div className="w-full border-gray-300 border bg-white p-4 shadow-sm">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
         <div className="flex flex-1 overflow-hidden rounded border-gray-300 border">
           <input
             type="text"
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && commitSearch()}
             placeholder="Search by name, tag, domain, contributor..."
             className="flex-1 px-4 py-3 text-sm outline-none"
           />
 
-          <button className="flex items-center gap-2 bg-black px-6 text-sm font-medium text-white transition hover:bg-neutral-800">
+          <button
+            onClick={commitSearch}
+            className="flex items-center gap-2 bg-black px-6 text-sm font-medium text-white transition hover:bg-neutral-800"
+          >
             <FaSearch size={14} />
             Search
-          </button>
-
-          <button className="flex items-center gap-2 border-gray-300 border-l px-5 text-sm hover:bg-gray-50">
-            <RiListSettingsLine size={18} />
-            Advanced
           </button>
         </div>
       </div>
@@ -34,52 +113,43 @@ const DatasetFilters = () => {
       <div className="mt-5 flex flex-wrap items-center gap-5 text-sm">
         <span className="font-semibold uppercase tracking-wide text-gray-500">Filters:</span>
 
-        <div className="flex items-center gap-2">
-          <span className="text-gray-500">Data Type</span>
+        {RootCategories && RootCategories.length > 0 && (
+          <div className="flex items-center gap-2">
+            <span className="text-gray-500">Category</span>
 
-          <div className="flex overflow-hidden rounded border-gray-300 border">
-            {filterGroups.dataType.map((item, index) => (
-              <button
-                key={item}
-                className={`border-gray-300 border-r px-3 py-1.5 text-xs transition last:border-r-0 ${
-                  index === 0 ? 'bg-black text-white' : 'bg-white hover:bg-gray-100'
-                }`}
-              >
-                {item}
-              </button>
-            ))}
+            <div className="flex flex-wrap overflow-hidden rounded border-gray-300 border">
+              {RootCategories.map((category) => (
+                <button
+                  key={category.id}
+                  onClick={() => toggleCategory(category.id)}
+                  className={`border-gray-300 border-r px-3 py-1.5 text-xs transition last:border-r-0 ${
+                    filters.categoryId === category.id
+                      ? 'bg-black text-white'
+                      : 'bg-white hover:bg-gray-100'
+                  }`}
+                >
+                  {category.name}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <span className="text-gray-500">Industry</span>
-
-          <div className="flex overflow-hidden rounded border-gray-300 border">
-            {filterGroups.industry.map((item) => (
-              <button
-                key={item}
-                className={`border-gray-300 border-r px-3 py-1.5 text-xs transition last:border-r-0 ${
-                  item === 'Finance' ? 'bg-black text-white' : 'bg-white hover:bg-gray-100'
-                }`}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-        </div>
+        )}
 
         <div className="flex items-center gap-2">
           <span className="text-gray-500">Size</span>
 
           <div className="flex overflow-hidden rounded border-gray-300 border">
-            {filterGroups.size.map((item) => (
+            {SIZE_OPTIONS.map((option) => (
               <button
-                key={item}
-                className={`border-gray-300 border-r px-3 py-1.5 text-xs transition  last:border-r-0 ${
-                  item === 'L' ? 'bg-black text-white' : 'bg-white hover:bg-gray-100'
+                key={option.label}
+                onClick={() => setSize(option.value)}
+                className={`border-gray-300 border-r px-3 py-1.5 text-xs transition last:border-r-0 ${
+                  filters.size === option.value
+                    ? 'bg-black text-white'
+                    : 'bg-white hover:bg-gray-100'
                 }`}
               >
-                {item}
+                {option.label}
               </button>
             ))}
           </div>
@@ -88,33 +158,49 @@ const DatasetFilters = () => {
 
       <div className="mt-6 flex flex-col gap-3 border-gray-300 border-t pt-4 text-sm text-gray-600 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap items-center gap-2">
-          <span>
-            Showing <strong>248</strong> results for
-          </span>
+          {resultsCount !== undefined && (
+            <span>
+              Showing <strong>{resultsCount}</strong> results
+              {chips.length > 0 ? ' for' : ''}
+            </span>
+          )}
 
-          <span className="rounded border-gray-300 border bg-gray-100 px-2 py-1 text-xs">
-            Finance ✕
-          </span>
+          {chips.map((chip) => (
+            <button
+              key={chip.key}
+              onClick={chip.onRemove}
+              className="rounded border-gray-300 border bg-gray-100 px-2 py-1 text-xs hover:bg-gray-200"
+            >
+              {chip.label} ✕
+            </button>
+          ))}
 
-          <span className="rounded border-gray-300 border bg-gray-100 px-2 py-1 text-xs">
-            Size: L ✕
-          </span>
-
-          <button className="text-blue-600 hover:underline">Clear all</button>
+          {chips.length > 0 && (
+            <button onClick={clearAll} className="text-blue-600 hover:underline">
+              Clear all
+            </button>
+          )}
         </div>
 
         <div className="flex items-center gap-3">
           <span>Sort by:</span>
 
-          <select className="rounded border-gray-300 border px-2 py-1 text-sm outline-none">
-            <option>Relevance</option>
-            <option>Newest</option>
-            <option>Oldest</option>
+          <select
+            value={filters.sortBy ?? ''}
+            onChange={(e) =>
+              onFiltersChange({
+                ...filters,
+                sortBy: (e.target.value || undefined) as DatasetFiltersType['sortBy'],
+              })
+            }
+            className="rounded border-gray-300 border px-2 py-1 text-sm outline-none"
+          >
+            {SORT_OPTIONS.map((option) => (
+              <option key={option.label} value={option.value}>
+                {option.label}
+              </option>
+            ))}
           </select>
-
-          <button className="rounded border-gray-300 border p-2 hover:bg-gray-100">☷</button>
-
-          <button className="rounded border-gray-300 border bg-black p-2 text-white">☰</button>
         </div>
       </div>
     </div>

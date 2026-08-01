@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { PageTitle } from '@/components/PageTitle';
 import Button from '@/components/Button';
 import { FaDatabase, FaPlus } from 'react-icons/fa';
@@ -12,9 +12,12 @@ import TopContributors from '@/components/datasetExplorer/TopContributors';
 import Skeleton from '@/components/Skeleton';
 import EmptyState from '@/components/EmptyState';
 import { useDatasets } from '@/hooks/useDatasets';
+import { DatasetFilters as DatasetFiltersType } from '@/types/datasets';
 
 const Page = () => {
-  const { Datasets, isLoadingDatasets } = useDatasets();
+  const [filters, setFilters] = useState<DatasetFiltersType>({});
+  const { Datasets, isLoadingDatasets } = useDatasets(filters);
+  const hasActiveFilters = Object.values(filters).some((v) => v !== undefined && v !== '');
 
   return (
     <main className="page-container">
@@ -34,7 +37,11 @@ const Page = () => {
           </Button>
         </div>
       </header>
-      <DatasetFilters />
+      <DatasetFilters
+        filters={filters}
+        onFiltersChange={setFilters}
+        resultsCount={Datasets?.length}
+      />
       <section className="grid grid-cols-5 mt-4 gap-4">
         <div className="col-span-4 grid grid-cols-3 gap-2">
           {isLoadingDatasets &&
@@ -44,13 +51,23 @@ const Page = () => {
             <div className="col-span-3">
               <EmptyState
                 icon={<FaDatabase />}
-                title="No datasets yet"
-                description="Be the first to publish a dataset to the registry."
+                title={hasActiveFilters ? 'No matching datasets' : 'No datasets yet'}
+                description={
+                  hasActiveFilters
+                    ? 'Try adjusting or clearing your filters.'
+                    : 'Be the first to publish a dataset to the registry.'
+                }
                 action={
-                  <Button onClick={() => {}} href="/datasets/new-dataset" className="mt-2">
-                    <FaPlus />
-                    New dataset
-                  </Button>
+                  hasActiveFilters ? (
+                    <Button onClick={() => setFilters({})} className="mt-2">
+                      Clear filters
+                    </Button>
+                  ) : (
+                    <Button onClick={() => {}} href="/datasets/new-dataset" className="mt-2">
+                      <FaPlus />
+                      New dataset
+                    </Button>
+                  )
                 }
               />
             </div>
