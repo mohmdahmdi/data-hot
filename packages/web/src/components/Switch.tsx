@@ -48,7 +48,7 @@ export function Switch({
       className={clsx(
         'relative rounded-full transition-all duration-200',
         sizeClasses[size],
-        value ? 'bg-primary-500' : 'bg-neutral-600',
+        value ? 'bg-black' : 'bg-neutral-300',
         disabled && 'opacity-50 cursor-not-allowed',
         !disabled && 'cursor-pointer',
         className,

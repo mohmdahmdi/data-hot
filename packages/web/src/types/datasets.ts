@@ -137,10 +137,10 @@ export type CreateDatasetPayload = {
   title: string;
   description?: string | null;
   status?: string | null;
-  category?: number[] | null;
+  categoryId?: number | null;
   visibility?: string | null;
   license?: string | null;
-  accessibleUsers?: string[] | null;
+  accessibleUserIds?: string[] | null;
   columns?: { name: string; nullable?: boolean; data_type?: DataType; description?: string }[];
 };
 
