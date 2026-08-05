@@ -1,11 +1,14 @@
 import { JwtAuthGuard } from 'src/shared/guards/jwt-auth.guard';
+import { RolesGuard } from 'src/shared/guards/roles.guard';
+import { Roles } from 'src/shared/decorators/roles.decorator';
+import { UserRole } from 'src/shared/enums/users/users.enum';
 import {
   BadRequestException,
   Controller,
   Get,
   Post,
-  // Put,
-  // Delete,
+  Put,
+  Delete,
   Body,
   Param,
   UseGuards,
@@ -17,6 +20,7 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import { DatasetsService } from './datasets.service';
 import { CreateDatasetDto } from './dto/create-dataset.dto';
+import { UpdateDatasetDto } from './dto/update-dataset.dto';
 import { CreateVersionDto } from './dto/create-version.dto';
 import { CurrentUser } from 'src/shared/decorators/current-user.decorator';
 import type { CurrentUserType } from 'src/shared/decorators/current-user.decorator';
@@ -107,22 +111,51 @@ export class DatasetController {
     return this.datasetService.getDownloadUrl(id);
   }
 
-  // @Put(':id')
-  // async update(@Param('id') id: string) {}
+  @Put(':id')
+  @UseGuards(JwtAuthGuard)
+  async update(
+    @Param('id') id: string,
+    @Body() updateDatasetDto: UpdateDatasetDto,
+    @CurrentUser() currentUser: CurrentUserType,
+  ) {
+    const dataset = await this.datasetService.update(id, updateDatasetDto, currentUser);
+    return {
+      statusCode: HttpStatus.OK,
+      message: 'Dataset updated successfully',
+      data: dataset,
+    };
+  }
 
-  // @Delete(':id')
-  // async remove(@Param('id') id: string) {}
+  @Post(':id/publish')
+  @UseGuards(JwtAuthGuard)
+  async publish(@Param('id') id: string, @CurrentUser() currentUser: CurrentUserType) {
+    const dataset = await this.datasetService.publish(id, currentUser);
+    return {
+      statusCode: HttpStatus.OK,
+      message: 'Dataset published successfully',
+      data: dataset,
+    };
+  }
 
-  // @Post(':id/publish')
-  // @UseGuards(JwtAuthGuard)
-  // async publish(@Param('id') id: string) {}
+  @Post(':id/archive')
+  @UseGuards(JwtAuthGuard)
+  async archive(@Param('id') id: string, @CurrentUser() currentUser: CurrentUserType) {
+    const dataset = await this.datasetService.archive(id, currentUser);
+    return {
+      statusCode: HttpStatus.OK,
+      message: 'Dataset archived successfully',
+      data: dataset,
+    };
+  }
 
-  // @Post(':id/archive')
-  // async archive(@Param('id') id: string) {}
-
-  // @Get('category/:categoryId')
-  // async findByCategory(@Param('categoryId') categoryId: number) {}
-
-  // @Post(':id/review')
-  // async submitForReview(@Param('id') id: string) {}
+  @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.ADMIN)
+  async remove(@Param('id') id: string) {
+    await this.datasetService.remove(id);
+    return {
+      statusCode: HttpStatus.OK,
+      message: 'Dataset deleted successfully',
+    };
+  }
 }

@@ -6,7 +6,9 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { CreateDatasetDto } from './dto/create-dataset.dto';
-// import { UpdateDatasetDto } from './dto/update-dataset.dto';
+import { UpdateDatasetDto } from './dto/update-dataset.dto';
+import { CreateCategoryDto } from './dto/create-category.dto';
+import { UpdateCategoryDto } from './dto/update-category.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Dataset, DatasetStatus, Visibility } from './entities/dataset.entity';
 import { In, IsNull, Repository } from 'typeorm';
@@ -19,6 +21,7 @@ import { DatasetLicense, LicenseMetadata } from 'src/shared/enums/datasets/licen
 import { SortBy } from 'src/shared/enums/filters/sorting.enum';
 import { ParquetService } from './parquet.service';
 import { StorageService } from '../storage/storage.service';
+import type { CurrentUserType } from 'src/shared/decorators/current-user.decorator';
 
 @Injectable()
 export class DatasetsService {
@@ -323,8 +326,67 @@ export class DatasetsService {
     return dataset;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} dataset`;
+  private assertOwnerOrAdmin(dataset: Dataset, currentUser: CurrentUserType) {
+    const isOwner = dataset.creatorId === currentUser.userId;
+    const isAdmin = currentUser.role === 'admin';
+    if (!isOwner && !isAdmin) {
+      throw new ForbiddenException('You do not have permission to modify this dataset');
+    }
+  }
+
+  async update(
+    id: string,
+    updateDatasetDto: UpdateDatasetDto,
+    currentUser: CurrentUserType,
+  ): Promise<Dataset> {
+    const dataset = await this.findOne(id);
+    this.assertOwnerOrAdmin(dataset, currentUser);
+
+    const { categoryId, accessibleUserIds, ...rest } = updateDatasetDto;
+
+    if (categoryId !== undefined) {
+      const category = await this.categoryRepository.findOne({ where: { id: categoryId } });
+      if (!category) {
+        throw new NotFoundException(`Category with ID ${categoryId} not found`);
+      }
+      dataset.category = category;
+    }
+
+    if (accessibleUserIds !== undefined) {
+      const accessibleUsers = await this.userRepository.findBy({ id: In(accessibleUserIds) });
+      dataset.accessibleUsers = accessibleUsers;
+      dataset.accessibleUserIds = accessibleUsers.map((u) => u.id);
+    }
+
+    Object.assign(dataset, rest);
+
+    await this.datasetRepository.save(dataset);
+    return this.findOne(id);
+  }
+
+  async publish(id: string, currentUser: CurrentUserType): Promise<Dataset> {
+    const dataset = await this.findOne(id);
+    this.assertOwnerOrAdmin(dataset, currentUser);
+
+    dataset.status = DatasetStatus.PUBLISHED;
+    dataset.publishedAt = new Date();
+    await this.datasetRepository.save(dataset);
+    return this.findOne(id);
+  }
+
+  async archive(id: string, currentUser: CurrentUserType): Promise<Dataset> {
+    const dataset = await this.findOne(id);
+    this.assertOwnerOrAdmin(dataset, currentUser);
+
+    dataset.status = DatasetStatus.ARCHIVED;
+    dataset.archivedAt = new Date();
+    await this.datasetRepository.save(dataset);
+    return this.findOne(id);
+  }
+
+  async remove(id: string): Promise<void> {
+    await this.findOne(id);
+    await this.datasetRepository.softDelete(id);
   }
 
   async removeAccessibleUsers(datasetId: string, userIds: string[]): Promise<Dataset> {
@@ -373,6 +435,83 @@ export class DatasetsService {
 
   async getAllRootCategories() {
     return this.categoryRepository.find({ where: { parentId: IsNull() } });
+  }
+
+  async findAllCategories() {
+    return this.categoryRepository.find({
+      relations: ['parent'],
+      order: { name: 'ASC' },
+    });
+  }
+
+  async createCategory(createCategoryDto: CreateCategoryDto): Promise<Category> {
+    const { parentId, ...rest } = createCategoryDto;
+
+    const existing = await this.categoryRepository.findOne({ where: { name: rest.name } });
+    if (existing) {
+      throw new ConflictException(`A category named "${rest.name}" already exists`);
+    }
+
+    let parent: Category | undefined;
+    if (parentId !== undefined) {
+      const found = await this.categoryRepository.findOne({ where: { id: parentId } });
+      if (!found) {
+        throw new NotFoundException(`Category with ID ${parentId} not found`);
+      }
+      parent = found;
+    }
+
+    const category = this.categoryRepository.create({ ...rest, parent });
+    return this.categoryRepository.save(category);
+  }
+
+  async updateCategory(id: number, updateCategoryDto: UpdateCategoryDto): Promise<Category> {
+    const category = await this.categoryRepository.findOne({ where: { id } });
+    if (!category) {
+      throw new NotFoundException(`Category with ID ${id} not found`);
+    }
+
+    const { parentId, ...rest } = updateCategoryDto;
+
+    if (rest.name && rest.name !== category.name) {
+      const existing = await this.categoryRepository.findOne({ where: { name: rest.name } });
+      if (existing) {
+        throw new ConflictException(`A category named "${rest.name}" already exists`);
+      }
+    }
+
+    if (parentId !== undefined) {
+      if (parentId === id) {
+        throw new BadRequestException('A category cannot be its own parent');
+      }
+      const parent = await this.categoryRepository.findOne({ where: { id: parentId } });
+      if (!parent) {
+        throw new NotFoundException(`Category with ID ${parentId} not found`);
+      }
+      category.parent = parent;
+    }
+
+    Object.assign(category, rest);
+    return this.categoryRepository.save(category);
+  }
+
+  async removeCategory(id: number): Promise<void> {
+    const category = await this.categoryRepository.findOne({
+      where: { id },
+      relations: ['children', 'datasets'],
+    });
+    if (!category) {
+      throw new NotFoundException(`Category with ID ${id} not found`);
+    }
+
+    if (category.children?.length > 0) {
+      throw new ConflictException('Cannot delete a category that has subcategories');
+    }
+    if (category.datasets?.length > 0) {
+      throw new ConflictException('Cannot delete a category that has datasets assigned to it');
+    }
+
+    await this.categoryRepository.remove(category);
   }
 
   getAllStatus() {
@@ -449,5 +588,21 @@ export class DatasetsService {
     const version = await this.getCurrentVersion(datasetId);
     const url = await this.storageService.getPresignedUrl(version.fileUrl);
     return { url, versionNumber: version.versionNumber };
+  }
+
+  async getStorageStats() {
+    const raw = await this.versionRepository
+      .createQueryBuilder('version')
+      .select('COALESCE(SUM(version.fileSize), 0)', 'totalSize')
+      .addSelect('COUNT(version.id)', 'versionCount')
+      .getRawOne<{ totalSize: string; versionCount: string }>();
+
+    const { total: totalDatasets } = await this.getDatasetStatusCounts();
+
+    return {
+      totalSizeBytes: Number(raw?.totalSize ?? 0),
+      versionCount: Number(raw?.versionCount ?? 0),
+      totalDatasets,
+    };
   }
 }

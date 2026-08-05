@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ContributionService } from './contribution.service';
 import { ContributionController } from './contribution.controller';
+import { ContributionsController } from './contributions.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Field } from './entities/field.entity';
 import { Form } from './entities/form.entity';
@@ -22,7 +23,7 @@ import { ReviewEntity } from './entities/review.entity';
     ]),
     DatasetsModule,
   ],
-  controllers: [ContributionController],
+  controllers: [ContributionController, ContributionsController],
   providers: [ContributionService],
   exports: [ContributionService],
 })

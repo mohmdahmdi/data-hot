@@ -4,6 +4,7 @@ import {
   PrimaryGeneratedColumn,
   CreateDateColumn,
   UpdateDateColumn,
+  DeleteDateColumn,
   ManyToOne,
   OneToMany,
   JoinColumn,
@@ -87,6 +88,9 @@ export class Dataset {
 
   @Column({ nullable: true })
   archivedAt: Date;
+
+  @DeleteDateColumn()
+  deletedAt: Date;
 
   // Relationships
   @OneToMany(() => ColumnEntity, (column) => column.dataset)

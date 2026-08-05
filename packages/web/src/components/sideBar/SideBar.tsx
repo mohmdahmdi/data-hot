@@ -3,18 +3,28 @@
 import React, { useState } from 'react';
 import SideBarGroup from './SideBarGroup';
 import SideBarItem from './SideBarItem';
-import { FaCodeBranch, FaDatabase, FaTable, FaUser } from 'react-icons/fa';
-import { MdDashboard, MdSettings, MdShield } from 'react-icons/md';
+import {
+  FaCodeBranch,
+  FaDatabase,
+  FaTable,
+  FaTags,
+  FaUser,
+  FaUserShield,
+  FaUsers,
+} from 'react-icons/fa';
+import { MdDashboard, MdSettings, MdShield, MdTune } from 'react-icons/md';
 import SideBarHeader from './SideBarHeader';
 import { usePathname, useRouter } from 'next/navigation';
 import { GoGitMerge, GoWorkflow } from 'react-icons/go';
 import { TiFlowMerge } from 'react-icons/ti';
 import clsx from 'clsx';
+import { useAuth } from '@/hooks/useAuth';
 
 const SideBar = () => {
   const [open, setOpen] = useState(false);
   const path = usePathname();
   const router = useRouter();
+  const { user } = useAuth();
 
   return (
     <nav
@@ -86,6 +96,54 @@ const SideBar = () => {
         title="Lineage"
         href={'/lineage'}
       />
+
+      {user?.role === 'admin' && (
+        <>
+          <SideBarGroup open={open} title="admin" />
+          <SideBarItem
+            open={open}
+            icon={FaUserShield}
+            active={path === '/admin'}
+            title="Overview"
+            href={'/admin'}
+          />
+          <SideBarItem
+            open={open}
+            icon={FaUsers}
+            active={path.startsWith('/admin/users')}
+            title="Users"
+            href={'/admin/users'}
+          />
+          <SideBarItem
+            open={open}
+            icon={FaDatabase}
+            active={path.startsWith('/admin/datasets')}
+            title="Datasets"
+            href={'/admin/datasets'}
+          />
+          <SideBarItem
+            open={open}
+            icon={FaTags}
+            active={path.startsWith('/admin/categories')}
+            title="Categories"
+            href={'/admin/categories'}
+          />
+          <SideBarItem
+            open={open}
+            icon={GoGitMerge}
+            active={path.startsWith('/admin/reviews')}
+            title="Reviews"
+            href={'/admin/reviews'}
+          />
+          <SideBarItem
+            open={open}
+            icon={MdTune}
+            active={path.startsWith('/admin/settings')}
+            title="Settings"
+            href={'/admin/settings'}
+          />
+        </>
+      )}
 
       <SideBarGroup open={open} title="account" />
       <SideBarItem

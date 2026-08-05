@@ -1,9 +1,10 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { CreateUserDto } from './dto/create-user.dto';
-import { UpdateUserDto } from './dto/update-user.dto';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { FindUsersDto } from './dto/query-users.dto';
+import { AdminUpdateUserDto } from './dto/admin-update-user.dto';
 import { User } from './entities/user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Like, Repository } from 'typeorm';
+import { FindOptionsWhere, ILike, Repository } from 'typeorm';
+import { UserRole, UserStatus } from 'src/shared/enums/users/users.enum';
 
 @Injectable()
 export class UsersService {
@@ -12,19 +13,45 @@ export class UsersService {
     private userRepository: Repository<User>,
   ) {}
 
-  create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
-  }
-
   findAll() {
     return this.userRepository.find({});
+  }
+
+  async findAllForAdmin(query: FindUsersDto) {
+    const { limit = 20, offset = 0, role, status, search } = query;
+
+    const where: FindOptionsWhere<User> = {};
+    if (role) where.role = role;
+    if (status) where.status = status;
+    if (search && search.trim()) where.username = ILike(`%${search.trim()}%`);
+
+    const [data, total] = await this.userRepository.findAndCount({
+      where,
+      order: { createdAt: 'DESC' },
+      take: limit,
+      skip: offset,
+    });
+
+    return { data, total };
+  }
+
+  async getUserStats() {
+    const [total, admins, active, suspended, banned] = await Promise.all([
+      this.userRepository.count(),
+      this.userRepository.count({ where: { role: UserRole.ADMIN } }),
+      this.userRepository.count({ where: { status: UserStatus.ACTIVE } }),
+      this.userRepository.count({ where: { status: UserStatus.SUSPENDED } }),
+      this.userRepository.count({ where: { status: UserStatus.BANNED } }),
+    ]);
+
+    return { total, admins, active, suspended, banned };
   }
 
   async findByUsername(search?: string) {
     if (search && search.trim()) {
       const users = await this.userRepository.find({
         where: {
-          username: Like(`%${search}%`),
+          username: ILike(`%${search}%`),
         },
         select: ['id', 'username'],
         take: 20,
@@ -90,14 +117,32 @@ export class UsersService {
     return { dailyLoginStreakCount: user.dailyLoginStreak };
   }
   async findOne(id: string) {
-    return `This action returns a #${id} user`;
+    const user = await this.userRepository.findOne({ where: { id } });
+    if (!user) {
+      throw new NotFoundException(`User with ID ${id} not found`);
+    }
+    return user;
   }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return `This action updates a #${id} user`;
+  async update(id: string, updateUserDto: AdminUpdateUserDto, currentUserId: string) {
+    const user = await this.findOne(id);
+
+    const isSelf = id === currentUserId;
+    const demotesSelf = isSelf && updateUserDto.role && updateUserDto.role !== UserRole.ADMIN;
+    const deactivatesSelf =
+      isSelf && updateUserDto.status && updateUserDto.status !== UserStatus.ACTIVE;
+    if (demotesSelf || deactivatesSelf) {
+      throw new BadRequestException('Admins cannot change their own role or status');
+    }
+
+    if (updateUserDto.role !== undefined) user.role = updateUserDto.role;
+    if (updateUserDto.status !== undefined) user.status = updateUserDto.status;
+
+    return this.userRepository.save(user);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} user`;
+  async remove(id: string) {
+    await this.findOne(id);
+    await this.userRepository.softDelete(id);
   }
 }

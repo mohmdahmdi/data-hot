@@ -2,6 +2,7 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -9,16 +10,21 @@ import { CreateFormDto } from './dto/createForm.dto';
 import { CreateFieldDto } from './dto/createField.dto';
 import { Field } from './entities/field.entity';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Between, Repository } from 'typeorm';
+import { Between, In, Repository } from 'typeorm';
 import { Form } from './entities/form.entity';
 import { User } from '../users/entities/user.entity';
 import { ColumnEntity } from '../datasets/entities/column.entity';
 import { getAllowedInputType } from 'src/shared/helpers/allowedInputTypes';
 import { Dataset } from '../datasets/entities/dataset.entity';
 import { ContributionEntity } from './entities/contribution.entity';
+import { ContributionRecord } from './entities/contribution-record.entity';
 import { ContributionStatus } from 'src/shared/enums/contribution/contribution.enum';
-import { ReviewDecision } from 'src/shared/enums/contribution/review.enum';
+import { ReviewDecision, ReviewSeverity } from 'src/shared/enums/contribution/review.enum';
 import { ReviewEntity } from './entities/review.entity';
+import { CreateReviewDto } from './dto/create-review.dto';
+import type { CurrentUserType } from 'src/shared/decorators/current-user.decorator';
+
+type RecordStatus = 'pending' | 'approved' | 'rejected';
 
 @Injectable()
 export class ContributionService {
@@ -35,6 +41,8 @@ export class ContributionService {
     private datasetRepository: Repository<Dataset>,
     @InjectRepository(ContributionEntity)
     private contributionRepository: Repository<ContributionEntity>,
+    @InjectRepository(ContributionRecord)
+    private contributionRecordRepository: Repository<ContributionRecord>,
     @InjectRepository(ReviewEntity)
     private reviewRepository: Repository<ReviewEntity>,
   ) {}
@@ -211,5 +219,254 @@ export class ContributionService {
     if (result.affected === 0) {
       throw new ConflictException(`Form with ID ${id} not found`);
     }
+  }
+
+  // ============ Review moderation ============
+
+  private assertContributionAccess(
+    contribution: ContributionEntity,
+    currentUser: CurrentUserType,
+  ) {
+    const isAdmin = currentUser.role === 'admin';
+    const isOwner = contribution.dataset.creatorId === currentUser.userId;
+    if (!isAdmin && !isOwner) {
+      throw new ForbiddenException('You do not have permission to access this contribution');
+    }
+  }
+
+  private async getLatestReviewsMap(
+    contributionIds: string[],
+  ): Promise<Map<string, ReviewEntity>> {
+    if (contributionIds.length === 0) return new Map();
+
+    const reviews = await this.reviewRepository.find({
+      where: { contributionId: In(contributionIds) },
+      order: { updatedAt: 'DESC' },
+    });
+
+    const map = new Map<string, ReviewEntity>();
+    for (const review of reviews) {
+      if (!map.has(review.contributionId)) {
+        map.set(review.contributionId, review);
+      }
+    }
+    return map;
+  }
+
+  private serializeContribution(contribution: ContributionEntity, latestReview?: ReviewEntity) {
+    return {
+      id: contribution.id,
+      dataset: { id: contribution.dataset.id, title: contribution.dataset.title },
+      contributor: {
+        id: contribution.contributor.id,
+        username: contribution.contributor.username,
+      },
+      reviewer: contribution.reviewer
+        ? { id: contribution.reviewer.id, username: contribution.reviewer.username }
+        : null,
+      totalRecords: contribution.totalRecords,
+      status: contribution.status,
+      reviewComment: contribution.reviewComment,
+      qualityScore: latestReview?.qualityScore ?? 0,
+      severity: latestReview?.severity ?? ReviewSeverity.LOW,
+      submittedVia: contribution.submittedVia,
+      submittedAt: contribution.submittedAt,
+      reviewedAt: contribution.reviewedAt ?? null,
+      records: (contribution.records ?? []).map((record) => ({
+        id: record.id,
+        recordData: record.recordData,
+        recordHash: record.recordHash,
+        status: record.status,
+        validationErrors: record.validationErrors,
+        reviewedAt: record.reviewedAt ?? null,
+      })),
+    };
+  }
+
+  private decisionToStatus(decision: ReviewDecision): ContributionStatus {
+    if (decision === ReviewDecision.APPROVED) return ContributionStatus.APPROVED;
+    if (decision === ReviewDecision.REJECTED) return ContributionStatus.REJECTED;
+    return ContributionStatus.PENDING;
+  }
+
+  async findContributions(
+    currentUser: CurrentUserType,
+    filters: {
+      status?: ContributionStatus;
+      severity?: ReviewSeverity;
+      datasetId?: string;
+      search?: string;
+      sortBy?: 'newest' | 'oldest' | 'mostRecords' | 'lowestQuality';
+    } = {},
+  ) {
+    const qb = this.contributionRepository
+      .createQueryBuilder('contribution')
+      .leftJoinAndSelect('contribution.dataset', 'dataset')
+      .leftJoinAndSelect('contribution.contributor', 'contributor')
+      .leftJoinAndSelect('contribution.reviewer', 'reviewer')
+      .leftJoinAndSelect('contribution.records', 'records');
+
+    if (currentUser.role !== 'admin') {
+      qb.andWhere('dataset.creatorId = :userId', { userId: currentUser.userId });
+    }
+
+    if (filters.status) {
+      qb.andWhere('contribution.status = :status', { status: filters.status });
+    }
+
+    if (filters.datasetId) {
+      qb.andWhere('dataset.id = :datasetId', { datasetId: filters.datasetId });
+    }
+
+    if (filters.search) {
+      qb.andWhere(
+        '(dataset.title ILIKE :search OR contributor.username ILIKE :search OR CAST(contribution.id AS TEXT) ILIKE :search)',
+        { search: `%${filters.search}%` },
+      );
+    }
+
+    const contributions = await qb.getMany();
+    const reviewsByContribution = await this.getLatestReviewsMap(
+      contributions.map((c) => c.id),
+    );
+
+    let result = contributions.map((contribution) =>
+      this.serializeContribution(contribution, reviewsByContribution.get(contribution.id)),
+    );
+
+    if (filters.severity) {
+      result = result.filter((c) => c.severity === filters.severity);
+    }
+
+    switch (filters.sortBy) {
+      case 'oldest':
+        result.sort((a, b) => (a.submittedAt < b.submittedAt ? -1 : 1));
+        break;
+      case 'mostRecords':
+        result.sort((a, b) => b.totalRecords - a.totalRecords);
+        break;
+      case 'lowestQuality':
+        result.sort((a, b) => a.qualityScore - b.qualityScore);
+        break;
+      default:
+        result.sort((a, b) => (a.submittedAt < b.submittedAt ? 1 : -1));
+    }
+
+    return result;
+  }
+
+  async findContributionById(id: string, currentUser: CurrentUserType) {
+    const contribution = await this.contributionRepository.findOne({
+      where: { id },
+      relations: ['dataset', 'contributor', 'reviewer', 'records'],
+    });
+    if (!contribution) {
+      throw new NotFoundException(`Contribution with ID ${id} not found`);
+    }
+    this.assertContributionAccess(contribution, currentUser);
+
+    const latestReview = await this.reviewRepository.findOne({
+      where: { contributionId: id },
+      order: { updatedAt: 'DESC' },
+    });
+
+    return this.serializeContribution(contribution, latestReview ?? undefined);
+  }
+
+  async decideContribution(id: string, dto: CreateReviewDto, currentUser: CurrentUserType) {
+    const contribution = await this.contributionRepository.findOne({
+      where: { id },
+      relations: ['dataset', 'contributor', 'reviewer', 'records'],
+    });
+    if (!contribution) {
+      throw new NotFoundException(`Contribution with ID ${id} not found`);
+    }
+    this.assertContributionAccess(contribution, currentUser);
+
+    let review = await this.reviewRepository.findOne({
+      where: { contributionId: id, reviewerId: currentUser.userId },
+    });
+
+    if (!review) {
+      review = this.reviewRepository.create({
+        contributionId: id,
+        reviewerId: currentUser.userId,
+      });
+    }
+
+    review.decision = dto.decision;
+    if (dto.comment !== undefined) review.comment = dto.comment;
+    if (dto.qualityScore !== undefined) review.qualityScore = dto.qualityScore;
+    if (dto.severity !== undefined) review.severity = dto.severity;
+    if (dto.feedback !== undefined) review.feedback = dto.feedback;
+    if (dto.metrics !== undefined) review.metrics = dto.metrics;
+    if (dto.isFinal !== undefined) review.isFinal = dto.isFinal;
+    if (dto.requiresAttention !== undefined) review.requiresAttention = dto.requiresAttention;
+    await this.reviewRepository.save(review);
+
+    contribution.status = this.decisionToStatus(dto.decision);
+    contribution.reviewComment = dto.comment ?? contribution.reviewComment;
+    contribution.reviewedAt = new Date();
+    contribution.reviewerId = currentUser.userId;
+    await this.contributionRepository.save(contribution);
+
+    if (dto.decision !== ReviewDecision.CHANGES_REQUESTED) {
+      const recordStatus: RecordStatus =
+        dto.decision === ReviewDecision.APPROVED ? 'approved' : 'rejected';
+      await this.contributionRecordRepository
+        .createQueryBuilder()
+        .update(ContributionRecord)
+        .set({ status: recordStatus, reviewedAt: new Date() })
+        .where('contributionId = :id AND status = :pending', { id, pending: 'pending' })
+        .execute();
+    }
+
+    return this.findContributionById(id, currentUser);
+  }
+
+  async decideRecordStatus(
+    contributionId: string,
+    recordId: string,
+    status: RecordStatus,
+    currentUser: CurrentUserType,
+  ) {
+    const contribution = await this.contributionRepository.findOne({
+      where: { id: contributionId },
+      relations: ['dataset'],
+    });
+    if (!contribution) {
+      throw new NotFoundException(`Contribution with ID ${contributionId} not found`);
+    }
+    this.assertContributionAccess(contribution, currentUser);
+
+    const record = await this.contributionRecordRepository.findOne({
+      where: { id: recordId, contributionId },
+    });
+    if (!record) {
+      throw new NotFoundException(`Record with ID ${recordId} not found`);
+    }
+
+    record.status = status;
+    record.reviewedAt = new Date();
+    record.reviewerId = currentUser.userId;
+    await this.contributionRecordRepository.save(record);
+
+    return this.findContributionById(contributionId, currentUser);
+  }
+
+  async getContributionStatusCounts() {
+    const result = await this.contributionRepository
+      .createQueryBuilder('contribution')
+      .select('contribution.status', 'status')
+      .addSelect('COUNT(contribution.id)', 'count')
+      .groupBy('contribution.status')
+      .getRawMany<{ status: string; count: string }>();
+
+    const total = result.reduce((acc, curr) => acc + Number(curr.count), 0);
+
+    return {
+      details: result.map((stat) => ({ ...stat, count: Number(stat.count) })),
+      total,
+    };
   }
 }

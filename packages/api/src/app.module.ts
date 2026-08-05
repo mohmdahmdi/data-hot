@@ -10,6 +10,7 @@ import { DatasetsModule } from './services/datasets/datasets.module';
 import { ContributionModule } from './services/contribution/contribution.module';
 import { StorageModule } from './services/storage/storage.module';
 import { ActivityModule } from './services/activities/activity.module';
+import { AdminModule } from './services/admin/admin.module';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { ActivityModule } from './services/activities/activity.module';
     ContributionModule,
     StorageModule,
     ActivityModule,
+    AdminModule,
   ],
 })
 export class AppModule implements NestModule {
