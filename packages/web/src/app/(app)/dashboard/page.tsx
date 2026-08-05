@@ -4,7 +4,6 @@ import React from 'react';
 import { PageTitle } from '@/components/PageTitle';
 import KpiCard from '@/components/kpi/KpiCard';
 import { FaArrowRight, FaCodeBranch } from 'react-icons/fa';
-import { FaStar } from 'react-icons/fa';
 import { GoGitMerge } from 'react-icons/go';
 import SystemActivity from '@/components/systemActivity/SystemActivity';
 import Progress from '@/components/kpi/Progress';
@@ -13,6 +12,7 @@ import Button from '@/components/Button';
 import ContributionTrend from '@/components/contributionChart/ContributionChart';
 import DatasetBreakdown from '@/components/datasetBreakdown/DatasetBreakdown';
 import ContributionTable from '@/components/contributionTable/contributionTable';
+import LevelBadge from '@/components/levels/LevelBadge';
 import { useMyKpis } from '@/hooks/useMyKpis';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -56,13 +56,17 @@ const Page = () => {
             title="Reputation Score"
             subtitle="community standing"
             icon={
-              <p
-                className="px-2 w-fit h-7 flex justify-center items-center text-white gap-x-1"
-                style={{ backgroundColor: kpis?.reputation.level.color ?? '#6b7280' }}
-              >
-                <FaStar />
-                <span>{kpis?.reputation.level.title ?? 'Loading'}</span>
-              </p>
+              <div className="flex items-center gap-x-2">
+                <LevelBadge
+                  level={kpis?.reputation.level.level ?? 0}
+                  size="xs"
+                  showRank={false}
+                  animated={false}
+                />
+                <span className="text-xs text-gray-600 max-w-20 leading-tight">
+                  {kpis?.reputation.level.title ?? 'Loading'}
+                </span>
+              </div>
             }
             value={isLoadingKpis ? '—' : String(kpis?.reputation.score ?? 0)}
             valueSub="pts"

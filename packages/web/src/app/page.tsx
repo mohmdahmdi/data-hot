@@ -15,6 +15,7 @@ import {
 } from 'react-icons/fa';
 import { FaCodeFork, FaCodeMerge } from 'react-icons/fa6';
 import { avatarSvg, CornerMarks } from '@/components/decorative/decorative';
+import LevelsShowcase from '@/components/levels/LevelsShowcase';
 
 type HeroNode = {
   id: string;
@@ -236,6 +237,9 @@ const Page = () => {
             <a href="#how" className="hover:text-black transition-colors">
               How it works
             </a>
+            <a href="#levels" className="hover:text-black transition-colors">
+              Levels
+            </a>
             <a href="#" className="hover:text-black transition-colors">
               Docs
             </a>
@@ -408,6 +412,9 @@ const Page = () => {
           </div>
         </div>
       </section>
+
+      {/* LEVELS */}
+      <LevelsShowcase />
 
       {/* COMPLIANCE */}
       <section className="max-w-6xl mx-auto px-6 py-20">

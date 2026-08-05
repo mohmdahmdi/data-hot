@@ -3,6 +3,7 @@ import React from 'react';
 import definition from '@dicebear/styles/notionists.json';
 import { Avatar, Style } from '@dicebear/core';
 import clsx from 'clsx';
+import LevelBadge from '@/components/levels/LevelBadge';
 
 const topContributors = [
   { id: '1', name: 'j.chen', totalContributions: 1252, ranking: 1, level: 6 },
@@ -38,10 +39,7 @@ const TopContributors = () => {
                   <p className="text-xs text-gray-500">{tc.totalContributions} Contributions</p>
                 </div>
               </div>
-              <div className={`border border-gray-300 p-2 text-gray-500 flex text-xs`}>
-                <span>L</span>
-                <span>{tc.level}</span>
-              </div>
+              <LevelBadge level={tc.level} size="xs" animated={false} />
             </div>
           );
         })}

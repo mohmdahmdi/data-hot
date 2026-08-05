@@ -29,6 +29,12 @@ import {
 import { Style, Avatar } from '@dicebear/core';
 import definition from '@dicebear/styles/notionists.json' with { type: 'json' };
 import { DatasetStatus } from '@/types/datasets';
+import LevelBadge from '@/components/levels/LevelBadge';
+import { getLevelInfo, LEVELS } from '@/data/levels';
+
+// Demo profile page (not yet wired to real user data) — pinned to a representative level
+// so the reputation panel below can show off the real badge artwork.
+const PROFILE_LEVEL = 6;
 
 const style = new Style(definition);
 const avatar = new Avatar(style, {
@@ -139,6 +145,8 @@ const LEVEL_COLORS = ['bg-gray-100', 'bg-gray-300', 'bg-gray-500', 'bg-gray-700'
 
 const Page = () => {
   const [activeTab, setActiveTab] = useState<TabKey>('overview');
+  const levelInfo = getLevelInfo(PROFILE_LEVEL);
+  const nextLevelInfo = LEVELS[PROFILE_LEVEL + 1] ?? null;
 
   const grid = useMemo(
     () =>
@@ -167,7 +175,14 @@ const Page = () => {
                 MedTec CoreContributor
               </span>
             </div>
-            <p className="text-sm text-gray-500 mt-1">@j.chen · Contributor Level 4</p>
+            <p className="text-sm text-gray-500 mt-1 flex items-center gap-x-1.5">
+              <span>@j.chen</span>
+              <span>·</span>
+              <LevelBadge level={PROFILE_LEVEL} size="xs" showRank={false} animated={false} />
+              <span>
+                {levelInfo.title} · Level {PROFILE_LEVEL + 1}
+              </span>
+            </p>
             <p className="text-sm text-gray-600 mt-2 max-w-lg">
               Specializing in longitudinal healthcare data and NLP-driven clinical record
               anonymization. Lead maintainer for global_hospital_records.
@@ -249,25 +264,33 @@ const Page = () => {
       {/* Body */}
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6">
         {/* Reputation panel */}
-        <div className="bg-black text-white p-5 h-fit">
-          <p className="text-[10px] tracking-widest text-gray-400 mb-3">■ REPUTATION SCORE</p>
-          <p className="text-4xl font-light">
-            4,820<span className="text-sm text-gray-500 ml-1">XP</span>
+        <div className="bg-black text-white p-5 h-fit flex flex-col items-center text-center">
+          <LevelBadge level={PROFILE_LEVEL} size="xl" className="mb-4" />
+          <p className="text-sm font-medium">{levelInfo.title}</p>
+          <p className="text-[10px] tracking-widest text-gray-500 mt-1">
+            RANK {PROFILE_LEVEL + 1} OF {LEVELS.length}
           </p>
-          <div className="mt-3 inline-flex items-center gap-x-1.5 px-2 py-1 border border-gray-700 text-[10px] text-gray-300">
-            <FaTrophy className="text-yellow-500" />
-            MASTER CONTRIBUTOR
+
+          <div className="w-full mt-5 pt-4 border-t border-gray-800 text-left">
+            <p className="text-[10px] tracking-widest text-gray-400 mb-1">■ REPUTATION SCORE</p>
+            <p className="text-4xl font-light">
+              4,820<span className="text-sm text-gray-500 ml-1">XP</span>
+            </p>
           </div>
 
-          <div className="mt-4">
-            <p className="text-[10px] text-gray-500 mb-1">Progress to Elite</p>
+          <div className="w-full mt-4 text-left">
+            <p className="text-[10px] text-gray-500 mb-1">
+              {nextLevelInfo ? `Progress to ${nextLevelInfo.title}` : 'Max level reached'}
+            </p>
             <div className="h-1.5 w-full bg-gray-800 rounded-full overflow-hidden">
               <div className="h-full bg-white" style={{ width: '62%' }} />
             </div>
-            <p className="text-[10px] text-gray-500 mt-1">1,820 / 3,000 XP</p>
+            <p className="text-[10px] text-gray-500 mt-1">
+              1,820 / {nextLevelInfo?.minScore ?? levelInfo.minScore} XP
+            </p>
           </div>
 
-          <dl className="flex flex-col gap-y-2 mt-5 pt-4 border-t border-gray-800">
+          <dl className="w-full flex flex-col gap-y-2 mt-5 pt-4 border-t border-gray-800 text-left">
             {REPUTATION_STATS.map((s) => (
               <div key={s.label} className="flex justify-between text-sm">
                 <dt className="text-gray-400">{s.label}</dt>
@@ -275,16 +298,6 @@ const Page = () => {
               </div>
             ))}
           </dl>
-
-          <div className="mt-5 pt-4 border-t border-gray-800">
-            <p className="text-[10px] text-gray-500">Current Level</p>
-            <div className="flex items-center justify-between mt-1">
-              <span className="text-sm font-medium text-green-400">Contributor L4</span>
-              <span className="h-7 w-7 flex items-center justify-center border border-gray-700 text-sm">
-                4
-              </span>
-            </div>
-          </div>
         </div>
 
         {/* Right column */}
