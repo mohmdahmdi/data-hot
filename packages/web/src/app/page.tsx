@@ -14,7 +14,7 @@ import {
   FaTerminal,
 } from 'react-icons/fa';
 import { FaCodeFork, FaCodeMerge } from 'react-icons/fa6';
-import { avatarSvg, CornerMarks } from '@/components/decorative/decorative';
+import { avatarDataUri, CornerMarks } from '@/components/decorative/decorative';
 import LevelsShowcase from '@/components/levels/LevelsShowcase';
 
 type HeroNode = {
@@ -214,7 +214,7 @@ const fadeUp = (delay = 0) => ({
 
 const Page = () => {
   const contributorAvatars = useMemo(
-    () => CONTRIBUTORS.map((c) => ({ name: c, uri: avatarSvg(c) })),
+    () => CONTRIBUTORS.map((c) => ({ name: c, uri: avatarDataUri(c) })),
     [],
   );
 
@@ -460,7 +460,7 @@ const Page = () => {
             </p>
             <div className="flex items-center justify-center gap-x-3 mt-8">
               <img
-                src={avatarSvg('r.okafor')}
+                src={avatarDataUri('r.okafor')}
                 alt="r.okafor"
                 className="h-9 w-9 rounded-full bg-neutral-100"
               />

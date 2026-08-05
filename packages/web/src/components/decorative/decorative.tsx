@@ -3,8 +3,15 @@ import { motion } from 'framer-motion';
 import definition from '@dicebear/styles/notionists.json' with { type: 'json' };
 
 const avatarStyle = new Style(definition);
+
+/** Raw `<svg>...</svg>` markup — use with `dangerouslySetInnerHTML`, never as an `<img src>`. */
 export function avatarSvg(seed: string, bg = '#f3f4f6') {
   return new Avatar(avatarStyle, { seed, backgroundColor: bg }).toString();
+}
+
+/** `data:image/svg+xml` URI — use as an `<img src>` / `next/image` src. */
+export function avatarDataUri(seed: string, bg = '#f3f4f6') {
+  return new Avatar(avatarStyle, { seed, backgroundColor: bg }).toDataUri();
 }
 
 export const CornerMarks = ({ tone = 'dark' }: { tone?: 'dark' | 'light' }) => {
