@@ -104,7 +104,7 @@ const ChangelogTab = ({ versions }: Props) => {
                         <div className="flex items-center gap-x-2 mt-2 text-[10px] text-gray-400 flex-wrap">
                           <span>{v.creator?.username || 'unknown'}</span>
                           <span>·</span>
-                          <span className="text-green-600">
+                          <span className="text-gray-600">
                             {v.totalRecords.toLocaleString()} rows
                           </span>
                           <span>·</span>

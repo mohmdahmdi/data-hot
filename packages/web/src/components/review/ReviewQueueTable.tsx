@@ -12,9 +12,11 @@ import { ReviewContribution } from '@/types/review';
 const GRID_COLS = 'grid-cols-[48px_1fr_90px_90px_150px_140px_120px_120px]';
 
 function shortDate(iso: string) {
-  return new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).format(
-    new Date(iso),
-  );
+  return new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(iso));
 }
 
 function issueCount(contribution: ReviewContribution) {
@@ -66,7 +68,9 @@ const ReviewQueueTable = ({
         <div className="flex items-center justify-center border-r border-neutral-800">Quality</div>
         <div className="flex items-center justify-center border-r border-neutral-800">Severity</div>
         <div className="flex items-center justify-center border-r border-neutral-800">Status</div>
-        <div className="flex items-center justify-center border-r border-neutral-800">Submitted</div>
+        <div className="flex items-center justify-center border-r border-neutral-800">
+          Submitted
+        </div>
         <div className="flex items-center justify-center">Actions</div>
       </div>
 
@@ -126,8 +130,10 @@ const ReviewQueueTable = ({
 
                 <div className="flex items-center gap-3 border-r border-neutral-100 px-5 py-3">
                   <div
-                    className="h-8 w-8 flex-shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-neutral-50 [&>svg]:h-full [&>svg]:w-full"
-                    dangerouslySetInnerHTML={{ __html: avatarSvg(contribution.contributor.username) }}
+                    className="h-8 w-8 flex-shrink-0 overflow-hidden border border-neutral-200 bg-neutral-50 [&>svg]:h-full [&>svg]:w-full"
+                    dangerouslySetInnerHTML={{
+                      __html: avatarSvg(contribution.contributor.username),
+                    }}
                   />
                   <div className="min-w-0">
                     <div className="truncate text-sm font-medium text-neutral-900">

@@ -10,6 +10,7 @@ import { useAdminUser } from '@/hooks/admin/useAdminUsers';
 import { useDeleteAdminUser, useUpdateAdminUser } from '@/hooks/admin/useUpdateAdminUser';
 import { AdminUser, AdminUserRole, AdminUserStatus } from '@/types/admin';
 import { useAuth } from '@/hooks/useAuth';
+import { useBreadcrumb } from '@/components/topBar/BreadcrumbContext';
 
 const ROLE_OPTIONS = [
   { value: 'user', label: 'User' },
@@ -26,6 +27,7 @@ const UserDetailForm = ({ adminUser, isSelf }: { adminUser: AdminUser; isSelf: b
   const router = useRouter();
   const updateUser = useUpdateAdminUser();
   const deleteUser = useDeleteAdminUser();
+  useBreadcrumb(adminUser.username);
 
   const [role, setRole] = useState<AdminUserRole>(adminUser.role);
   const [status, setStatus] = useState<AdminUserStatus>(adminUser.status);
@@ -105,7 +107,11 @@ const Page = () => {
   }
 
   return (
-    <UserDetailForm key={adminUser.id} adminUser={adminUser} isSelf={currentUser?.id === params.id} />
+    <UserDetailForm
+      key={adminUser.id}
+      adminUser={adminUser}
+      isSelf={currentUser?.id === params.id}
+    />
   );
 };
 

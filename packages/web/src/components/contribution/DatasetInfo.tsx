@@ -8,16 +8,16 @@ interface Props {
 }
 
 const inputClass =
-  'w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-black';
+  'w-full border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none transition focus:border-black';
 
 const DatasetInfo = ({ values, onChange }: Props) => {
   return (
-    <section className="rounded-lg border border-gray-200 bg-white p-6">
-      <h2 className="mb-5 text-lg font-semibold">Dataset Information</h2>
+    <section className="border border-gray-300 bg-white p-6">
+      <h2 className="mb-5 text-lg font-semibold text-gray-900">Dataset Information</h2>
 
       <div className="space-y-5">
         <div>
-          <label className="mb-2 block text-sm font-medium">Dataset Name</label>
+          <label className="mb-2 block text-sm font-medium text-gray-700">Dataset Name</label>
 
           <input
             className={inputClass}
@@ -28,7 +28,7 @@ const DatasetInfo = ({ values, onChange }: Props) => {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium">Slug</label>
+          <label className="mb-2 block text-sm font-medium text-gray-700">Slug</label>
 
           <input
             className={inputClass}
@@ -39,7 +39,7 @@ const DatasetInfo = ({ values, onChange }: Props) => {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium">Short Description</label>
+          <label className="mb-2 block text-sm font-medium text-gray-700">Short Description</label>
 
           <input
             className={inputClass}
@@ -50,7 +50,7 @@ const DatasetInfo = ({ values, onChange }: Props) => {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium">Full Description</label>
+          <label className="mb-2 block text-sm font-medium text-gray-700">Full Description</label>
 
           <textarea
             rows={6}

@@ -45,23 +45,25 @@ const PreviewSidebar = ({ dataset }: Props) => {
 
   return (
     <div className="sticky top-6 space-y-6">
-      <section className="rounded-lg border border-gray-200 bg-white p-5">
-        <h2 className="mb-4 text-lg font-semibold">Live Preview</h2>
+      <section className="border border-gray-300 bg-white p-5">
+        <h2 className="mb-4 text-lg font-semibold text-gray-900">Live Preview</h2>
 
         <DatasetCard />
       </section>
 
-      <section className="rounded-lg border border-gray-200 bg-white p-5">
-        <h2 className="mb-4 text-lg font-semibold">Metadata</h2>
+      <section className="border border-gray-300 bg-white p-5">
+        <h2 className="mb-4 text-lg font-semibold text-gray-900">Metadata</h2>
 
-        <div className="space-y-4 text-sm">
+        <div className="space-y-4 text-sm text-gray-600">
           <div className="flex justify-between">
             <span className="flex items-center gap-2">
               <FaFileAlt />
               Files
             </span>
 
-            <strong>{dataset.files.length}</strong>
+            <strong className="font-jetbrains font-medium text-gray-900">
+              {dataset.files.length}
+            </strong>
           </div>
 
           <div className="flex justify-between">
@@ -70,7 +72,9 @@ const PreviewSidebar = ({ dataset }: Props) => {
               Size
             </span>
 
-            <strong>{(totalSize / 1024 / 1024).toFixed(2)} MB</strong>
+            <strong className="font-jetbrains font-medium text-gray-900">
+              {(totalSize / 1024 / 1024).toFixed(2)} MB
+            </strong>
           </div>
 
           <div className="flex justify-between">
@@ -79,43 +83,47 @@ const PreviewSidebar = ({ dataset }: Props) => {
               Tags
             </span>
 
-            <strong>{dataset.tags.length}</strong>
+            <strong className="font-jetbrains font-medium text-gray-900">
+              {dataset.tags.length}
+            </strong>
           </div>
 
           <div className="flex justify-between">
             <span>Visibility</span>
 
-            <strong>{dataset.visibility}</strong>
+            <strong className="font-jetbrains font-medium text-gray-900">
+              {dataset.visibility}
+            </strong>
           </div>
 
           <div className="flex justify-between">
             <span>License</span>
 
-            <strong>{dataset.license}</strong>
+            <strong className="font-jetbrains font-medium text-gray-900">{dataset.license}</strong>
           </div>
 
           <div className="flex justify-between">
             <span>Version</span>
 
-            <strong>{dataset.version}</strong>
+            <strong className="font-jetbrains font-medium text-gray-900">{dataset.version}</strong>
           </div>
         </div>
       </section>
 
-      <section className="rounded-lg border border-gray-200 bg-white p-5">
+      <section className="border border-gray-300 bg-white p-5">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Publishing Checklist</h2>
+          <h2 className="text-lg font-semibold text-gray-900">Publishing Checklist</h2>
 
-          <span className="rounded bg-gray-100 px-2 py-1 text-xs">
+          <span className="border border-gray-300 px-2 py-1 text-xs text-gray-600 font-jetbrains">
             {completed}/{checklist(dataset).length}
           </span>
         </div>
 
         <div className="space-y-3">
           {checklist(dataset).map((item) => (
-            <div key={item.label} className="flex items-center gap-3 text-sm">
+            <div key={item.label} className="flex items-center gap-3 text-sm text-gray-700">
               {item.done ? (
-                <FaCheckCircle className="text-green-600" />
+                <FaCheckCircle className="text-black" />
               ) : (
                 <FaCircle className="text-gray-300" size={10} />
               )}
@@ -126,8 +134,8 @@ const PreviewSidebar = ({ dataset }: Props) => {
         </div>
       </section>
 
-      <section className="rounded-lg border border-gray-200 bg-gray-50 p-5">
-        <h3 className="mb-2 font-semibold">Publishing Tips</h3>
+      <section className="border border-gray-300 bg-gray-50 p-5">
+        <h3 className="mb-2 font-semibold text-gray-900">Publishing Tips</h3>
 
         <ul className="space-y-2 text-sm text-gray-600">
           <li>• Include a descriptive README.</li>

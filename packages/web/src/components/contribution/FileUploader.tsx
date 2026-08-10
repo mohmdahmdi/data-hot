@@ -15,17 +15,17 @@ const FileUploader = ({ files, onChange }: Props) => {
   };
 
   return (
-    <section className="rounded-lg border border-gray-200 bg-white p-6">
-      <h2 className="mb-5 text-lg font-semibold">Dataset Files</h2>
+    <section className="border border-gray-300 bg-white p-6">
+      <h2 className="mb-5 text-lg font-semibold text-gray-900">Dataset Files</h2>
 
-      <label className="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 p-10 transition hover:border-black">
+      <label className="flex cursor-pointer flex-col items-center justify-center border-2 border-dashed border-gray-300 p-10 transition hover:border-black">
         <FaCloudUploadAlt className="mb-3 text-gray-400" size={40} />
 
-        <p className="font-medium">Drag & Drop dataset files</p>
+        <p className="font-medium text-gray-900">Drag & Drop dataset files</p>
 
         <p className="mt-1 text-sm text-gray-500">CSV • Parquet • ZIP • JSON</p>
 
-        <span className="mt-4 rounded bg-black px-4 py-2 text-sm text-white">Browse Files</span>
+        <span className="mt-4 bg-black px-4 py-2 text-sm text-white">Browse Files</span>
 
         <input type="file" multiple hidden onChange={(e) => handleFiles(e.target.files)} />
       </label>
@@ -35,13 +35,13 @@ const FileUploader = ({ files, onChange }: Props) => {
           {files.map((file) => (
             <div
               key={file.name}
-              className="flex items-center justify-between rounded-md border border-gray-200 p-3"
+              className="flex items-center justify-between border border-gray-200 p-3"
             >
               <div className="flex items-center gap-3">
-                <FaFileAlt />
+                <FaFileAlt className="text-gray-400" />
 
                 <div>
-                  <p className="font-medium">{file.name}</p>
+                  <p className="font-jetbrains font-medium text-gray-900">{file.name}</p>
 
                   <p className="text-xs text-gray-500">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
                 </div>

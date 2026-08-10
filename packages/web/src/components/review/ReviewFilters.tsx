@@ -2,7 +2,12 @@
 
 import React, { useState } from 'react';
 import { FaSearch } from 'react-icons/fa';
-import { ContributionStatus, ReviewDataset, ReviewQueueFilters, ReviewSeverity } from '@/types/review';
+import {
+  ContributionStatus,
+  ReviewDataset,
+  ReviewQueueFilters,
+  ReviewSeverity,
+} from '@/types/review';
 
 const STATUS_OPTIONS: { label: string; value: ContributionStatus | undefined }[] = [
   { label: 'All', value: undefined },
@@ -33,7 +38,12 @@ interface ReviewFiltersProps {
   resultsCount?: number;
 }
 
-const ReviewFilters = ({ filters, onFiltersChange, datasets, resultsCount }: ReviewFiltersProps) => {
+const ReviewFilters = ({
+  filters,
+  onFiltersChange,
+  datasets,
+  resultsCount,
+}: ReviewFiltersProps) => {
   const [searchInput, setSearchInput] = useState(filters.search ?? '');
   const [syncedSearch, setSyncedSearch] = useState(filters.search);
 
@@ -82,7 +92,7 @@ const ReviewFilters = ({ filters, onFiltersChange, datasets, resultsCount }: Rev
   return (
     <div className="w-full border-gray-300 border bg-white p-4 shadow-sm">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
-        <div className="flex flex-1 overflow-hidden rounded border-gray-300 border">
+        <div className="flex flex-1 overflow-hidden border-gray-300 border">
           <input
             type="text"
             value={searchInput}
@@ -106,13 +116,15 @@ const ReviewFilters = ({ filters, onFiltersChange, datasets, resultsCount }: Rev
 
         <div className="flex items-center gap-2">
           <span className="text-gray-500">Status</span>
-          <div className="flex overflow-hidden rounded border-gray-300 border">
+          <div className="flex overflow-hidden border-gray-300 border">
             {STATUS_OPTIONS.map((option) => (
               <button
                 key={option.label}
                 onClick={() => onFiltersChange({ ...filters, status: option.value })}
                 className={`border-gray-300 border-r px-3 py-1.5 text-xs transition last:border-r-0 ${
-                  filters.status === option.value ? 'bg-black text-white' : 'bg-white hover:bg-gray-100'
+                  filters.status === option.value
+                    ? 'bg-black text-white'
+                    : 'bg-white hover:bg-gray-100'
                 }`}
               >
                 {option.label}
@@ -123,13 +135,15 @@ const ReviewFilters = ({ filters, onFiltersChange, datasets, resultsCount }: Rev
 
         <div className="flex items-center gap-2">
           <span className="text-gray-500">Severity</span>
-          <div className="flex overflow-hidden rounded border-gray-300 border">
+          <div className="flex overflow-hidden border-gray-300 border">
             {SEVERITY_OPTIONS.map((option) => (
               <button
                 key={option.label}
                 onClick={() => onFiltersChange({ ...filters, severity: option.value })}
                 className={`border-gray-300 border-r px-3 py-1.5 text-xs transition last:border-r-0 ${
-                  filters.severity === option.value ? 'bg-black text-white' : 'bg-white hover:bg-gray-100'
+                  filters.severity === option.value
+                    ? 'bg-black text-white'
+                    : 'bg-white hover:bg-gray-100'
                 }`}
               >
                 {option.label}
@@ -146,7 +160,7 @@ const ReviewFilters = ({ filters, onFiltersChange, datasets, resultsCount }: Rev
               onChange={(e) =>
                 onFiltersChange({ ...filters, datasetId: e.target.value || undefined })
               }
-              className="rounded border-gray-300 border px-2 py-1.5 text-xs outline-none"
+              className="border-gray-300 border px-2 py-1.5 text-xs outline-none"
             >
               <option value="">All</option>
               {datasets.map((d) => (
@@ -172,14 +186,14 @@ const ReviewFilters = ({ filters, onFiltersChange, datasets, resultsCount }: Rev
             <button
               key={chip.key}
               onClick={chip.onRemove}
-              className="rounded border-gray-300 border bg-gray-100 px-2 py-1 text-xs hover:bg-gray-200"
+              className="border-gray-300 border bg-gray-100 px-2 py-1 text-xs hover:bg-gray-200"
             >
               {chip.label} ✕
             </button>
           ))}
 
           {chips.length > 0 && (
-            <button onClick={clearAll} className="text-blue-600 hover:underline">
+            <button onClick={clearAll} className="text-black underline hover:no-underline">
               Clear all
             </button>
           )}
@@ -195,7 +209,7 @@ const ReviewFilters = ({ filters, onFiltersChange, datasets, resultsCount }: Rev
                 sortBy: e.target.value as ReviewQueueFilters['sortBy'],
               })
             }
-            className="rounded border-gray-300 border px-2 py-1 text-sm outline-none"
+            className="border-gray-300 border px-2 py-1 text-sm outline-none"
           >
             {SORT_OPTIONS.map((option) => (
               <option key={option.label} value={option.value}>

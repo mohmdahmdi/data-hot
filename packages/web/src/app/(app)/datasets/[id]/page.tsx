@@ -23,6 +23,7 @@ import services from '@/services/clientServices';
 import { formatDate } from '@/utils/formatDate';
 import { formatBytes } from '@/utils/formatBytes';
 import { errorMessage } from '@/utils/toasts';
+import { useBreadcrumb } from '@/components/topBar/BreadcrumbContext';
 
 const TABS: { key: string; label: string }[] = [
   { key: 'preview', label: 'Data Preview' },
@@ -41,6 +42,7 @@ const Page = () => {
   const [progress, setProgress] = useState(0);
 
   const { Dataset: dataset, isLoadingDataset, isErrorDataset } = useDataset(id);
+  useBreadcrumb(dataset?.title);
 
   const currentVersion = useMemo(
     () => dataset?.versions.find((v) => v.isCurrent) ?? dataset?.versions[0],
@@ -151,7 +153,11 @@ const Page = () => {
           subtitle={PageTitleSub}
         />
         <div className="flex gap-x-2 items-center">
-          <Button onClick={() => void handleDownload()} style="neutral-outlined" disabled={!hasData}>
+          <Button
+            onClick={() => void handleDownload()}
+            style="neutral-outlined"
+            disabled={!hasData}
+          >
             <FaDownload />
             Download
           </Button>
@@ -256,9 +262,7 @@ const Page = () => {
               fields={STATS.map((s) => ({
                 key: s.label,
                 value: (
-                  <span className="font-jetbrains font-light text-xs tabular-nums">
-                    {s.value}
-                  </span>
+                  <span className="font-jetbrains font-light text-xs tabular-nums">{s.value}</span>
                 ),
               }))}
             />

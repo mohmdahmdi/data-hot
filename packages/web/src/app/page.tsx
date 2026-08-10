@@ -140,7 +140,7 @@ const HeroGraph = () => {
         transition={{ delay: 2.3, duration: 0.5 }}
         className="absolute top-2 right-0 bg-white border border-black px-2 py-1 text-[10px] font-mono flex items-center gap-x-1.5"
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
+        <span className="h-1.5 w-1.5 rounded-full bg-black animate-pulse" />
         v14 · live
       </motion.div>
     </div>

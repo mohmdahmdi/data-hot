@@ -2,13 +2,7 @@
 
 import { DatasetStatus } from '@/types/datasets';
 import { StatusBadge } from '@/components/contributionTable/statusBadge';
-import {
-  FiEye,
-  FiEdit2,
-  FiMoreHorizontal,
-
-} from 'react-icons/fi';
-
+import { FiEye, FiEdit2, FiMoreHorizontal } from 'react-icons/fi';
 
 interface Dataset {
   id: string;
@@ -88,8 +82,6 @@ const datasets: Dataset[] = [
   },
 ];
 
-
-
 export default function Table() {
   return (
     <div className="flex-1 bg-white">
@@ -143,18 +135,18 @@ export default function Table() {
               </div>
 
               <div className="flex items-center justify-center border-r border-neutral-100 text-sm text-neutral-500">
-                {dataset.version} 
+                {dataset.version}
               </div>
 
               <div className="flex items-center justify-center border-r border-neutral-100">
                 <StatusBadge status={dataset.status} />
               </div>
 
-              <div className="flex items-center justify-center border-r border-neutral-100 font-mono text-sm text-neutral-700">
+              <div className="flex items-center justify-center border-r border-neutral-100 font-jetbrains text-sm text-neutral-700">
                 {dataset.lastUpdated}
               </div>
 
-              <div className="flex items-center justify-center border-r border-neutral-100 font-mono text-sm text-neutral-700">
+              <div className="flex items-center justify-center border-r border-neutral-100 font-jetbrains text-sm text-neutral-700">
                 {dataset.rows}
               </div>
 

@@ -689,7 +689,7 @@ const QualityReportTab = () => {
                     key={r.encounterId}
                     className="border-b border-neutral-50 hover:bg-neutral-50"
                   >
-                    <td className="px-4 py-2 font-mono text-blue-600 whitespace-nowrap">
+                    <td className="px-4 py-2 font-jetbrains text-black whitespace-nowrap">
                       {r.encounterId}
                     </td>
                     <td className="px-4 py-2 font-mono">{r.field}</td>

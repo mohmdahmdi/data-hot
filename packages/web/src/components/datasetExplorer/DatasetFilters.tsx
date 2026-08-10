@@ -90,7 +90,7 @@ const DatasetFilters = ({ filters, onFiltersChange, resultsCount }: DatasetFilte
   return (
     <div className="w-full border-gray-300 border bg-white p-4 shadow-sm">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
-        <div className="flex flex-1 overflow-hidden rounded border-gray-300 border">
+        <div className="flex flex-1 overflow-hidden border-gray-300 border">
           <input
             type="text"
             value={searchInput}
@@ -117,7 +117,7 @@ const DatasetFilters = ({ filters, onFiltersChange, resultsCount }: DatasetFilte
           <div className="flex items-center gap-2">
             <span className="text-gray-500">Category</span>
 
-            <div className="flex flex-wrap overflow-hidden rounded border-gray-300 border">
+            <div className="flex flex-wrap overflow-hidden border-gray-300 border">
               {RootCategories.map((category) => (
                 <button
                   key={category.id}
@@ -138,7 +138,7 @@ const DatasetFilters = ({ filters, onFiltersChange, resultsCount }: DatasetFilte
         <div className="flex items-center gap-2">
           <span className="text-gray-500">Size</span>
 
-          <div className="flex overflow-hidden rounded border-gray-300 border">
+          <div className="flex overflow-hidden border-gray-300 border">
             {SIZE_OPTIONS.map((option) => (
               <button
                 key={option.label}
@@ -169,14 +169,14 @@ const DatasetFilters = ({ filters, onFiltersChange, resultsCount }: DatasetFilte
             <button
               key={chip.key}
               onClick={chip.onRemove}
-              className="rounded border-gray-300 border bg-gray-100 px-2 py-1 text-xs hover:bg-gray-200"
+              className="border-gray-300 border bg-gray-100 px-2 py-1 text-xs hover:bg-gray-200"
             >
               {chip.label} ✕
             </button>
           ))}
 
           {chips.length > 0 && (
-            <button onClick={clearAll} className="text-blue-600 hover:underline">
+            <button onClick={clearAll} className="text-black underline hover:no-underline">
               Clear all
             </button>
           )}
@@ -193,7 +193,7 @@ const DatasetFilters = ({ filters, onFiltersChange, resultsCount }: DatasetFilte
                 sortBy: (e.target.value || undefined) as DatasetFiltersType['sortBy'],
               })
             }
-            className="rounded border-gray-300 border px-2 py-1 text-sm outline-none"
+            className="border-gray-300 border px-2 py-1 text-sm outline-none"
           >
             {SORT_OPTIONS.map((option) => (
               <option key={option.label} value={option.value}>

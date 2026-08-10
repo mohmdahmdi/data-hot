@@ -8,6 +8,7 @@ import {
   DatasetFilters,
   DatasetPreview,
   License,
+  MyDatasets,
   Status,
   Visibility,
 } from '@/types/datasets';
@@ -53,6 +54,11 @@ export async function getDataset(id: string): Promise<ApiDataset> {
   return res.data.data;
 }
 
+export async function getMyDatasets(): Promise<MyDatasets> {
+  const res = await axiosClient.get('/datasets/my-datasets');
+  return res.data;
+}
+
 export async function getDatasetPreview(id: string, limit = 50): Promise<DatasetPreview> {
   const res = await axiosClient.get(`/datasets/${id}/preview`, { params: { limit } });
   return res.data;
@@ -79,7 +85,9 @@ export async function createDatasetVersion(
   return res.data;
 }
 
-export async function getDatasetDownloadUrl(id: string): Promise<{ url: string; versionNumber: string }> {
+export async function getDatasetDownloadUrl(
+  id: string,
+): Promise<{ url: string; versionNumber: string }> {
   const res = await axiosClient.get(`/datasets/${id}/download`);
   return res.data;
 }

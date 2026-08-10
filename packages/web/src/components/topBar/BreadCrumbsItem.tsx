@@ -1,9 +1,36 @@
+import Link from 'next/link';
 import clsx from 'clsx';
 
-const BreadCrumbsItem = ({ title, active }: { title: string; active?: boolean }) => {
+const BreadCrumbsItem = ({
+  title,
+  href,
+  active,
+  mono,
+}: {
+  title: string;
+  href: string;
+  active?: boolean;
+  mono?: boolean;
+}) => {
+  const label = (
+    <span className={clsx('truncate max-w-[16ch]', mono && 'font-jetbrains')}>{title}</span>
+  );
+
   return (
-    <div className={clsx(active && 'text-black!', 'text-neutral-300 tracking-widest font-normal')}>
-      <span className='hover:cursor-pointer mr-3'>{title.toWellFormed()}</span> {!active && '/'}
+    <div
+      className={clsx(
+        'flex items-center tracking-widest font-normal',
+        active ? 'text-black!' : 'text-neutral-300',
+      )}
+    >
+      {active ? (
+        label
+      ) : (
+        <Link href={href} className="hover:text-neutral-500 transition-colors">
+          {label}
+        </Link>
+      )}
+      {!active && <span className="mx-3">/</span>}
     </div>
   );
 };

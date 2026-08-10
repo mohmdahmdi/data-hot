@@ -1,7 +1,7 @@
 import React from 'react';
 
 const BreadCrumbs = ({ children }: { children: React.ReactNode }) => {
-  return <div className='flex gap-x-3'>{children}</div>;
+  return <div className="flex items-center">{children}</div>;
 };
 
 export default BreadCrumbs;

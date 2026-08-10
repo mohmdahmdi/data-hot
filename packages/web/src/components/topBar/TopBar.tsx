@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import BreadCrumbs from './BreadCrumbs';
 import BreadCrumbsItem from './BreadCrumbsItem';
 import UserSection from './UserSection';
@@ -8,11 +8,48 @@ import Notification from './Notification';
 import SearchSection from './SearchSection';
 import { usePathname } from 'next/navigation';
 import clsx from 'clsx';
+import { useBreadcrumbContext } from './BreadcrumbContext';
+import { isKnownSegment, labelForSegment } from './breadcrumbLabels';
+
+const HOME_CRUMB = { title: 'DataHot', href: '/dashboard' };
 
 const TopBar = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const path = usePathname();
+  const { override } = useBreadcrumbContext();
+
+  const crumbs = useMemo(() => {
+    const segments = path.split('/').filter(Boolean);
+
+    const trail = segments.map((segment, index) => {
+      const isLast = index === segments.length - 1;
+      const known = isKnownSegment(segment);
+
+      let title = labelForSegment(segment);
+      let mono = false;
+
+      if (isLast && !known) {
+        // Unknown last segment is a dynamic route param (dataset id, username, etc.) —
+        // prefer the real entity name a page has set via useBreadcrumb, falling back to the raw param.
+        title = override?.label ?? segment;
+        mono = override?.mono ?? true;
+      }
+
+      return {
+        title,
+        mono,
+        href: '/' + segments.slice(0, index + 1).join('/'),
+        active: isLast,
+      };
+    });
+
+    if (trail.length === 0) {
+      return [{ ...HOME_CRUMB, active: true, mono: false }];
+    }
+
+    return [{ ...HOME_CRUMB, active: false, mono: false }, ...trail];
+  }, [path, override]);
 
   const controlNavbar = () => {
     if (typeof window !== 'undefined') {
@@ -47,9 +84,15 @@ const TopBar = () => {
       )} w-full h-11 bg-white px-4 shadow-sm flex justify-between items-center`}
     >
       <BreadCrumbs>
-        <BreadCrumbsItem title="DataHot" />
-        <BreadCrumbsItem title="Contributing" />
-        <BreadCrumbsItem title="Active Contributions" active />
+        {crumbs.map((crumb) => (
+          <BreadCrumbsItem
+            key={crumb.href}
+            title={crumb.title}
+            href={crumb.href}
+            active={crumb.active}
+            mono={crumb.mono}
+          />
+        ))}
       </BreadCrumbs>
       <div className="flex items-center gap-x-3">
         <SearchSection />

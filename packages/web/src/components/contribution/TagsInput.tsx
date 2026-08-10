@@ -26,22 +26,19 @@ const TagsInput = ({ tags, onChange }: Props) => {
   };
 
   return (
-    <section className="rounded-lg border border-gray-200 bg-white p-6">
-      <h2 className="mb-5 text-lg font-semibold">Tags</h2>
+    <section className="border border-gray-300 bg-white p-6">
+      <h2 className="mb-5 text-lg font-semibold text-gray-900">Tags</h2>
 
       <div className="flex gap-2">
         <input
-          className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:border-black"
+          className="flex-1 border border-gray-300 px-3 py-2 text-sm text-gray-900 outline-none focus:border-black"
           placeholder="Finance"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && addTag()}
         />
 
-        <button
-          onClick={addTag}
-          className="rounded-md bg-black px-4 text-white hover:bg-neutral-800"
-        >
+        <button onClick={addTag} className="bg-black px-4 text-white hover:bg-neutral-800">
           <FaPlus />
         </button>
       </div>
@@ -50,10 +47,10 @@ const TagsInput = ({ tags, onChange }: Props) => {
         {tags.map((tag) => (
           <div
             key={tag}
-            className="flex items-center gap-2 rounded-md border border-gray-300 px-3 py-1 text-sm"
+            className="flex items-center gap-2 border border-gray-300 px-3 py-1 text-sm font-jetbrains! text-gray-600"
           >
             #{tag}
-            <button onClick={() => removeTag(tag)}>
+            <button onClick={() => removeTag(tag)} className="text-gray-400 hover:text-black">
               <FaTimes size={10} />
             </button>
           </div>

@@ -25,12 +25,17 @@ import {
   FaCommentDots,
   FaUserPlus,
   FaLock,
+  FaPlus,
 } from 'react-icons/fa';
 import { Style, Avatar } from '@dicebear/core';
 import definition from '@dicebear/styles/notionists.json' with { type: 'json' };
 import { DatasetStatus } from '@/types/datasets';
 import LevelBadge from '@/components/levels/LevelBadge';
 import { getLevelInfo, LEVELS } from '@/data/levels';
+import { useMyDatasets } from '@/hooks/useMyDatasets';
+import DatasetCard from '@/components/DatasetCard';
+import Skeleton from '@/components/Skeleton';
+import EmptyState from '@/components/EmptyState';
 
 // Demo profile page (not yet wired to real user data) — pinned to a representative level
 // so the reputation panel below can show off the real badge artwork.
@@ -148,6 +153,18 @@ const Page = () => {
   const levelInfo = getLevelInfo(PROFILE_LEVEL);
   const nextLevelInfo = LEVELS[PROFILE_LEVEL + 1] ?? null;
 
+  const { Datasets: myDatasets, isLoadingDatasets, isErrorDatasets } = useMyDatasets();
+
+  const tabs = useMemo(
+    () =>
+      TABS.map((t) =>
+        t.key === 'datasets'
+          ? { ...t, count: myDatasets ? String(myDatasets.total) : undefined }
+          : t,
+      ),
+    [myDatasets],
+  );
+
   const grid = useMemo(
     () =>
       Array.from({ length: CONTRIBUTION_WEEKS }, (_, w) =>
@@ -204,7 +221,7 @@ const Page = () => {
         </div>
 
         {/* Info panel */}
-        <div className="border border-gray-200 p-4 w-full lg:w-72 flex-shrink-0">
+        <div className="border border-gray-200 bg-white p-4 w-full lg:w-72 flex-shrink-0">
           <dl className="flex flex-col gap-y-2 text-sm">
             <div className="flex items-center gap-x-2">
               <FaCalendarAlt className="text-gray-400 flex-shrink-0" />
@@ -246,7 +263,7 @@ const Page = () => {
 
       {/* Tabs */}
       <div className="flex gap-x-6 border-b border-gray-200 mt-6">
-        {TABS.map((t) => (
+        {tabs.map((t) => (
           <button
             key={t.key}
             onClick={() => setActiveTab(t.key)}
@@ -302,163 +319,227 @@ const Page = () => {
 
         {/* Right column */}
         <div className="flex flex-col gap-y-6">
-          {/* Achievements */}
-          <div>
-            <div className="flex justify-between items-center mb-3">
-              <p className="text-[10px] tracking-widest text-gray-500">■ ACHIEVEMENTS</p>
-              <div className="flex items-center gap-x-3">
-                <span className="text-xs text-gray-400">4 / 24 unlocked</span>
-                <button className="text-xs text-blue-600">View All</button>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {ACHIEVEMENTS.map((a) => (
-                <div
-                  key={a.key}
-                  className={`p-4 flex flex-col gap-y-2 ${
-                    a.unlocked ? 'bg-black text-white' : 'bg-gray-100 text-gray-400'
-                  }`}
-                >
-                  <span
-                    className={`h-9 w-9 flex items-center justify-center rounded-full ${
-                      a.unlocked ? 'bg-white/10' : 'bg-gray-200'
-                    }`}
-                  >
-                    {a.unlocked ? a.icon : <FaLock className="text-xs" />}
-                  </span>
-                  <p className="text-xs font-medium uppercase tracking-wide">{a.title}</p>
-                  <p className="text-[10px] opacity-60">{a.unlocked ? a.date : 'Locked'}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Stat cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {STAT_CARDS.map((c) => (
-              <div key={c.label} className="border border-gray-200 p-4 flex items-center gap-x-3">
-                <span className="h-9 w-9 flex items-center justify-center bg-black text-white flex-shrink-0">
-                  {c.icon}
-                </span>
-                <div>
-                  <p className="text-lg font-medium leading-none">{c.value}</p>
-                  <p className="text-[10px] text-gray-500 mt-1">{c.label}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Contribution activity */}
-          <div className="border border-gray-200 p-4">
-            <div className="flex justify-between items-center mb-4">
-              <p className="text-[10px] tracking-widest text-gray-500">■ CONTRIBUTION ACTIVITY</p>
-              <div className="flex items-center gap-x-2 text-[10px] text-gray-400">
-                <span>1,204 contributions in 2026</span>
-                <span>Less</span>
-                <div className="flex gap-x-0.5">
-                  {LEVEL_COLORS.map((c) => (
-                    <span key={c} className={`h-2.5 w-2.5 ${c}`} />
-                  ))}
-                </div>
-                <span>More</span>
-              </div>
-            </div>
-
-            <div className="flex gap-x-1 overflow-x-auto pb-2">
-              <div className="flex flex-col gap-y-1 mr-1 text-[9px] text-gray-400 justify-around pt-4">
-                <span>M</span>
-                <span>W</span>
-                <span>F</span>
-              </div>
+          {activeTab === 'overview' && (
+            <>
+              {/* Achievements */}
               <div>
-                <div className="flex gap-x-1 mb-1 text-[9px] text-gray-400">
-                  {MONTH_LABELS.map((m) => (
-                    <span
-                      key={m}
-                      style={{ width: `${(CONTRIBUTION_WEEKS / MONTH_LABELS.length) * 12}px` }}
+                <div className="flex justify-between items-center mb-3">
+                  <p className="text-[10px] tracking-widest text-gray-500">■ ACHIEVEMENTS</p>
+                  <div className="flex items-center gap-x-3">
+                    <span className="text-xs text-gray-400">4 / 24 unlocked</span>
+                    <button className="text-xs text-blue-600">View All</button>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {ACHIEVEMENTS.map((a) => (
+                    <div
+                      key={a.key}
+                      className={`p-4 flex flex-col gap-y-2 ${
+                        a.unlocked ? 'bg-black text-white' : 'bg-gray-100 text-gray-400'
+                      }`}
                     >
-                      {m}
-                    </span>
+                      <span
+                        className={`h-9 w-9 flex items-center justify-center rounded-full ${
+                          a.unlocked ? 'bg-white/10' : 'bg-gray-200'
+                        }`}
+                      >
+                        {a.unlocked ? a.icon : <FaLock className="text-xs" />}
+                      </span>
+                      <p className="text-xs font-medium uppercase tracking-wide">{a.title}</p>
+                      <p className="text-[10px] opacity-60">{a.unlocked ? a.date : 'Locked'}</p>
+                    </div>
                   ))}
                 </div>
-                <div className="flex gap-x-1">
-                  {grid.map((week, wi) => (
-                    <div key={wi} className="flex flex-col gap-y-1">
-                      {week.map((level, di) => (
-                        <span
-                          key={di}
-                          className={`h-2.5 w-2.5 ${LEVEL_COLORS[level]}`}
-                          title={`${level} contributions`}
-                        />
+              </div>
+
+              {/* Stat cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {STAT_CARDS.map((c) => (
+                  <div
+                    key={c.label}
+                    className="border border-gray-200 bg-white p-4 flex items-center gap-x-3"
+                  >
+                    <span className="h-9 w-9 flex items-center justify-center bg-black text-white flex-shrink-0">
+                      {c.icon}
+                    </span>
+                    <div>
+                      <p className="text-lg font-medium leading-none">{c.value}</p>
+                      <p className="text-[10px] text-gray-500 mt-1">{c.label}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Contribution activity */}
+              <div className="border border-gray-200 bg-white p-4">
+                <div className="flex justify-between items-center mb-4">
+                  <p className="text-[10px] tracking-widest text-gray-500">
+                    ■ CONTRIBUTION ACTIVITY
+                  </p>
+                  <div className="flex items-center gap-x-2 text-[10px] text-gray-400">
+                    <span>1,204 contributions in 2026</span>
+                    <span>Less</span>
+                    <div className="flex gap-x-0.5">
+                      {LEVEL_COLORS.map((c) => (
+                        <span key={c} className={`h-2.5 w-2.5 ${c}`} />
                       ))}
                     </div>
-                  ))}
+                    <span>More</span>
+                  </div>
+                </div>
+
+                <div className="flex gap-x-1 overflow-x-auto pb-2">
+                  <div className="flex flex-col gap-y-1 mr-1 text-[9px] text-gray-400 justify-around pt-4">
+                    <span>M</span>
+                    <span>W</span>
+                    <span>F</span>
+                  </div>
+                  <div>
+                    <div className="flex gap-x-1 mb-1 text-[9px] text-gray-400">
+                      {MONTH_LABELS.map((m) => (
+                        <span
+                          key={m}
+                          style={{ width: `${(CONTRIBUTION_WEEKS / MONTH_LABELS.length) * 12}px` }}
+                        >
+                          {m}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex gap-x-1">
+                      {grid.map((week, wi) => (
+                        <div key={wi} className="flex flex-col gap-y-1">
+                          {week.map((level, di) => (
+                            <span
+                              key={di}
+                              className={`h-2.5 w-2.5 ${LEVEL_COLORS[level]}`}
+                              title={`${level} contributions`}
+                            />
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-x-6 gap-y-2 mt-4 pt-4 border-t border-gray-100 text-xs">
+                  <span className="flex items-center gap-x-1.5">
+                    <FaFire className="text-orange-500" />
+                    <span className="text-gray-500">Current Streak</span>
+                    <span className="font-medium">12 days</span>
+                  </span>
+                  <span className="flex items-center gap-x-1.5">
+                    <FaTrophy className="text-yellow-500" />
+                    <span className="text-gray-500">Longest Streak</span>
+                    <span className="font-medium">34 days</span>
+                  </span>
+                  <span className="flex items-center gap-x-1.5">
+                    <FaCalendarAlt className="text-gray-400" />
+                    <span className="text-gray-500">Active Days</span>
+                    <span className="font-medium">218 / 365</span>
+                  </span>
                 </div>
               </div>
-            </div>
 
-            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-4 pt-4 border-t border-gray-100 text-xs">
-              <span className="flex items-center gap-x-1.5">
-                <FaFire className="text-orange-500" />
-                <span className="text-gray-500">Current Streak</span>
-                <span className="font-medium">12 days</span>
-              </span>
-              <span className="flex items-center gap-x-1.5">
-                <FaTrophy className="text-yellow-500" />
-                <span className="text-gray-500">Longest Streak</span>
-                <span className="font-medium">34 days</span>
-              </span>
-              <span className="flex items-center gap-x-1.5">
-                <FaCalendarAlt className="text-gray-400" />
-                <span className="text-gray-500">Active Days</span>
-                <span className="font-medium">218 / 365</span>
-              </span>
-            </div>
-          </div>
-
-          {/* Popular datasets */}
-          <div className="border border-gray-200 p-4">
-            <div className="flex justify-between items-center mb-3">
-              <p className="text-[10px] tracking-widest text-gray-500">■ POPULAR DATASETS</p>
-              <button className="text-xs text-blue-600 flex items-center gap-x-1">
-                View All 128
-              </button>
-            </div>
-            <ul className="flex flex-col divide-y divide-gray-100">
-              {POPULAR_DATASETS.map((d) => (
-                <li key={d.name} className="flex items-center gap-x-3 py-3">
-                  <span className="h-9 w-9 flex items-center justify-center bg-black text-white flex-shrink-0">
-                    <FaDatabase />
-                  </span>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-x-2 flex-wrap">
-                      <span className="text-sm font-medium truncate">{d.name}</span>
-                      <StatusBadge status={d.status} />
-                      {d.role && (
-                        <span className="text-[9px] px-1.5 py-0.5 border border-gray-300 text-gray-500">
-                          {d.role}
+              {/* Popular datasets */}
+              <div className="border border-gray-200 bg-white p-4">
+                <div className="flex justify-between items-center mb-3">
+                  <p className="text-[10px] tracking-widest text-gray-500">■ POPULAR DATASETS</p>
+                  <button
+                    onClick={() => setActiveTab('datasets')}
+                    className="text-xs text-blue-600 flex items-center gap-x-1"
+                  >
+                    View All {myDatasets ? myDatasets.total : POPULAR_DATASETS.length}
+                  </button>
+                </div>
+                <ul className="flex flex-col divide-y divide-gray-100">
+                  {POPULAR_DATASETS.map((d) => (
+                    <li key={d.name} className="flex items-center gap-x-3 py-3">
+                      <span className="h-9 w-9 flex items-center justify-center bg-black text-white flex-shrink-0">
+                        <FaDatabase />
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-x-2 flex-wrap">
+                          <span className="text-sm font-medium truncate">{d.name}</span>
+                          <StatusBadge status={d.status} />
+                          {d.role && (
+                            <span className="text-[9px] px-1.5 py-0.5 border border-gray-300 text-gray-500">
+                              {d.role}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs text-gray-500 truncate">{d.description}</p>
+                      </div>
+                      <div className="flex items-center gap-x-4 text-xs text-gray-500 flex-shrink-0">
+                        <span className="flex items-center gap-x-1">
+                          <FaStar className="text-gray-400" />
+                          {d.stars}
                         </span>
-                      )}
-                    </div>
-                    <p className="text-xs text-gray-500 truncate">{d.description}</p>
-                  </div>
-                  <div className="flex items-center gap-x-4 text-xs text-gray-500 flex-shrink-0">
-                    <span className="flex items-center gap-x-1">
-                      <FaStar className="text-gray-400" />
-                      {d.stars}
-                    </span>
-                    <span className="flex items-center gap-x-1">
-                      <FaCodeFork className="text-gray-400" />
-                      {d.forks}
-                    </span>
-                    <span className="hidden sm:inline">{d.size}</span>
-                    <span className="hidden sm:inline">{d.version}</span>
-                    <span>→</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+                        <span className="flex items-center gap-x-1">
+                          <FaCodeFork className="text-gray-400" />
+                          {d.forks}
+                        </span>
+                        <span className="hidden sm:inline">{d.size}</span>
+                        <span className="hidden sm:inline">{d.version}</span>
+                        <span>→</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </>
+          )}
+
+          {/* Datasets tab */}
+          {activeTab === 'datasets' && (
+            <div className="border border-gray-200 bg-white p-4">
+              <div className="flex justify-between items-center mb-4">
+                <p className="text-[10px] tracking-widest text-gray-500">
+                  ■ DATASETS{myDatasets ? ` (${myDatasets.total})` : ''}
+                </p>
+                <Button onClick={() => {}} href="/datasets/new-dataset" style="neutral-outlined">
+                  <FaPlus />
+                  New dataset
+                </Button>
+              </div>
+
+              {isLoadingDatasets && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <Skeleton key={i} className="h-48 w-full" />
+                  ))}
+                </div>
+              )}
+
+              {!isLoadingDatasets && isErrorDatasets && (
+                <EmptyState
+                  title="Could not load datasets"
+                  description="Try refreshing the page."
+                />
+              )}
+
+              {!isLoadingDatasets && !isErrorDatasets && myDatasets?.data.length === 0 && (
+                <EmptyState
+                  icon={<FaDatabase />}
+                  title="No datasets yet"
+                  description="Datasets you create or contribute to will show up here."
+                  action={
+                    <Button onClick={() => {}} href="/datasets/new-dataset">
+                      <FaPlus />
+                      New dataset
+                    </Button>
+                  }
+                />
+              )}
+
+              {!isLoadingDatasets && myDatasets && myDatasets.data.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {myDatasets.data.map((d) => (
+                    <DatasetCard key={d.id} dataset={d} href={`/datasets/${d.id}`} />
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </section>

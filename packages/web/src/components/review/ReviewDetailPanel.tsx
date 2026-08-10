@@ -53,14 +53,22 @@ const ReviewDetailPanel = ({ contribution, onClose }: ReviewDetailPanelProps) =>
   }, [contribution.records, recordSearch]);
 
   const flaggedPendingIds = contribution.records
-    .filter((r) => r.status === 'pending' && (r.validationErrors.length > 0 || hashCounts[r.recordHash] > 1))
+    .filter(
+      (r) =>
+        r.status === 'pending' && (r.validationErrors.length > 0 || hashCounts[r.recordHash] > 1),
+    )
     .map((r) => r.id);
   const cleanPendingIds = contribution.records
-    .filter((r) => r.status === 'pending' && r.validationErrors.length === 0 && hashCounts[r.recordHash] === 1)
+    .filter(
+      (r) =>
+        r.status === 'pending' && r.validationErrors.length === 0 && hashCounts[r.recordHash] === 1,
+    )
     .map((r) => r.id);
 
   const toggleRecordSelect = (id: string) => {
-    setSelectedRecordIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+    setSelectedRecordIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+    );
   };
 
   const bulkDecideRecords = async (status: 'approved' | 'rejected') => {
@@ -91,11 +99,13 @@ const ReviewDetailPanel = ({ contribution, onClose }: ReviewDetailPanelProps) =>
         <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4">
           <div className="flex items-center gap-3 min-w-0">
             <div
-              className="h-9 w-9 flex-shrink-0 overflow-hidden rounded-full border border-neutral-200 bg-neutral-50 [&>svg]:h-full [&>svg]:w-full"
+              className="h-9 w-9 flex-shrink-0 overflow-hidden border border-neutral-200 bg-neutral-50 [&>svg]:h-full [&>svg]:w-full"
               dangerouslySetInnerHTML={{ __html: avatarSvg(contribution.contributor.username) }}
             />
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-neutral-900">{contribution.dataset.title}</p>
+              <p className="truncate text-sm font-medium text-neutral-900">
+                {contribution.dataset.title}
+              </p>
               <p className="truncate text-xs text-neutral-400">
                 {contribution.contributor.username} · {contribution.id}
               </p>
@@ -107,18 +117,19 @@ const ReviewDetailPanel = ({ contribution, onClose }: ReviewDetailPanelProps) =>
         </div>
 
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
-          <Panel
-            title="SUBMISSION SUMMARY"
-            action={<StatusBadge status={contribution.status} />}
-          >
+          <Panel title="SUBMISSION SUMMARY" action={<StatusBadge status={contribution.status} />}>
             <div className="grid grid-cols-2 gap-y-3 text-xs">
               <div>
                 <p className="text-neutral-400">Records</p>
-                <p className="font-jetbrains text-sm text-neutral-800">{contribution.totalRecords}</p>
+                <p className="font-jetbrains text-sm text-neutral-800">
+                  {contribution.totalRecords}
+                </p>
               </div>
               <div>
                 <p className="text-neutral-400">Quality score</p>
-                <p className="font-jetbrains text-sm text-neutral-800">{contribution.qualityScore}/100</p>
+                <p className="font-jetbrains text-sm text-neutral-800">
+                  {contribution.qualityScore}/100
+                </p>
               </div>
               <div>
                 <p className="text-neutral-400">Severity</p>
@@ -130,19 +141,25 @@ const ReviewDetailPanel = ({ contribution, onClose }: ReviewDetailPanelProps) =>
               </div>
               <div>
                 <p className="text-neutral-400">Submitted</p>
-                <p className="font-jetbrains text-neutral-800">{formatDateTime(contribution.submittedAt)}</p>
+                <p className="font-jetbrains text-neutral-800">
+                  {formatDateTime(contribution.submittedAt)}
+                </p>
               </div>
               {contribution.reviewedAt && (
                 <div>
                   <p className="text-neutral-400">Reviewed</p>
-                  <p className="font-jetbrains text-neutral-800">{formatDateTime(contribution.reviewedAt)}</p>
+                  <p className="font-jetbrains text-neutral-800">
+                    {formatDateTime(contribution.reviewedAt)}
+                  </p>
                 </div>
               )}
             </div>
             {contribution.reviewComment && (
               <p className="mt-3 border-t border-neutral-100 pt-3 text-xs text-neutral-600">
                 “{contribution.reviewComment}”
-                {contribution.reviewer && <span className="text-neutral-400"> — {contribution.reviewer.username}</span>}
+                {contribution.reviewer && (
+                  <span className="text-neutral-400"> — {contribution.reviewer.username}</span>
+                )}
               </p>
             )}
           </Panel>
@@ -217,7 +234,11 @@ const ReviewDetailPanel = ({ contribution, onClose }: ReviewDetailPanelProps) =>
                   onToggleSelect={() => toggleRecordSelect(record.id)}
                   isDuplicate={hashCounts[record.recordHash] > 1}
                   onDecide={(status) =>
-                    decideRecord.mutate({ contributionId: contribution.id, recordId: record.id, status })
+                    decideRecord.mutate({
+                      contributionId: contribution.id,
+                      recordId: record.id,
+                      status,
+                    })
                   }
                   disabled={isResolved}
                 />
@@ -229,8 +250,8 @@ const ReviewDetailPanel = ({ contribution, onClose }: ReviewDetailPanelProps) =>
         <div className="border-t border-neutral-200 px-5 py-4 space-y-3">
           {isResolved ? (
             <p className="text-xs text-neutral-500">
-              This contribution was already <strong>{contribution.status.toLowerCase()}</strong>. Reopen
-              it from the backend once a correction workflow exists.
+              This contribution was already <strong>{contribution.status.toLowerCase()}</strong>.
+              Reopen it from the backend once a correction workflow exists.
             </p>
           ) : (
             <>
@@ -243,7 +264,13 @@ const ReviewDetailPanel = ({ contribution, onClose }: ReviewDetailPanelProps) =>
               />
               <div className="flex items-center gap-2">
                 <Button
-                  onClick={() => decideContribution.mutate({ id: contribution.id, decision: 'approved', comment })}
+                  onClick={() =>
+                    decideContribution.mutate({
+                      id: contribution.id,
+                      decision: 'approved',
+                      comment,
+                    })
+                  }
                   style="primary"
                   className="flex-1"
                 >
@@ -252,7 +279,11 @@ const ReviewDetailPanel = ({ contribution, onClose }: ReviewDetailPanelProps) =>
                 </Button>
                 <Button
                   onClick={() =>
-                    decideContribution.mutate({ id: contribution.id, decision: 'changes_requested', comment })
+                    decideContribution.mutate({
+                      id: contribution.id,
+                      decision: 'changes_requested',
+                      comment,
+                    })
                   }
                   style="secondary-outlined"
                   className="flex-1"
@@ -260,7 +291,13 @@ const ReviewDetailPanel = ({ contribution, onClose }: ReviewDetailPanelProps) =>
                   Request changes
                 </Button>
                 <Button
-                  onClick={() => decideContribution.mutate({ id: contribution.id, decision: 'rejected', comment })}
+                  onClick={() =>
+                    decideContribution.mutate({
+                      id: contribution.id,
+                      decision: 'rejected',
+                      comment,
+                    })
+                  }
                   style="secondary-outlined"
                   className="flex-1"
                 >

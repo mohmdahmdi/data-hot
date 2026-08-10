@@ -64,9 +64,7 @@ export function SingleSelect({
 
   return (
     <div ref={containerRef} className={clsx('transition-all ease-in-out duration-300', className)}>
-      {label && (
-        <label className={clsx('block text-sm font-medium text-neutral-300 mb-1')}>{label}</label>
-      )}
+      {label && <label className="mb-1 block text-xs font-medium text-gray-600">{label}</label>}
 
       <div className="relative">
         <button
@@ -74,18 +72,18 @@ export function SingleSelect({
           onClick={() => !disabled && setIsOpen(!isOpen)}
           disabled={disabled}
           className={clsx(
-            'w-full flex items-center justify-between gap-2 px-3 py-1 rounded border',
-            'bg-neutral-900/50 text-right hover:bg-neutral-800/50',
+            'w-full flex items-center justify-between gap-2 px-3 py-2 border text-left transition-colors',
+            'bg-white hover:bg-gray-50',
             'focus:outline-none',
-            disabled && 'bg-neutral-100 cursor-not-allowed text-neutral-400',
-            error ? 'border-red-500' : 'border-neutral-600',
-            isOpen && 'border-primary-500/50',
+            disabled && 'bg-gray-100 cursor-not-allowed text-gray-400',
+            error ? 'border-red-400' : 'border-gray-300',
+            isOpen && 'border-black',
           )}
         >
           <span
             className={clsx(
               'flex-1 overflow-hidden text-ellipsis',
-              !selectedOption && 'text-neutral-400',
+              !selectedOption && 'text-gray-400',
             )}
           >
             {selectedOption ? (
@@ -99,32 +97,29 @@ export function SingleSelect({
           </span>
           <FaChevronDown
             className={clsx(
-              'w-4 h-4 transition-transform text-neutral-300',
+              'w-3.5 h-3.5 transition-transform text-gray-400',
               isOpen && 'rotate-180',
             )}
           />
         </button>
 
         {isOpen && !disabled && (
-          <div className="absolute z-50 min-w-full mt-1 bg-neutral-800 border border-neutral-400 rounded shadow-lg overflow-hidden">
+          <div className="absolute z-50 min-w-full mt-1 border border-gray-300 bg-white shadow-lg overflow-hidden">
             {options.length > 2 && search && (
-              <div className="p-2 border-b border-neutral-400">
+              <div className="border-b border-gray-200 p-2">
                 <input
                   type="text"
-                  placeholder="جستجو..."
+                  placeholder="Search..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-3 py-1.5 text-sm border border-neutral-500 rounded-md focus:outline-none"
-                  dir="rtl"
+                  className="w-full border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:border-black"
                 />
               </div>
             )}
 
             <div className="max-h-60 overflow-y-auto">
               {filteredOptions.length === 0 ? (
-                <div className="px-3 py-2 text-sm text-neutral-100 text-center">
-                  نتیجه‌ای یافت نشد
-                </div>
+                <div className="px-3 py-2 text-center text-sm text-gray-400">No results found</div>
               ) : (
                 filteredOptions.map((option) => (
                   <button
@@ -132,19 +127,17 @@ export function SingleSelect({
                     onClick={() => handleSelect(option)}
                     disabled={option.disabled}
                     className={clsx(
-                      'min-w-full flex items-center justify-between text-sm px-3 py-2 text-right transition-colors whitespace-nowrap',
-                      'hover:bg-neutral-500',
-                      option.disabled && 'opacity-50 cursor-not-allowed bg-neutral-400',
-                      value === option.value && 'bg-neutral-700 text-primary-700',
+                      'min-w-full flex items-center justify-between text-sm px-3 py-2 text-left transition-colors whitespace-nowrap',
+                      'hover:bg-gray-50',
+                      option.disabled && 'opacity-50 cursor-not-allowed bg-gray-50',
+                      value === option.value && 'bg-black text-white hover:bg-black',
                     )}
                   >
-                    <div className="flex items-center gap-5">
+                    <div className="flex items-center gap-3">
                       {option.icon}
                       <span>{option.label}</span>
                     </div>
-                    {value === option.value && (
-                      <FaCheck className="w-4 h-4 text-primary-500 ml-2" />
-                    )}
+                    {value === option.value && <FaCheck className="ml-2 w-3.5 h-3.5" />}
                   </button>
                 ))
               )}

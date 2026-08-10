@@ -383,7 +383,10 @@ const Page = () => {
           { label: 'Active Forks', value: String(activeForks), icon: <FaCodeFork /> },
           { label: 'Contributors', value: String(contributors), icon: <FaUsers /> },
         ].map((s) => (
-          <div key={s.label} className="border border-gray-200 p-4 flex items-center gap-x-3">
+          <div
+            key={s.label}
+            className="border border-gray-200 bg-white p-4 flex items-center gap-x-3"
+          >
             <span className="h-9 w-9 flex items-center justify-center bg-black text-white flex-shrink-0">
               {s.icon}
             </span>
@@ -418,7 +421,7 @@ const Page = () => {
           Fork point
         </span>
         <span className="flex items-center gap-x-1.5">
-          <span className="h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
+          <span className="h-2 w-2 rounded-full bg-black animate-pulse" />
           Current version
         </span>
       </div>
@@ -506,7 +509,7 @@ const Page = () => {
                     }}
                   >
                     {node.current && (
-                      <span className="absolute inset-0 -m-2 rounded-full bg-blue-600/20 animate-ping" />
+                      <span className="absolute inset-0 -m-2 rounded-full bg-black/20 animate-ping" />
                     )}
                     <NodeIcon node={node} />
                   </div>
@@ -514,7 +517,7 @@ const Page = () => {
                   {/* card */}
                   <div
                     className={`absolute transition-opacity border p-3 ${
-                      node.current ? 'border-blue-600 bg-blue-50/40' : 'border-gray-200 bg-white'
+                      node.current ? 'border-black bg-gray-50' : 'border-gray-200 bg-white'
                     }`}
                     style={{
                       left: cardLeft,
@@ -528,11 +531,11 @@ const Page = () => {
                         {node.version}
                       </span>
                       {node.current && (
-                        <span className="text-[9px] text-blue-600 font-medium">YOU ARE HERE</span>
+                        <span className="text-[9px] text-black font-medium">YOU ARE HERE</span>
                       )}
                       {node.active && !node.current && (
                         <span className="text-[9px] text-gray-400 flex items-center gap-x-1">
-                          <FaCircle className="text-green-500 text-[5px]" />
+                          <FaCircle className="text-black text-[5px]" />
                           active
                         </span>
                       )}
@@ -560,7 +563,7 @@ const Page = () => {
                     {node.meta && (
                       <p
                         className={`text-[10px] mt-1.5 ${
-                          node.metaTone === 'green' ? 'text-green-600' : 'text-gray-400'
+                          node.metaTone === 'green' ? 'text-gray-800 font-medium' : 'text-gray-400'
                         }`}
                       >
                         {node.meta}
@@ -571,7 +574,7 @@ const Page = () => {
                       <div className="mt-2 flex items-center gap-x-1 text-[10px] text-gray-500 border-t border-gray-100 pt-2">
                         <FaCodeMerge className="text-gray-400" />
                         Merged from{' '}
-                        <span className="text-blue-600 truncate">{node.mergedFrom}</span>
+                        <span className="text-black font-medium truncate">{node.mergedFrom}</span>
                       </div>
                     )}
 
@@ -582,7 +585,9 @@ const Page = () => {
                       >
                         <FaCodeFork className="text-gray-400" />
                         Forked →{' '}
-                        <span className="text-blue-600 truncate">{node.forkBadge.name}</span>
+                        <span className="text-black font-medium truncate">
+                          {node.forkBadge.name}
+                        </span>
                       </button>
                     )}
                   </div>

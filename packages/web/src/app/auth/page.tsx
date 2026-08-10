@@ -90,7 +90,11 @@ export default function AuthPage() {
             });
 
       queryClient.setQueryData(['auth', 'profile'], user);
-      successMessage(mode === 'login' ? `Welcome back, ${user.username}` : `Account created — welcome, ${user.username}`);
+      successMessage(
+        mode === 'login'
+          ? `Welcome back, ${user.username}`
+          : `Account created — welcome, ${user.username}`,
+      );
       router.push('/datasets');
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
@@ -115,7 +119,7 @@ export default function AuthPage() {
       {/* Ambient glow blobs */}
       <div className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-neutral-500/20 blur-[120px]" />
       <div className="pointer-events-none absolute -bottom-40 -right-20 h-112 w-md rounded-full bg-gray-500/15 blur-[130px]" />
-      <div className="pointer-events-none absolute top-1/3 right-1/4 h-72 w-72 rounded-full bg-orange-500/10 blur-[110px]" />
+      <div className="pointer-events-none absolute top-1/3 right-1/4 h-72 w-72 rounded-full bg-gray-400/15 blur-[110px]" />
 
       {/* Grid texture */}
       <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.05]">
@@ -144,12 +148,6 @@ export default function AuthPage() {
               transition={{ duration: 4, delay: p.delay, repeat: Infinity, ease: 'easeInOut' }}
             />
           ))}
-          <defs>
-            <linearGradient id="line-gradient" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#2ef49b" stopOpacity="0.6" />
-              <stop offset="100%" stopColor="#2ef49b" stopOpacity="0" />
-            </linearGradient>
-          </defs>
         </svg>
       )}
       {PARTICLES.map((p, i) => (
@@ -157,11 +155,7 @@ export default function AuthPage() {
           key={`dot-${i}`}
           className="pointer-events-none absolute rounded-full bg-black/70"
           style={{ left: p.x, top: p.y, width: p.size * 2, height: p.size * 2 }}
-          animate={
-            reduceMotion
-              ? undefined
-              : { y: [0, -10, 0], opacity: [0.4, 0.9, 0.4] }
-          }
+          animate={reduceMotion ? undefined : { y: [0, -10, 0], opacity: [0.4, 0.9, 0.4] }}
           transition={{ duration: 3 + p.delay, repeat: Infinity, ease: 'easeInOut' }}
         />
       ))}

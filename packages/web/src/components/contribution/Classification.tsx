@@ -9,16 +9,16 @@ interface Props {
 }
 
 const selectClass =
-  'w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-black';
+  'w-full border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-black';
 
 const Classification = ({ values, industries, onChange }: Props) => {
   return (
-    <section className="rounded-lg border border-gray-200 bg-white p-6">
-      <h2 className="mb-5 text-lg font-semibold">Classification</h2>
+    <section className="border border-gray-300 bg-white p-6">
+      <h2 className="mb-5 text-lg font-semibold text-gray-900">Classification</h2>
 
       <div className="grid grid-cols-2 gap-5">
         <div>
-          <label className="mb-2 block text-sm font-medium">Industry</label>
+          <label className="mb-2 block text-sm font-medium text-gray-700">Industry</label>
 
           <select
             className={selectClass}
@@ -34,7 +34,7 @@ const Classification = ({ values, industries, onChange }: Props) => {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium">Category</label>
+          <label className="mb-2 block text-sm font-medium text-gray-700">Category</label>
 
           <select
             className={selectClass}
@@ -51,7 +51,7 @@ const Classification = ({ values, industries, onChange }: Props) => {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium">Visibility</label>
+          <label className="mb-2 block text-sm font-medium text-gray-700">Visibility</label>
 
           <select
             className={selectClass}
@@ -65,7 +65,7 @@ const Classification = ({ values, industries, onChange }: Props) => {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium">License</label>
+          <label className="mb-2 block text-sm font-medium text-gray-700">License</label>
 
           <select
             className={selectClass}
@@ -80,7 +80,7 @@ const Classification = ({ values, industries, onChange }: Props) => {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-medium">Version</label>
+          <label className="mb-2 block text-sm font-medium text-gray-700">Version</label>
 
           <input
             className={selectClass}
