@@ -22,6 +22,7 @@ import { ContributionStatus } from 'src/shared/enums/contribution/contribution.e
 import { ReviewDecision, ReviewSeverity } from 'src/shared/enums/contribution/review.enum';
 import { ReviewEntity } from './entities/review.entity';
 import { CreateReviewDto } from './dto/create-review.dto';
+import { ActivityService } from '../activities/activity.service';
 import type { CurrentUserType } from 'src/shared/decorators/current-user.decorator';
 
 type RecordStatus = 'pending' | 'approved' | 'rejected';
@@ -45,6 +46,7 @@ export class ContributionService {
     private contributionRecordRepository: Repository<ContributionRecord>,
     @InjectRepository(ReviewEntity)
     private reviewRepository: Repository<ReviewEntity>,
+    private activityService: ActivityService,
   ) {}
 
   async getPendingReviewsByReviewerId(userId: string) {
@@ -419,6 +421,18 @@ export class ContributionService {
         .set({ status: recordStatus, reviewedAt: new Date() })
         .where('contributionId = :id AND status = :pending', { id, pending: 'pending' })
         .execute();
+    }
+
+    const reviewer = { id: currentUser.userId } as User;
+    if (dto.decision === ReviewDecision.APPROVED) {
+      await this.activityService.logContributionApproved(contribution.dataset.id, id, reviewer);
+    } else if (dto.decision === ReviewDecision.REJECTED) {
+      await this.activityService.logContributionRejected(
+        contribution.dataset.id,
+        id,
+        dto.comment,
+        reviewer,
+      );
     }
 
     return this.findContributionById(id, currentUser);

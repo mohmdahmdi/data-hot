@@ -13,11 +13,13 @@ import { CategoryController } from './categories.controller';
 import { StatusController } from './status.controller';
 import { StorageModule } from '../storage/storage.module';
 import { ParquetService } from './parquet.service';
+import { ActivityModule } from '../activities/activity.module';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([Dataset, Version, Category, ColumnEntity, User]),
     StorageModule,
+    ActivityModule,
   ],
   controllers: [
     DatasetController,

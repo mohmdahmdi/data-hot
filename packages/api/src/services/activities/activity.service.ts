@@ -91,12 +91,12 @@ export class ActivityService {
     return data;
   }
 
-  async logSecurityActivity(datasetId: string, message: string, user?: User) {
+  async logSecurityActivity(message: string, options?: { datasetId?: string; user?: User }) {
     return this.create({
       type: ActivityType.SECURITY,
       title: [{ text: message }],
-      datasetId,
-      userId: user?.id,
+      datasetId: options?.datasetId,
+      userId: options?.user?.id,
     });
   }
 
@@ -195,6 +195,44 @@ export class ActivityService {
       title: [{ text: 'Review requested for ' }, { text: datasetId, code: true }],
       datasetId,
       userId: user?.id,
+    });
+  }
+
+  async logContributionApproved(datasetId: string, contributionId: string, user?: User) {
+    return this.create({
+      type: ActivityType.CONTRIBUTION_APPROVED,
+      title: [
+        { text: 'Contribution ' },
+        { text: contributionId, code: true },
+        { text: ' approved' },
+      ],
+      datasetId,
+      userId: user?.id,
+      metadata: { contributionId },
+    });
+  }
+
+  async logContributionRejected(
+    datasetId: string,
+    contributionId: string,
+    reason: string | undefined,
+    user?: User,
+  ) {
+    const title: ActivityTextPart[] = [
+      { text: 'Contribution ' },
+      { text: contributionId, code: true },
+      { text: ' rejected' },
+    ];
+    if (reason) {
+      title.push({ text: `: ${reason}` });
+    }
+
+    return this.create({
+      type: ActivityType.CONTRIBUTION_REJECTED,
+      title,
+      datasetId,
+      userId: user?.id,
+      metadata: { contributionId, reason },
     });
   }
 

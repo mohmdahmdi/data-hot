@@ -10,6 +10,7 @@ import { LoginDto } from './dto/login.dto';
 import { AuthResponseDto } from './dto/response.dto';
 import { UserRole, UserStatus } from 'src/shared/enums/users/users.enum';
 import { UsersService } from '../users/users.service';
+import { ActivityService } from '../activities/activity.service';
 
 type payload = {
   sub: string;
@@ -29,6 +30,7 @@ export class AuthService {
     private userRepository: Repository<User>,
     private usersService: UsersService,
     private jwtService: JwtService,
+    private activityService: ActivityService,
   ) {}
 
   async register(registerDto: RegisterDto): Promise<AuthResponseDto> {
@@ -53,6 +55,7 @@ export class AuthService {
     });
 
     await this.userRepository.save(user);
+    await this.activityService.logUserJoin(user);
 
     return this.generateAuthResponse(user);
   }

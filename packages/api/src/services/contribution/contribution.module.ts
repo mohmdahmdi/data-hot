@@ -10,6 +10,7 @@ import { DatasetsModule } from '../datasets/datasets.module';
 import { ContributionEntity } from './entities/contribution.entity';
 import { ContributionRecord } from './entities/contribution-record.entity';
 import { ReviewEntity } from './entities/review.entity';
+import { ActivityModule } from '../activities/activity.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { ReviewEntity } from './entities/review.entity';
       ReviewEntity,
     ]),
     DatasetsModule,
+    ActivityModule,
   ],
   controllers: [ContributionController, ContributionsController],
   providers: [ContributionService],

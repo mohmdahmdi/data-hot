@@ -5,12 +5,14 @@ import { User } from './entities/user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { FindOptionsWhere, ILike, Repository } from 'typeorm';
 import { UserRole, UserStatus } from 'src/shared/enums/users/users.enum';
+import { ActivityService } from '../activities/activity.service';
 
 @Injectable()
 export class UsersService {
   constructor(
     @InjectRepository(User)
     private userRepository: Repository<User>,
+    private activityService: ActivityService,
   ) {}
 
   findAll() {
@@ -135,10 +137,31 @@ export class UsersService {
       throw new BadRequestException('Admins cannot change their own role or status');
     }
 
+    const roleChanged = updateUserDto.role !== undefined && updateUserDto.role !== user.role;
+    const statusChanged =
+      updateUserDto.status !== undefined && updateUserDto.status !== user.status;
+
     if (updateUserDto.role !== undefined) user.role = updateUserDto.role;
     if (updateUserDto.status !== undefined) user.status = updateUserDto.status;
 
-    return this.userRepository.save(user);
+    const saved = await this.userRepository.save(user);
+
+    if (
+      statusChanged &&
+      (saved.status === UserStatus.SUSPENDED || saved.status === UserStatus.BANNED)
+    ) {
+      await this.activityService.logSecurityActivity(
+        `User ${saved.username} ${saved.status === UserStatus.BANNED ? 'banned' : 'suspended'}`,
+        { user: saved },
+      );
+    } else if (roleChanged) {
+      await this.activityService.logSecurityActivity(
+        `User ${saved.username} role changed to ${saved.role}`,
+        { user: saved },
+      );
+    }
+
+    return saved;
   }
 
   async remove(id: string) {

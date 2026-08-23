@@ -3,11 +3,11 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Activity } from './entities/activity.entity';
 import { ActivityService } from './activity.service';
 import { ActivityController } from './activity.controller';
-import { UsersModule } from 'src/services/users/users.module';
-import { DatasetsModule } from 'src/services/datasets/datasets.module';
+import { User } from 'src/services/users/entities/user.entity';
+import { Dataset } from 'src/services/datasets/entities/dataset.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Activity]), UsersModule, DatasetsModule],
+  imports: [TypeOrmModule.forFeature([Activity, User, Dataset])],
   controllers: [ActivityController],
   providers: [ActivityService],
   exports: [ActivityService],

@@ -7,9 +7,10 @@ import { UsersKpisService } from './users-kpis.service';
 import { DatasetsModule } from '../datasets/datasets.module';
 import { ContributionModule } from '../contribution/contribution.module';
 import { ReputationService } from './reputation.service';
+import { ActivityModule } from '../activities/activity.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([User]), DatasetsModule, ContributionModule],
+  imports: [TypeOrmModule.forFeature([User]), DatasetsModule, ContributionModule, ActivityModule],
   controllers: [UsersController],
   providers: [UsersService, UsersKpisService, ReputationService],
   exports: [UsersService],

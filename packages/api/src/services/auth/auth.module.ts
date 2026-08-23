@@ -10,6 +10,7 @@ import { JwtStrategy } from 'src/shared/strategies/jwt.strategy';
 import { LocalStrategy } from 'src/shared/strategies/local.strategy';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { UsersModule } from '../users/users.module';
+import { ActivityModule } from '../activities/activity.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { UsersModule } from '../users/users.module';
       inject: [ConfigService],
     }),
     UsersModule,
+    ActivityModule,
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtStrategy, LocalStrategy],

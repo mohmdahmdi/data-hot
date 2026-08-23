@@ -21,6 +21,7 @@ import { DatasetLicense, LicenseMetadata } from 'src/shared/enums/datasets/licen
 import { SortBy } from 'src/shared/enums/filters/sorting.enum';
 import { ParquetService } from './parquet.service';
 import { StorageService } from '../storage/storage.service';
+import { ActivityService } from '../activities/activity.service';
 import type { CurrentUserType } from 'src/shared/decorators/current-user.decorator';
 
 @Injectable()
@@ -38,6 +39,7 @@ export class DatasetsService {
     private versionRepository: Repository<Version>,
     private parquetService: ParquetService,
     private storageService: StorageService,
+    private activityService: ActivityService,
   ) {}
   async create(createDatasetDto: CreateDatasetDto, userId: string): Promise<Dataset> {
     const {
@@ -358,9 +360,27 @@ export class DatasetsService {
       dataset.accessibleUserIds = accessibleUsers.map((u) => u.id);
     }
 
+    const previousStatus = dataset.status;
+    const tagsChanged =
+      rest.tags !== undefined && JSON.stringify(rest.tags) !== JSON.stringify(dataset.tags);
+
     Object.assign(dataset, rest);
 
     await this.datasetRepository.save(dataset);
+
+    const actor = { id: currentUser.userId } as User;
+
+    if (tagsChanged && rest.tags && rest.tags.length > 0) {
+      await this.activityService.logTagUpdate(id, rest.tags, actor);
+    }
+
+    if (
+      rest.status === DatasetStatus.UNDER_REVIEW &&
+      previousStatus !== DatasetStatus.UNDER_REVIEW
+    ) {
+      await this.activityService.logReviewRequest(id, actor);
+    }
+
     return this.findOne(id);
   }
 
@@ -563,6 +583,10 @@ export class DatasetsService {
 
     await this.datasetRepository.update(datasetId, { totalRecords: conversion.rowCount });
 
+    await this.activityService.logVersionBump(datasetId, versionNumber, {
+      id: userId,
+    } as User);
+
     return savedVersion;
   }
 
@@ -587,6 +611,7 @@ export class DatasetsService {
   async getDownloadUrl(datasetId: string) {
     const version = await this.getCurrentVersion(datasetId);
     const url = await this.storageService.getPresignedUrl(version.fileUrl);
+    await this.activityService.logExportCompleted(datasetId, 'Parquet');
     return { url, versionNumber: version.versionNumber };
   }
 
