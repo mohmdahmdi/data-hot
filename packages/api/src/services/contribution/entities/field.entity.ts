@@ -17,6 +17,12 @@ export class Field {
   @Column('boolean', { default: false })
   nullable?: boolean;
 
+  @Column({ type: 'text', array: true, nullable: true })
+  options?: string[];
+
+  @Column({ nullable: true })
+  helpText?: string;
+
   // relations
   @ManyToOne(() => ColumnEntity, (column) => column.fields)
   column: ColumnEntity;

@@ -1,4 +1,6 @@
 import {
+  ArrayMinSize,
+  IsArray,
   IsBoolean,
   IsEnum,
   IsOptional,
@@ -25,4 +27,15 @@ export class CreateFieldDto {
   @IsBoolean()
   @IsOptional()
   nullable?: boolean;
+
+  @IsArray()
+  @IsString({ each: true })
+  @ArrayMinSize(2, { message: 'Provide at least 2 options' })
+  @IsOptional()
+  options?: string[];
+
+  @IsString()
+  @IsOptional()
+  @MaxLength(280)
+  helpText?: string;
 }

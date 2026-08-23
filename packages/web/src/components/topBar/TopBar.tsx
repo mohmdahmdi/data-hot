@@ -9,7 +9,7 @@ import SearchSection from './SearchSection';
 import { usePathname } from 'next/navigation';
 import clsx from 'clsx';
 import { useBreadcrumbContext } from './BreadcrumbContext';
-import { isKnownSegment, labelForSegment } from './breadcrumbLabels';
+import { isKnownSegment, isUuidLike, labelForSegment } from './breadcrumbLabels';
 
 const HOME_CRUMB = { title: 'DataHot', href: '/dashboard' };
 
@@ -25,6 +25,7 @@ const TopBar = () => {
     const trail = segments.map((segment, index) => {
       const isLast = index === segments.length - 1;
       const known = isKnownSegment(segment);
+      const looksLikeId = isUuidLike(segment);
 
       let title = labelForSegment(segment);
       let mono = false;
@@ -34,6 +35,11 @@ const TopBar = () => {
         // prefer the real entity name a page has set via useBreadcrumb, falling back to the raw param.
         title = override?.label ?? segment;
         mono = override?.mono ?? true;
+      } else if (!known && looksLikeId) {
+        // A raw id in a middle segment (e.g. /datasets/{id}/forms) has no page-level override
+        // available — show it verbatim in mono rather than mangling it through the label fallback.
+        title = segment;
+        mono = true;
       }
 
       return {

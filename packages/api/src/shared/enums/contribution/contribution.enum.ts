@@ -5,7 +5,7 @@ export enum InputType {
   VOLUME = 'volume',
   TEXT_AREA = 'text_area',
   IMAGE = 'image',
-  SWITCH = 'switcj',
+  SWITCH = 'switch',
 }
 
 export enum ContributionStatus {

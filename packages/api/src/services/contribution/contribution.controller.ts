@@ -1,6 +1,8 @@
-import { Controller, Get, Param, Delete, Post, Body, UseGuards } from '@nestjs/common';
+import { Controller, Get, Param, Delete, Post, Patch, Body, UseGuards } from '@nestjs/common';
 import { ContributionService } from './contribution.service';
 import { CreateFormDto } from './dto/createForm.dto';
+import { UpdateFormDto } from './dto/updateForm.dto';
+import { SubmitFormDto } from './dto/submitForm.dto';
 import { CurrentUser } from 'src/shared/decorators/current-user.decorator';
 import type { CurrentUserType } from 'src/shared/decorators/current-user.decorator';
 import { JwtAuthGuard } from 'src/shared/guards/jwt-auth.guard';
@@ -14,7 +16,7 @@ export class ContributionController {
   @Post()
   @UseGuards(JwtAuthGuard)
   create(@Body() createFormDto: CreateFormDto, @CurrentUser() currentUser: CurrentUserType) {
-    return this.contributionService.createForm(createFormDto, currentUser.userId);
+    return this.contributionService.createForm(createFormDto, currentUser);
   }
 
   @Get()
@@ -24,18 +26,51 @@ export class ContributionController {
     return this.contributionService.findFormsByUserId(currentUser.userId);
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.contributionService.findOne(id);
+  @Get('dataset/:datasetId')
+  @UseGuards(JwtAuthGuard)
+  findByDataset(
+    @Param('datasetId') datasetId: string,
+    @CurrentUser() currentUser: CurrentUserType,
+  ) {
+    return this.contributionService.findFormsByDatasetId(datasetId, currentUser);
   }
 
-  // @Patch(':id')
-  // update(@Param('id') id: string, @Body() updateContributionDto: UpdateContributionDto) {
-  //   return this.contributionService.update(+id, updateContributionDto);
-  // }
+  /** Unauthenticated — this is the link shared to communities. */
+  @Get('public/:id')
+  findPublic(@Param('id') id: string) {
+    return this.contributionService.findPublicForm(id);
+  }
+
+  /** Submitting requires an account so every record stays attributed to a contributor. */
+  @Post('public/:id/submit')
+  @UseGuards(JwtAuthGuard)
+  submitPublic(
+    @Param('id') id: string,
+    @Body() dto: SubmitFormDto,
+    @CurrentUser() currentUser: CurrentUserType,
+  ) {
+    return this.contributionService.submitPublicForm(id, dto, currentUser);
+  }
+
+  @Get(':id')
+  @UseGuards(JwtAuthGuard)
+  findOne(@Param('id') id: string, @CurrentUser() currentUser: CurrentUserType) {
+    return this.contributionService.findOne(id, currentUser);
+  }
+
+  @Patch(':id')
+  @UseGuards(JwtAuthGuard)
+  update(
+    @Param('id') id: string,
+    @Body() dto: UpdateFormDto,
+    @CurrentUser() currentUser: CurrentUserType,
+  ) {
+    return this.contributionService.updateForm(id, dto, currentUser);
+  }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.contributionService.remove(id);
+  @UseGuards(JwtAuthGuard)
+  remove(@Param('id') id: string, @CurrentUser() currentUser: CurrentUserType) {
+    return this.contributionService.remove(id, currentUser);
   }
 }

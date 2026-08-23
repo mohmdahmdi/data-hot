@@ -13,6 +13,7 @@ import { User } from 'src/services/users/entities/user.entity';
 import { ContributionStatus } from 'src/shared/enums/contribution/contribution.enum';
 import { ContributionRecord } from './contribution-record.entity';
 import { Version } from 'src/services/datasets/entities/version.entity';
+import { Form } from './form.entity';
 
 @Entity('contributions')
 export class ContributionEntity {
@@ -48,6 +49,16 @@ export class ContributionEntity {
 
   @Column({ name: 'version_id', nullable: true })
   versionId: string;
+
+  @ManyToOne(() => Form, { onDelete: 'SET NULL', nullable: true })
+  @JoinColumn({ name: 'form_id' })
+  form: Form;
+
+  @Column({ name: 'form_id', nullable: true })
+  formId: string;
+
+  @Column({ name: 'source_channel', nullable: true })
+  sourceChannel: string;
 
   @Column({ type: 'int', default: 0 })
   totalRecords: number;

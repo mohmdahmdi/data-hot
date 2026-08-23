@@ -236,6 +236,24 @@ export class ActivityService {
     });
   }
 
+  async logDataIngested(datasetId: string, recordCount: number, source?: string, user?: User) {
+    const title: ActivityTextPart[] = [
+      { text: `${recordCount} record${recordCount === 1 ? '' : 's'} submitted to ` },
+      { text: datasetId, code: true },
+    ];
+    if (source) {
+      title.push({ text: ` via ${source}` });
+    }
+
+    return this.create({
+      type: ActivityType.DATA_INGESTED,
+      title,
+      datasetId,
+      userId: user?.id,
+      metadata: { recordCount, source },
+    });
+  }
+
   async logUserJoin(user: User, workspace?: string) {
     const title: ActivityTextPart[] = [{ text: 'User ' }, { text: user.email, code: true }];
     if (workspace) {

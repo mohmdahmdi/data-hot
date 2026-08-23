@@ -6,6 +6,7 @@ import SideBarItem from './SideBarItem';
 import {
   FaCodeBranch,
   FaDatabase,
+  FaSatelliteDish,
   FaTable,
   FaTags,
   FaUser,
@@ -95,6 +96,13 @@ const SideBar = () => {
         active={path.startsWith('/lineage')}
         title="Lineage"
         href={'/lineage'}
+      />
+      <SideBarItem
+        open={open}
+        icon={FaSatelliteDish}
+        active={path.startsWith('/gateway')}
+        title="Data Gateway"
+        href={'/gateway'}
       />
 
       {user?.role === 'admin' && (

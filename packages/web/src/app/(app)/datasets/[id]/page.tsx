@@ -5,7 +5,7 @@ import { useParams } from 'next/navigation';
 import { PageTitle } from '@/components/PageTitle';
 import { StatusBadge, mapDatasetStatus } from '@/components/contributionTable/statusBadge';
 import Button from '@/components/Button';
-import { FaCloudUploadAlt, FaDownload, FaFileAlt } from 'react-icons/fa';
+import { FaClipboardList, FaCloudUploadAlt, FaDownload, FaFileAlt } from 'react-icons/fa';
 import TabNavigator from '@/components/datasetProfile/TabNavigator';
 import RecordsTable from '@/components/datasetProfile/RecordsTable';
 import KeyValue from '@/components/kpi/KeyValue';
@@ -153,6 +153,16 @@ const Page = () => {
           subtitle={PageTitleSub}
         />
         <div className="flex gap-x-2 items-center">
+          {isOwner && (
+            <Button
+              onClick={() => {}}
+              href={`/datasets/${dataset.id}/forms`}
+              style="neutral-outlined"
+            >
+              <FaClipboardList />
+              Forms
+            </Button>
+          )}
           <Button
             onClick={() => void handleDownload()}
             style="neutral-outlined"

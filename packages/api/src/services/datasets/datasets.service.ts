@@ -454,7 +454,9 @@ export class DatasetsService {
   }
 
   async getAllRootCategories() {
-    return this.categoryRepository.find({ where: { parentId: IsNull() } });
+    // `parentId` is a virtual @RelationId — not queryable in a `where` clause.
+    // Filter on the relation itself instead.
+    return this.categoryRepository.find({ where: { parent: IsNull() } });
   }
 
   async findAllCategories() {

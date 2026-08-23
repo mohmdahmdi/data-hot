@@ -19,6 +19,11 @@ export class ContributionsController {
     return this.contributionService.findContributions(currentUser, filters);
   }
 
+  @Get('gateway/overview')
+  gatewayOverview(@CurrentUser() currentUser: CurrentUserType) {
+    return this.contributionService.getIncomingDataOverview(currentUser);
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string, @CurrentUser() currentUser: CurrentUserType) {
     return this.contributionService.findContributionById(id, currentUser);
