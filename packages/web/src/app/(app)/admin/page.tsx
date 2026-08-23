@@ -41,7 +41,7 @@ const Page = () => {
           title="Datasets"
           subtitle="across all statuses"
           icon={
-            <span className="border border-neutral-100 bg-gray-50 w-7 h-7 flex justify-center items-center text-gray-500">
+            <span className="border border-border bg-surface-secondary w-7 h-7 flex justify-center items-center text-foreground-muted">
               <FaDatabase />
             </span>
           }
@@ -60,7 +60,7 @@ const Page = () => {
           title="Contributions"
           subtitle="submitted records"
           icon={
-            <span className="border border-neutral-100 bg-gray-50 w-7 h-7 flex justify-center items-center text-gray-500">
+            <span className="border border-border bg-surface-secondary w-7 h-7 flex justify-center items-center text-foreground-muted">
               <GoGitMerge />
             </span>
           }
@@ -77,20 +77,20 @@ const Page = () => {
         />
       </section>
 
-      <section className="mt-6 bg-white border border-neutral-200">
-        <div className="flex items-center justify-between p-3 border-b border-neutral-100 bg-gray-100 h-14">
-          <p className="flex text-black items-center gap-x-2">
+      <section className="mt-6 bg-surface border border-border">
+        <div className="flex items-center justify-between p-3 border-b border-border bg-surface-secondary h-14">
+          <p className="flex text-foreground items-center gap-x-2">
             <span className="w-2 h-2 bg-black"></span>
             <span>RECENT ACTIVITY</span>
           </p>
         </div>
-        <div className="divide-y divide-neutral-100">
+        <div className="divide-y divide-border">
           {(overview?.recentActivity ?? []).map((activity) => (
             <div key={activity.id} className="flex items-center px-5 py-3 gap-x-2">
               <p className="text-sm leading-tight">
                 {activity.title.map((part, i) =>
                   part.code ? (
-                    <span key={i} className="font-jetbrains text-neutral-500">
+                    <span key={i} className="font-jetbrains text-foreground-muted">
                       {part.text}
                     </span>
                   ) : (
@@ -98,13 +98,13 @@ const Page = () => {
                   ),
                 )}
               </p>
-              <span className="ml-auto font-jetbrains text-neutral-300 text-xs">
+              <span className="ml-auto font-jetbrains text-foreground-muted text-xs">
                 {new Date(activity.createdAt).toLocaleString()}
               </span>
             </div>
           ))}
           {!isLoadingOverview && (overview?.recentActivity.length ?? 0) === 0 && (
-            <p className="p-6 text-sm text-neutral-400">No recent activity.</p>
+            <p className="p-6 text-sm text-foreground-muted">No recent activity.</p>
           )}
         </div>
       </section>

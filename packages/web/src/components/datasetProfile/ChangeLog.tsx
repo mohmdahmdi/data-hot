@@ -34,7 +34,7 @@ const ChangelogTab = ({ versions }: Props) => {
 
   if (versions.length === 0) {
     return (
-      <p className="text-sm text-gray-500 py-8 text-center">
+      <p className="text-sm text-foreground-muted py-8 text-center">
         No versions yet — upload a file from the Contribute panel above to create the first one.
       </p>
     );
@@ -43,16 +43,16 @@ const ChangelogTab = ({ versions }: Props) => {
   return (
     <div className="flex flex-col gap-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <p className="text-xs text-neutral-400">
+        <p className="text-xs text-foreground-muted">
           {filtered.length} of {versions.length} versions
         </p>
         <div className="relative w-full sm:w-56">
-          <FaSearch className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-neutral-400" />
+          <FaSearch className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-foreground-muted" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search changelog..."
-            className="w-full border border-neutral-300 pl-7 pr-2 py-1.5 text-xs placeholder:text-neutral-400 focus:outline-none focus:border-black transition-colors"
+            className="w-full border border-border pl-7 pr-2 py-1.5 text-xs placeholder:text-foreground-muted focus:outline-none focus:border-black transition-colors"
           />
         </div>
       </div>
@@ -80,11 +80,11 @@ const ChangelogTab = ({ versions }: Props) => {
                   <Diamond filled={v.isCurrent} pulse={v.isCurrent} />
                 </span>
 
-                <div className="border border-neutral-200 hover:border-black transition-colors">
+                <div className="border border-border hover:border-black transition-colors">
                   <div className="w-full p-4 flex items-start justify-between gap-x-4 text-left">
                     <div className="flex items-start gap-x-3 min-w-0">
                       <div
-                        className="h-6 w-6 bg-gray-100 border border-neutral-200 flex-shrink-0 overflow-hidden mt-0.5 [&>svg]:h-full [&>svg]:w-full"
+                        className="h-6 w-6 bg-surface-secondary border border-border flex-shrink-0 overflow-hidden mt-0.5 [&>svg]:h-full [&>svg]:w-full"
                         dangerouslySetInnerHTML={{
                           __html: avatarSvg(v.creator?.username || 'unknown'),
                         }}
@@ -98,13 +98,13 @@ const ChangelogTab = ({ versions }: Props) => {
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-gray-500 mt-1 max-w-2xl">
+                        <p className="text-xs text-foreground-muted mt-1 max-w-2xl">
                           {v.changelog || 'No changelog notes provided.'}
                         </p>
-                        <div className="flex items-center gap-x-2 mt-2 text-[10px] text-gray-400 flex-wrap">
+                        <div className="flex items-center gap-x-2 mt-2 text-[10px] text-foreground-muted flex-wrap">
                           <span>{v.creator?.username || 'unknown'}</span>
                           <span>·</span>
-                          <span className="text-gray-600">
+                          <span className="text-foreground-muted">
                             {v.totalRecords.toLocaleString()} rows
                           </span>
                           <span>·</span>
@@ -112,7 +112,7 @@ const ChangelogTab = ({ versions }: Props) => {
                         </div>
                       </div>
                     </div>
-                    <span className="text-[10px] text-gray-400 whitespace-nowrap font-mono">
+                    <span className="text-[10px] text-foreground-muted whitespace-nowrap font-mono">
                       {formatDate(v.createdAt)}
                     </span>
                   </div>

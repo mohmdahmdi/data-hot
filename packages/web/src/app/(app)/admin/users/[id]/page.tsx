@@ -44,7 +44,7 @@ const UserDetailForm = ({ adminUser, isSelf }: { adminUser: AdminUser; isSelf: b
       </section>
 
       {isSelf && (
-        <p className="mb-4 text-xs text-neutral-500 border border-neutral-200 bg-neutral-50 p-3">
+        <p className="mb-4 text-xs text-foreground-muted border border-border bg-surface-secondary p-3">
           You cannot change your own role or status from this panel.
         </p>
       )}
@@ -73,8 +73,8 @@ const UserDetailForm = ({ adminUser, isSelf }: { adminUser: AdminUser; isSelf: b
         </Button>
       </section>
 
-      <section className="border-t border-neutral-200 pt-4">
-        <p className="text-xs text-neutral-500 mb-2">
+      <section className="border-t border-border pt-4">
+        <p className="text-xs text-foreground-muted mb-2">
           Joined {new Intl.DateTimeFormat('en-GB').format(new Date(adminUser.createdAt))}
         </p>
         <Button

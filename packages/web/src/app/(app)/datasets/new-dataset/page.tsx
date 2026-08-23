@@ -29,11 +29,11 @@ type SecurityState = {
 };
 
 const FieldLabel = ({ children }: { children: React.ReactNode }) => (
-  <p className="mb-1 text-[10px] tracking-widest text-neutral-500">{children}</p>
+  <p className="mb-1 text-[10px] tracking-widest text-foreground-muted">{children}</p>
 );
 
 const fieldClass =
-  'w-full border border-neutral-300 px-3 py-2 text-sm placeholder:text-neutral-400 focus:outline-none focus:border-black';
+  'w-full border border-border px-3 py-2 text-sm placeholder:text-foreground-muted focus:outline-none focus:border-black';
 
 function AccessibleUsersField({
   selected,
@@ -73,16 +73,16 @@ function AccessibleUsersField({
         {selected.map((id) => (
           <span
             key={id}
-            className="flex items-center gap-1.5 border border-neutral-300 px-2 py-1 text-xs text-neutral-700"
+            className="flex items-center gap-1.5 border border-border px-2 py-1 text-xs text-foreground"
           >
             {usernameCache[id] ?? id}
             <button type="button" onClick={() => removeUser(id)} aria-label="Remove user">
-              <FaTimes className="text-[9px] text-neutral-400 hover:text-black" />
+              <FaTimes className="text-[9px] text-foreground-muted hover:text-black" />
             </button>
           </span>
         ))}
         {selected.length === 0 && (
-          <span className="text-xs text-neutral-400">
+          <span className="text-xs text-foreground-muted">
             No users added — this dataset stays private to you.
           </span>
         )}
@@ -103,11 +103,11 @@ function AccessibleUsersField({
             className={fieldClass}
           />
           {isOpen && searchInput && (
-            <div className="absolute z-10 mt-1 max-h-48 w-full overflow-y-auto border border-neutral-300 bg-white shadow-sm">
+            <div className="absolute z-10 mt-1 max-h-48 w-full overflow-y-auto border border-border bg-surface shadow-sm">
               {isLoading ? (
-                <p className="px-3 py-2 text-xs text-neutral-400">Searching...</p>
+                <p className="px-3 py-2 text-xs text-foreground-muted">Searching...</p>
               ) : options.length === 0 ? (
-                <p className="px-3 py-2 text-xs text-neutral-400">No matching users</p>
+                <p className="px-3 py-2 text-xs text-foreground-muted">No matching users</p>
               ) : (
                 options.map((opt) => (
                   <button
@@ -115,7 +115,7 @@ function AccessibleUsersField({
                     type="button"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => addUser(opt.id, opt.username)}
-                    className="flex w-full items-center px-3 py-2 text-left text-sm hover:bg-neutral-50"
+                    className="flex w-full items-center px-3 py-2 text-left text-sm hover:bg-surface-secondary"
                   >
                     {opt.username}
                   </button>
@@ -125,7 +125,7 @@ function AccessibleUsersField({
           )}
         </div>
       )}
-      <p className="mt-1 text-[10px] text-neutral-400">
+      <p className="mt-1 text-[10px] text-foreground-muted">
         {selected.length}/{maxSelections} selected
       </p>
     </div>
@@ -194,8 +194,8 @@ const Page = () => {
       />
 
       {errorDataset && (
-        <div className="mb-4 border border-red-200 bg-red-50 px-3 py-2">
-          <p className="text-sm text-red-600">{errorDataset.message}</p>
+        <div className="mb-4 border border-red-200 bg-red-50 px-3 py-2 dark:border-red-900 dark:bg-red-950">
+          <p className="text-sm text-red-600 dark:text-red-400">{errorDataset.message}</p>
         </div>
       )}
 
@@ -276,18 +276,18 @@ const Page = () => {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <FieldLabel>Visibility</FieldLabel>
-              <div className="flex border border-neutral-300">
+              <div className="flex border border-border">
                 {Visibilities?.map((vis, i) => (
                   <button
                     key={vis.code}
                     type="button"
                     onClick={() => setSecurity((prev) => ({ ...prev, visibility: vis.code }))}
-                    className={`flex-1 border-neutral-300 py-2 text-sm capitalize transition-colors ${
+                    className={`flex-1 border-border py-2 text-sm capitalize transition-colors ${
                       i > 0 ? 'border-l' : ''
                     } ${
                       security.visibility === vis.code
                         ? 'bg-black text-white'
-                        : 'text-neutral-600 hover:bg-neutral-50'
+                        : 'text-foreground-muted hover:bg-surface-secondary'
                     }`}
                   >
                     {vis.visibility}

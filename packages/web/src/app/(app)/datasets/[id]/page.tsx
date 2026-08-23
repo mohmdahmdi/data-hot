@@ -132,15 +132,15 @@ const Page = () => {
     <div className="flex items-center gap-x-2 flex-wrap">
       <span className="h-1 w-1 bg-black rounded-full" />
       {dataset.category && (
-        <div className="text-gray-500">{dataset.category.name.toUpperCase()}</div>
+        <div className="text-foreground-muted">{dataset.category.name.toUpperCase()}</div>
       )}
       <StatusBadge status={mapDatasetStatus(dataset.status)} />
       {currentVersion && (
-        <span className="p-1 bg-white border border-gray-300 font-mono text-xs">
+        <span className="p-1 bg-surface border border-border font-mono text-xs">
           {currentVersion.versionNumber}
         </span>
       )}
-      <p className="text-xs text-gray-500">Updated {formatDate(dataset.updatedAt)}</p>
+      <p className="text-xs text-foreground-muted">Updated {formatDate(dataset.updatedAt)}</p>
     </div>
   );
 
@@ -174,7 +174,7 @@ const Page = () => {
         </div>
       </div>
 
-      <p className="text-gray-600 max-w-5xl">
+      <p className="text-foreground-muted max-w-5xl">
         {dataset.description || 'No description provided for this dataset yet.'}
       </p>
 
@@ -183,7 +183,7 @@ const Page = () => {
           {dataset.tags.map((t) => (
             <span
               key={t}
-              className="text-[10px] px-1.5 py-0.5 border border-neutral-300 text-neutral-600"
+              className="text-[10px] px-1.5 py-0.5 border border-border text-foreground-muted"
             >
               #{t}
             </span>
@@ -280,17 +280,17 @@ const Page = () => {
 
           <Panel title={`SCHEMA · ${schema.length} FIELDS`}>
             {schema.length === 0 ? (
-              <p className="text-xs text-gray-400">No schema defined yet.</p>
+              <p className="text-xs text-foreground-muted">No schema defined yet.</p>
             ) : (
               <ul className="flex flex-col -mx-4">
                 {schema.map((f) => (
                   <li
                     key={f.name}
-                    className="group relative flex justify-between items-center text-sm px-4 py-1.5 hover:bg-neutral-50 transition-colors"
+                    className="group relative flex justify-between items-center text-sm px-4 py-1.5 hover:bg-surface-secondary transition-colors"
                   >
                     <span className="absolute left-0 top-0 bottom-0 w-0.5 bg-black scale-y-0 group-hover:scale-y-100 origin-center transition-transform" />
                     <span className="font-mono text-[13px]">{f.name}</span>
-                    <span className="text-[10px] px-1.5 py-0.5 border border-gray-300 text-gray-500">
+                    <span className="text-[10px] px-1.5 py-0.5 border border-border text-foreground-muted">
                       {f.type}
                     </span>
                   </li>
@@ -302,14 +302,14 @@ const Page = () => {
           <Panel title="CREATOR">
             <div className="flex items-center gap-x-3">
               <div
-                className="h-8 w-8 bg-gray-100 border border-neutral-200 flex-shrink-0 overflow-hidden [&>svg]:h-full [&>svg]:w-full"
+                className="h-8 w-8 bg-surface-secondary border border-border flex-shrink-0 overflow-hidden [&>svg]:h-full [&>svg]:w-full"
                 dangerouslySetInnerHTML={{
                   __html: avatarSvg(dataset.creator?.username || 'unknown'),
                 }}
               />
               <div>
                 <p className="text-sm font-medium">{dataset.creator?.username || 'unknown'}</p>
-                <p className="text-[10px] text-gray-500">Dataset owner</p>
+                <p className="text-[10px] text-foreground-muted">Dataset owner</p>
               </div>
             </div>
           </Panel>
@@ -342,7 +342,7 @@ const Page = () => {
                 <EmptyState title="Could not load preview" description="Try refreshing the page." />
               )}
               {hasData && preview && (
-                <div className="relative border border-neutral-200">
+                <div className="relative border border-border">
                   <CornerMarks />
                   <RecordsTable
                     columns={preview.columns}
@@ -357,7 +357,7 @@ const Page = () => {
           {activeTab === 'changelog' && <ChangelogTab versions={dataset.versions} />}
           {activeTab === 'quality' && <QualityReportTab />}
           {activeTab === 'lineage' && (
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-foreground-muted">
               Full lineage graphs (forks, merges) are not part of this MVP yet.
             </p>
           )}

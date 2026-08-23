@@ -88,9 +88,9 @@ const DatasetFilters = ({ filters, onFiltersChange, resultsCount }: DatasetFilte
   };
 
   return (
-    <div className="w-full border-gray-300 border bg-white p-4 shadow-sm">
+    <div className="w-full border-border border bg-surface p-4 shadow-sm">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
-        <div className="flex flex-1 overflow-hidden border-gray-300 border">
+        <div className="flex flex-1 overflow-hidden border-border border">
           <input
             type="text"
             value={searchInput}
@@ -111,21 +111,21 @@ const DatasetFilters = ({ filters, onFiltersChange, resultsCount }: DatasetFilte
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-5 text-sm">
-        <span className="font-semibold uppercase tracking-wide text-gray-500">Filters:</span>
+        <span className="font-semibold uppercase tracking-wide text-foreground-muted">Filters:</span>
 
         {RootCategories && RootCategories.length > 0 && (
           <div className="flex items-center gap-2">
-            <span className="text-gray-500">Category</span>
+            <span className="text-foreground-muted">Category</span>
 
-            <div className="flex flex-wrap overflow-hidden border-gray-300 border">
+            <div className="flex flex-wrap overflow-hidden border-border border">
               {RootCategories.map((category) => (
                 <button
                   key={category.id}
                   onClick={() => toggleCategory(category.id)}
-                  className={`border-gray-300 border-r px-3 py-1.5 text-xs transition last:border-r-0 ${
+                  className={`border-border border-r px-3 py-1.5 text-xs transition last:border-r-0 ${
                     filters.categoryId === category.id
                       ? 'bg-black text-white'
-                      : 'bg-white hover:bg-gray-100'
+                      : 'bg-surface hover:bg-surface-secondary'
                   }`}
                 >
                   {category.name}
@@ -136,17 +136,17 @@ const DatasetFilters = ({ filters, onFiltersChange, resultsCount }: DatasetFilte
         )}
 
         <div className="flex items-center gap-2">
-          <span className="text-gray-500">Size</span>
+          <span className="text-foreground-muted">Size</span>
 
-          <div className="flex overflow-hidden border-gray-300 border">
+          <div className="flex overflow-hidden border-border border">
             {SIZE_OPTIONS.map((option) => (
               <button
                 key={option.label}
                 onClick={() => setSize(option.value)}
-                className={`border-gray-300 border-r px-3 py-1.5 text-xs transition last:border-r-0 ${
+                className={`border-border border-r px-3 py-1.5 text-xs transition last:border-r-0 ${
                   filters.size === option.value
                     ? 'bg-black text-white'
-                    : 'bg-white hover:bg-gray-100'
+                    : 'bg-surface hover:bg-surface-secondary'
                 }`}
               >
                 {option.label}
@@ -156,7 +156,7 @@ const DatasetFilters = ({ filters, onFiltersChange, resultsCount }: DatasetFilte
         </div>
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 border-gray-300 border-t pt-4 text-sm text-gray-600 md:flex-row md:items-center md:justify-between">
+      <div className="mt-6 flex flex-col gap-3 border-border border-t pt-4 text-sm text-foreground-muted md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           {resultsCount !== undefined && (
             <span>
@@ -169,14 +169,14 @@ const DatasetFilters = ({ filters, onFiltersChange, resultsCount }: DatasetFilte
             <button
               key={chip.key}
               onClick={chip.onRemove}
-              className="border-gray-300 border bg-gray-100 px-2 py-1 text-xs hover:bg-gray-200"
+              className="border-border border bg-surface-secondary px-2 py-1 text-xs hover:bg-border"
             >
               {chip.label} ✕
             </button>
           ))}
 
           {chips.length > 0 && (
-            <button onClick={clearAll} className="text-black underline hover:no-underline">
+            <button onClick={clearAll} className="text-foreground underline hover:no-underline">
               Clear all
             </button>
           )}
@@ -193,7 +193,7 @@ const DatasetFilters = ({ filters, onFiltersChange, resultsCount }: DatasetFilte
                 sortBy: (e.target.value || undefined) as DatasetFiltersType['sortBy'],
               })
             }
-            className="border-gray-300 border px-2 py-1 text-sm outline-none"
+            className="border-border border px-2 py-1 text-sm outline-none"
           >
             {SORT_OPTIONS.map((option) => (
               <option key={option.label} value={option.value}>

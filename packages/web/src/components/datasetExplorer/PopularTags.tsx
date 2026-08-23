@@ -16,12 +16,12 @@ const popularTags = [
 
 const PopularTags = () => {
   return (
-    <div className="col-span-1 flex max-h-[20vh] flex-col justify-between border border-neutral-100 min-h-0 relative">
-      <p className="flex text-black items-center gap-x-2 p-3 border-b border-neutral-100 bg-gray-100 h-14">
+    <div className="col-span-1 flex max-h-[20vh] flex-col justify-between border border-border min-h-0 relative">
+      <p className="flex text-foreground items-center gap-x-2 p-3 border-b border-border bg-surface-secondary h-14">
         <span className="w-2 h-2 bg-black"></span>
         <span>POPULAR TAGS</span>
       </p>
-      <div className="bg-white flex flex-wrap gap-2 p-2">
+      <div className="bg-surface flex flex-wrap gap-2 p-2">
         {popularTags.map((tag) => (
           <div
             key={tag.id}

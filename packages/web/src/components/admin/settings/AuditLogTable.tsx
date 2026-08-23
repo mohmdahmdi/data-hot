@@ -22,10 +22,10 @@ function formatDateTime(iso: string) {
 
 const AuditLogTable = ({ entries, isLoading }: AuditLogTableProps) => {
   return (
-    <div className="bg-white border border-neutral-200">
-      <div className="flex items-center justify-between p-3 border-b border-neutral-100 bg-gray-100 h-14">
-        <p className="flex text-black items-center gap-x-2">
-          <span className="w-2 h-2 bg-black"></span>
+    <div className="bg-surface border border-border">
+      <div className="flex items-center justify-between p-3 border-b border-border bg-surface-secondary h-14">
+        <p className="flex text-foreground items-center gap-x-2">
+          <span className="w-2 h-2 bg-foreground"></span>
           <span>AUDIT LOG</span>
         </p>
       </div>
@@ -45,14 +45,14 @@ const AuditLogTable = ({ entries, isLoading }: AuditLogTableProps) => {
       )}
 
       {!isLoading && entries.length > 0 && (
-        <div className="divide-y divide-neutral-100">
+        <div className="divide-y divide-border">
           {entries.map((entry) => (
             <div key={entry.id} className="flex items-center justify-between px-5 py-3 gap-x-4">
               <div className="min-w-0">
                 <p className="text-sm leading-tight">
                   {entry.title.map((part, i) =>
                     part.code ? (
-                      <span key={i} className="font-jetbrains text-neutral-500">
+                      <span key={i} className="font-jetbrains text-foreground-muted">
                         {part.text}
                       </span>
                     ) : (
@@ -60,11 +60,11 @@ const AuditLogTable = ({ entries, isLoading }: AuditLogTableProps) => {
                     ),
                   )}
                 </p>
-                <p className="text-[10px] uppercase tracking-wide text-neutral-400 mt-0.5">
+                <p className="text-[10px] uppercase tracking-wide text-foreground-muted mt-0.5">
                   {entry.type.replace(/_/g, ' ')}
                 </p>
               </div>
-              <span className="flex-shrink-0 font-jetbrains text-neutral-400 text-xs">
+              <span className="flex-shrink-0 font-jetbrains text-foreground-muted text-xs">
                 {formatDateTime(entry.createdAt)}
               </span>
             </div>

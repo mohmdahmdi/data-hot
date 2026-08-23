@@ -23,7 +23,7 @@ interface UsersTableProps {
 
 const UsersTable = ({ users, isLoading }: UsersTableProps) => {
   return (
-    <div className="flex-1 bg-white border border-neutral-200 border-t-0">
+    <div className="flex-1 bg-surface border border-border border-t-0">
       <div
         className={`grid ${GRID_COLS} bg-black text-xs font-semibold uppercase tracking-wide text-white h-12`}
       >
@@ -37,7 +37,7 @@ const UsersTable = ({ users, isLoading }: UsersTableProps) => {
       </div>
 
       {isLoading && (
-        <div className="divide-y divide-neutral-100">
+        <div className="divide-y divide-border">
           {[...Array(6)].map((_, i) => (
             <div key={i} className="p-4">
               <Skeleton className="h-8 w-full" />
@@ -53,31 +53,31 @@ const UsersTable = ({ users, isLoading }: UsersTableProps) => {
       )}
 
       {!isLoading && users.length > 0 && (
-        <div className="divide-y divide-neutral-100">
+        <div className="divide-y divide-border">
           {users.map((user) => (
             <Link
               key={user.id}
               href={`/admin/users/${user.id}`}
-              className={`grid ${GRID_COLS} hover:bg-neutral-50 cursor-pointer`}
+              className={`grid ${GRID_COLS} hover:bg-surface-secondary cursor-pointer`}
             >
-              <div className="flex flex-col justify-center border-r border-neutral-100 px-5 py-3">
-                <span className="truncate text-sm font-medium text-neutral-900">
+              <div className="flex flex-col justify-center border-r border-border px-5 py-3">
+                <span className="truncate text-sm font-medium text-foreground">
                   {user.username}
                 </span>
-                <span className="truncate font-jetbrains text-xs text-neutral-400">
+                <span className="truncate font-jetbrains text-xs text-foreground-muted">
                   {user.email}
                 </span>
               </div>
-              <div className="flex items-center justify-center border-r border-neutral-100">
+              <div className="flex items-center justify-center border-r border-border">
                 <RoleBadge role={user.role} />
               </div>
-              <div className="flex items-center justify-center border-r border-neutral-100">
+              <div className="flex items-center justify-center border-r border-border">
                 <StatusBadge status={user.status} />
               </div>
-              <div className="flex items-center justify-center border-r border-neutral-100 font-jetbrains text-xs text-neutral-600">
+              <div className="flex items-center justify-center border-r border-border font-jetbrains text-xs text-foreground-muted">
                 {shortDate(user.lastLoginAt)}
               </div>
-              <div className="flex items-center justify-center font-jetbrains text-sm text-neutral-700">
+              <div className="flex items-center justify-center font-jetbrains text-sm text-foreground">
                 {user.dailyLoginStreak}
               </div>
             </Link>

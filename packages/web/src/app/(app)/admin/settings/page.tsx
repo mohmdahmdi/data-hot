@@ -55,30 +55,30 @@ const Page = () => {
           }
           value={isLoadingStorageStats ? '—' : formatBytes(storageStats?.totalSizeBytes)}
           footer={
-            <p className="text-xs text-neutral-400">{storageStats?.versionCount ?? 0} versions stored</p>
+            <p className="text-xs text-foreground-muted">{storageStats?.versionCount ?? 0} versions stored</p>
           }
         />
         <KpiCard
           title="Datasets"
           subtitle="tracked by storage"
           icon={
-            <span className="border border-neutral-100 bg-gray-50 w-7 h-7 flex justify-center items-center text-gray-500">
+            <span className="border border-border bg-surface-secondary w-7 h-7 flex justify-center items-center text-foreground-muted">
               <FaDatabase />
             </span>
           }
           value={isLoadingStorageStats ? '—' : String(storageStats?.totalDatasets ?? 0)}
-          footer={<p className="text-xs text-neutral-400">Includes all statuses</p>}
+          footer={<p className="text-xs text-foreground-muted">Includes all statuses</p>}
         />
         <KpiCard
           title="Input types"
           subtitle="defined mappings"
           icon={
-            <span className="border border-neutral-100 bg-gray-50 w-7 h-7 flex justify-center items-center text-gray-500">
+            <span className="border border-border bg-surface-secondary w-7 h-7 flex justify-center items-center text-foreground-muted">
               <FaBoxes />
             </span>
           }
           value={isLoadingAllowedInputTypes ? '—' : String(allowedInputTypes?.length ?? 0)}
-          footer={<p className="text-xs text-neutral-400">Data types with allowed inputs</p>}
+          footer={<p className="text-xs text-foreground-muted">Data types with allowed inputs</p>}
         />
       </section>
 

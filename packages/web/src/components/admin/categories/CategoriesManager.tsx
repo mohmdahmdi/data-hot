@@ -65,7 +65,7 @@ const CategoriesManager = () => {
 
   return (
     <div className="grid grid-cols-3 gap-x-4">
-      <div className="col-span-2 bg-white border border-neutral-200">
+      <div className="col-span-2 bg-surface border border-border">
         {isLoadingCategories && (
           <div className="p-4 space-y-2">
             {[...Array(4)].map((_, i) => (
@@ -81,7 +81,7 @@ const CategoriesManager = () => {
         )}
 
         {!isLoadingCategories && (Categories ?? []).length > 0 && (
-          <div className="divide-y divide-neutral-100">
+          <div className="divide-y divide-border">
             {(Categories ?? []).map((category) => (
               <div key={category.id} className="flex items-center justify-between px-5 py-3">
                 <div className="flex items-center gap-3">
@@ -90,8 +90,8 @@ const CategoriesManager = () => {
                     style={{ backgroundColor: category.color ?? '#000' }}
                   />
                   <div>
-                    <p className="text-sm font-medium text-neutral-900">{category.name}</p>
-                    <p className="text-xs text-neutral-400">
+                    <p className="text-sm font-medium text-foreground">{category.name}</p>
+                    <p className="text-xs text-foreground-muted">
                       {category.parent ? `Under ${category.parent.name}` : 'Root category'}
                     </p>
                   </div>
@@ -99,7 +99,7 @@ const CategoriesManager = () => {
                 <div className="flex items-center gap-2 text-xs">
                   <button
                     onClick={() => startEdit(category)}
-                    className="px-2 py-1 border border-neutral-300 hover:border-black"
+                    className="px-2 py-1 border border-border hover:border-foreground"
                   >
                     Edit
                   </button>
@@ -109,7 +109,7 @@ const CategoriesManager = () => {
                         deleteCategory.mutate(category.id);
                       }
                     }}
-                    className="p-2 text-neutral-400 hover:text-black"
+                    className="p-2 text-foreground-muted hover:text-foreground"
                     title="Delete"
                   >
                     <FaTrash />
@@ -121,7 +121,7 @@ const CategoriesManager = () => {
         )}
       </div>
 
-      <div className="col-span-1 bg-white border border-neutral-200 p-4 h-fit">
+      <div className="col-span-1 bg-surface border border-border p-4 h-fit">
         <p className="text-sm font-medium mb-3">
           {editingId !== null ? 'Edit category' : 'New category'}
         </p>

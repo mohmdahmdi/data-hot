@@ -12,7 +12,7 @@ interface DatasetCardProps {
 const DatasetCard = ({ dataset }: DatasetCardProps) => {
   if (!dataset) {
     return (
-      <div className="w-full border border-dashed border-gray-300 bg-gray-50 p-4 text-sm text-gray-400">
+      <div className="w-full border border-dashed border-border bg-surface-secondary p-4 text-sm text-foreground-muted">
         Dataset preview will appear here.
       </div>
     );
@@ -23,7 +23,7 @@ const DatasetCard = ({ dataset }: DatasetCardProps) => {
   const fileSizeMb = currentVersion?.fileSize ? currentVersion.fileSize / (1024 * 1024) : null;
 
   return (
-    <div className="w-full border border-gray-300 bg-white p-4 text-sm transition hover:shadow-md">
+    <div className="w-full border border-border bg-surface p-4 text-sm transition hover:shadow-md">
       <div className="flex items-start justify-between gap-3">
         <h3 className="flex items-center gap-2 font-jetbrains text-base font-light">
           <span>•</span>
@@ -38,7 +38,7 @@ const DatasetCard = ({ dataset }: DatasetCardProps) => {
         )}
       </div>
 
-      <p className="mt-3 line-clamp-2 min-h-10 leading-5 text-gray-700">
+      <p className="mt-3 line-clamp-2 min-h-10 leading-5 text-foreground-muted">
         {dataset.description || 'No description provided.'}
       </p>
 
@@ -49,15 +49,15 @@ const DatasetCard = ({ dataset }: DatasetCardProps) => {
           .map((tag) => (
             <span
               key={tag}
-              className="border border-gray-300 px-2 py-1 text-[11px] font-jetbrains! text-gray-500"
+              className="border border-border px-2 py-1 text-[11px] font-jetbrains! text-foreground-muted"
             >
               #{tag}
             </span>
           ))}
       </div>
 
-      <div className="mt-5 flex items-center gap-2 text-xs text-gray-500">
-        <div className="flex items-center gap-1 border border-gray-300 px-2 py-1">
+      <div className="mt-5 flex items-center gap-2 text-xs text-foreground-muted">
+        <div className="flex items-center gap-1 border border-border px-2 py-1">
           <FiDownload size={12} />
           {dataset.totalDownloads}
         </div>
@@ -66,7 +66,7 @@ const DatasetCard = ({ dataset }: DatasetCardProps) => {
       </div>
 
       <div className="mt-6 flex items-center justify-between border-t pt-3">
-        <div className="flex items-center gap-4 text-xs text-gray-600">
+        <div className="flex items-center gap-4 text-xs text-foreground-muted">
           <span className="flex items-center gap-1">
             <FaCodeBranch size={11} />
             {dataset.versions.length}
@@ -77,7 +77,7 @@ const DatasetCard = ({ dataset }: DatasetCardProps) => {
 
         <div className="flex items-center gap-2">
           <Link
-            className="border border-gray-300 p-2 hover:bg-gray-100"
+            className="border border-border p-2 hover:bg-surface-secondary"
             href={`/datasets/${dataset.id}`}
           >
             <FaArrowRight size={10} />

@@ -6,6 +6,7 @@ import BreadCrumbsItem from './BreadCrumbsItem';
 import UserSection from './UserSection';
 import Notification from './Notification';
 import SearchSection from './SearchSection';
+import ThemeToggle from './ThemeToggle';
 import { usePathname } from 'next/navigation';
 import clsx from 'clsx';
 import { useBreadcrumbContext } from './BreadcrumbContext';
@@ -87,7 +88,7 @@ const TopBar = () => {
     <div
       className={`sticky top-0 w-full right-0 shadow-md z-50 transition-property-[transform,background-color] duration-300 ease-in-out  ${clsx(
         isVisible ? 'translate-y-0' : '-translate-y-full',
-      )} w-full h-11 bg-white px-4 shadow-sm flex justify-between items-center`}
+      )} w-full h-11 bg-surface px-4 shadow-sm flex justify-between items-center`}
     >
       <BreadCrumbs>
         {crumbs.map((crumb, index) => (
@@ -102,6 +103,7 @@ const TopBar = () => {
       </BreadCrumbs>
       <div className="flex items-center gap-x-3">
         <SearchSection />
+        <ThemeToggle />
         <Notification />
         <UserSection />
       </div>

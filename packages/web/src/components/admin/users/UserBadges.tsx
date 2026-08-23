@@ -9,15 +9,15 @@ export function RoleBadge({ role }: { role: AdminUserRole }) {
     );
   }
   return (
-    <span className="inline-flex items-center border border-neutral-300 px-2 py-1 text-[10px] uppercase tracking-wide text-neutral-600">
+    <span className="inline-flex items-center border border-border px-2 py-1 text-[10px] uppercase tracking-wide text-foreground-muted">
       User
     </span>
   );
 }
 
 const STATUS_META: Record<AdminUserStatus, { className: string; label: string }> = {
-  active: { className: 'text-neutral-700 border-neutral-300', label: 'Active' },
-  suspended: { className: 'text-neutral-800 border-neutral-800', label: 'Suspended' },
+  active: { className: 'text-foreground border-border', label: 'Active' },
+  suspended: { className: 'text-foreground border-foreground', label: 'Suspended' },
   banned: { className: 'text-white bg-black border-black', label: 'Banned' },
 };
 

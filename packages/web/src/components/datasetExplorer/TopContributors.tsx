@@ -16,12 +16,12 @@ const TopContributors = () => {
   const style = new Style(definition);
 
   return (
-    <div className="col-span-1 flex h-fit flex-col justify-between border border-neutral-100 min-h-0 relative">
-      <p className="flex text-black items-center gap-x-2 p-3 border-b border-neutral-100 bg-gray-100 h-14">
+    <div className="col-span-1 flex h-fit flex-col justify-between border border-border min-h-0 relative">
+      <p className="flex text-foreground items-center gap-x-2 p-3 border-b border-border bg-surface-secondary h-14">
         <span className="w-2 h-2 bg-black"></span>
         <span>POPULAR TAGS</span>
       </p>
-      <div className="bg-white flex flex-col gap-2 p-2">
+      <div className="bg-surface flex flex-col gap-2 p-2">
         {topContributors.map((tc) => {
           const avatar = new Avatar(style, {
             seed: tc.id,
@@ -31,12 +31,12 @@ const TopContributors = () => {
 
           return (
             <div key={tc.id} className="flex items-center py-2">
-              <div className="px-1 font-jetbrains text-gray-500">0{tc.ranking}</div>
+              <div className="px-1 font-jetbrains text-foreground-muted">0{tc.ranking}</div>
               <div className="flex items-center w-full gap-x-2">
                 <div className="w-8 h-8" dangerouslySetInnerHTML={{ __html: svg }} />
                 <div>
                   <p className="font-jetbrains">@{tc.name}</p>
-                  <p className="text-xs text-gray-500">{tc.totalContributions} Contributions</p>
+                  <p className="text-xs text-foreground-muted">{tc.totalContributions} Contributions</p>
                 </div>
               </div>
               <LevelBadge level={tc.level} size="xs" animated={false} />

@@ -38,7 +38,7 @@ const Page = () => {
             title="Total Contributions"
             subtitle="all-time"
             icon={
-              <span className="border border-neutral-100 bg-gray-50 w-7 h-7 flex justify-center items-center text-gray-500">
+              <span className="border border-border bg-surface-secondary w-7 h-7 flex justify-center items-center text-foreground-muted">
                 <FaCodeBranch />
               </span>
             }
@@ -63,7 +63,7 @@ const Page = () => {
                   showRank={false}
                   animated={false}
                 />
-                <span className="text-xs text-gray-600 max-w-20 leading-tight">
+                <span className="text-xs text-foreground-muted max-w-20 leading-tight">
                   {kpis?.reputation.level.title ?? 'Loading'}
                 </span>
               </div>
@@ -87,7 +87,7 @@ const Page = () => {
             title="Active Datasets"
             subtitle="live pipelines"
             icon={
-              <p className="px-2 border border-neutral-100 bg-gray-50 w-fit h-7 flex justify-center items-center text-gray-500 gap-x-1">
+              <p className="px-2 border border-border bg-surface-secondary w-fit h-7 flex justify-center items-center text-foreground-muted gap-x-1">
                 <span className="h-2 w-2 bg-gray-500 rounded-full"></span>
                 <span>Live</span>
               </p>

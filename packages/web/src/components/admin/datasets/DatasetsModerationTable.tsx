@@ -13,17 +13,17 @@ import {
 const GRID_COLS = 'grid-cols-[1fr_120px_120px_100px_220px]';
 
 const STATUS_META: Record<string, string> = {
-  draft: 'border-neutral-300 text-neutral-600',
+  draft: 'border-border text-foreground-muted',
   published: 'bg-black text-white border-black',
-  archived: 'border-neutral-400 text-neutral-500',
-  under_review: 'border-neutral-800 text-neutral-800',
+  archived: 'border-border text-foreground-muted',
+  under_review: 'border-foreground text-foreground',
 };
 
 function StatusPill({ status }: { status: string }) {
   return (
     <span
       className={`inline-flex items-center border px-2 py-1 text-[10px] uppercase tracking-wide ${
-        STATUS_META[status] ?? 'border-neutral-300 text-neutral-600'
+        STATUS_META[status] ?? 'border-border text-foreground-muted'
       }`}
     >
       {status.replace('_', ' ')}
@@ -42,7 +42,7 @@ const DatasetsModerationTable = ({ datasets, isLoading }: DatasetsModerationTabl
   const deleteDataset = useDeleteDataset();
 
   return (
-    <div className="flex-1 bg-white border border-neutral-200 border-t-0">
+    <div className="flex-1 bg-surface border border-border border-t-0">
       <div
         className={`grid ${GRID_COLS} bg-black text-xs font-semibold uppercase tracking-wide text-white h-12`}
       >
@@ -56,7 +56,7 @@ const DatasetsModerationTable = ({ datasets, isLoading }: DatasetsModerationTabl
       </div>
 
       {isLoading && (
-        <div className="divide-y divide-neutral-100">
+        <div className="divide-y divide-border">
           {[...Array(6)].map((_, i) => (
             <div key={i} className="p-4">
               <Skeleton className="h-8 w-full" />
@@ -72,38 +72,38 @@ const DatasetsModerationTable = ({ datasets, isLoading }: DatasetsModerationTabl
       )}
 
       {!isLoading && datasets.length > 0 && (
-        <div className="divide-y divide-neutral-100">
+        <div className="divide-y divide-border">
           {datasets.map((dataset) => (
-            <div key={dataset.id} className={`grid ${GRID_COLS} hover:bg-neutral-50`}>
-              <div className="flex flex-col justify-center border-r border-neutral-100 px-5 py-3">
-                <span className="truncate text-sm font-medium text-neutral-900">
+            <div key={dataset.id} className={`grid ${GRID_COLS} hover:bg-surface-secondary`}>
+              <div className="flex flex-col justify-center border-r border-border px-5 py-3">
+                <span className="truncate text-sm font-medium text-foreground">
                   {dataset.title}
                 </span>
-                <span className="truncate font-jetbrains text-xs text-neutral-400">
+                <span className="truncate font-jetbrains text-xs text-foreground-muted">
                   {dataset.creator?.username ?? dataset.creatorId}
                 </span>
               </div>
-              <div className="flex items-center justify-center border-r border-neutral-100">
+              <div className="flex items-center justify-center border-r border-border">
                 <StatusPill status={dataset.status} />
               </div>
-              <div className="flex items-center justify-center border-r border-neutral-100 font-jetbrains text-xs text-neutral-600">
+              <div className="flex items-center justify-center border-r border-border font-jetbrains text-xs text-foreground-muted">
                 {dataset.visibility}
               </div>
-              <div className="flex items-center justify-center border-r border-neutral-100 font-jetbrains text-sm text-neutral-700">
+              <div className="flex items-center justify-center border-r border-border font-jetbrains text-sm text-foreground">
                 {dataset.totalRecords}
               </div>
               <div className="flex items-center justify-center gap-1 text-xs">
                 <button
                   onClick={() => publishDataset.mutate(dataset.id)}
                   disabled={dataset.status === 'published' || publishDataset.isPending}
-                  className="px-2 py-1 border border-neutral-300 hover:border-black disabled:opacity-30"
+                  className="px-2 py-1 border border-border hover:border-foreground disabled:opacity-30"
                 >
                   Publish
                 </button>
                 <button
                   onClick={() => archiveDataset.mutate(dataset.id)}
                   disabled={dataset.status === 'archived' || archiveDataset.isPending}
-                  className="px-2 py-1 border border-neutral-300 hover:border-black disabled:opacity-30"
+                  className="px-2 py-1 border border-border hover:border-foreground disabled:opacity-30"
                 >
                   Archive
                 </button>
@@ -114,7 +114,7 @@ const DatasetsModerationTable = ({ datasets, isLoading }: DatasetsModerationTabl
                     }
                   }}
                   disabled={deleteDataset.isPending}
-                  className="px-2 py-1 border border-neutral-300 hover:border-black disabled:opacity-30"
+                  className="px-2 py-1 border border-border hover:border-foreground disabled:opacity-30"
                 >
                   Delete
                 </button>

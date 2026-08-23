@@ -131,29 +131,29 @@ const Page = () => {
           {forms && forms.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {forms.map((form) => (
-                <div key={form.id} className="border border-gray-300 bg-white p-4">
+                <div key={form.id} className="border border-border bg-surface p-4">
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="font-jetbrains text-base font-light">{form.name}</h3>
                     {form.isPublic && (
-                      <span className="flex items-center gap-1 border border-gray-300 px-2 py-1 text-[10px] uppercase tracking-wide text-gray-600">
+                      <span className="flex items-center gap-1 border border-border px-2 py-1 text-[10px] uppercase tracking-wide text-foreground-muted">
                         <FaGlobe size={10} />
                         Public
                       </span>
                     )}
                   </div>
-                  <p className="mt-2 min-h-10 text-sm text-gray-600 line-clamp-2">
+                  <p className="mt-2 min-h-10 text-sm text-foreground-muted line-clamp-2">
                     {form.description || 'No description provided.'}
                   </p>
-                  <div className="mt-4 flex items-center gap-4 text-xs text-gray-500">
+                  <div className="mt-4 flex items-center gap-4 text-xs text-foreground-muted">
                     <span>{form.fields.length} fields</span>
                     <span className="font-jetbrains">
                       {form.submissionCount} submission{form.submissionCount === 1 ? '' : 's'}
                     </span>
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-gray-200 pt-3">
+                  <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
                     <button
                       onClick={() => setMode({ editId: form.id })}
-                      className="text-xs text-gray-600 hover:text-black"
+                      className="text-xs text-foreground-muted hover:text-foreground"
                     >
                       Edit &amp; share
                     </button>
@@ -163,7 +163,7 @@ const Page = () => {
                           deleteForm.mutate({ id: form.id, datasetId: dataset.id });
                         }
                       }}
-                      className="p-1 text-gray-400 hover:text-black"
+                      className="p-1 text-foreground-muted hover:text-foreground"
                       title="Delete form"
                     >
                       <FaTrash size={12} />
