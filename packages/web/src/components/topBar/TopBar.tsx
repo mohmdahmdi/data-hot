@@ -90,9 +90,9 @@ const TopBar = () => {
       )} w-full h-11 bg-white px-4 shadow-sm flex justify-between items-center`}
     >
       <BreadCrumbs>
-        {crumbs.map((crumb) => (
+        {crumbs.map((crumb, index) => (
           <BreadCrumbsItem
-            key={crumb.href}
+            key={`${crumb.href}-${index}`}
             title={crumb.title}
             href={crumb.href}
             active={crumb.active}

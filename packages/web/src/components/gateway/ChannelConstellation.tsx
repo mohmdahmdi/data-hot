@@ -6,14 +6,15 @@ import { CornerMarks } from '@/components/decorative/decorative';
 import StarField from './StarField';
 import { IncomingDataChannel } from '@/types/forms';
 
-// Grayscale only — distinguished by lightness, not hue, matching the app's brand palette.
 const PALETTE = [
-  { from: '#171717', to: '#737373' },
-  { from: '#404040', to: '#a3a3a3' },
-  { from: '#000000', to: '#525252' },
-  { from: '#262626', to: '#d4d4d4' },
-  { from: '#525252', to: '#e5e5e5' },
-  { from: '#0a0a0a', to: '#8a8a8a' },
+  { from: '#7c2d12', to: '#fb923c' },
+  { from: '#1e3a8a', to: '#60a5fa' },
+  { from: '#14532d', to: '#4ade80' },
+  { from: '#581c87', to: '#c084fc' },
+  { from: '#831843', to: '#f472b6' },
+  { from: '#854d0e', to: '#facc15' },
+  { from: '#134e4a', to: '#2dd4bf' },
+  { from: '#7f1d1d', to: '#f87171' },
 ];
 
 const ChannelConstellation = ({ channels }: { channels: IncomingDataChannel[] }) => {

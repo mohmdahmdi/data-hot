@@ -192,14 +192,14 @@ const Page = () => {
                 MedTec CoreContributor
               </span>
             </div>
-            <p className="text-sm text-gray-500 mt-1 flex items-center gap-x-1.5">
+            <div className="text-sm text-gray-500 mt-1 flex items-center gap-x-1.5">
               <span>@j.chen</span>
               <span>·</span>
               <LevelBadge level={PROFILE_LEVEL} size="xs" showRank={false} animated={false} />
               <span>
                 {levelInfo.title} · Level {PROFILE_LEVEL + 1}
               </span>
-            </p>
+            </div>
             <p className="text-sm text-gray-600 mt-2 max-w-lg">
               Specializing in longitudinal healthcare data and NLP-driven clinical record
               anonymization. Lead maintainer for global_hospital_records.

@@ -10,7 +10,7 @@ interface Props {
 function formatCell(value: unknown): string {
   if (value === null || value === undefined) return '—';
   if (typeof value === 'boolean') return value ? 'true' : 'false';
-  if (typeof value === 'number') return value.toLocaleString();
+  if (typeof value === 'number') return String(value);
   return String(value);
 }
 

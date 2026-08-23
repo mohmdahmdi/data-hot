@@ -13,7 +13,6 @@ import { useDataset } from '@/hooks/useDataset';
 import { useFormsByDataset } from '@/hooks/useForms';
 import { useCreateForm, useDeleteForm, useUpdateForm } from '@/hooks/useFormMutations';
 import { useAuth } from '@/hooks/useAuth';
-import { DatasetForm } from '@/types/forms';
 
 const Page = () => {
   const { id } = useParams<{ id: string }>();
@@ -21,7 +20,7 @@ const Page = () => {
   const { Dataset: dataset, isLoadingDataset } = useDataset(id);
   const { Forms: forms, isLoadingForms } = useFormsByDataset(id);
 
-  const [mode, setMode] = useState<'list' | 'create' | { edit: DatasetForm }>('list');
+  const [mode, setMode] = useState<'list' | 'create' | { editId: string }>('list');
 
   const createForm = useCreateForm();
   const updateForm = useUpdateForm();
@@ -57,7 +56,8 @@ const Page = () => {
     );
   }
 
-  const editingForm = typeof mode === 'object' ? mode.edit : undefined;
+  const editingForm =
+    typeof mode === 'object' ? forms?.find((f) => f.id === mode.editId) : undefined;
 
   return (
     <section className="page-container">
@@ -152,7 +152,7 @@ const Page = () => {
                   </div>
                   <div className="mt-4 flex items-center justify-between border-t border-gray-200 pt-3">
                     <button
-                      onClick={() => setMode({ edit: form })}
+                      onClick={() => setMode({ editId: form.id })}
                       className="text-xs text-gray-600 hover:text-black"
                     >
                       Edit &amp; share
