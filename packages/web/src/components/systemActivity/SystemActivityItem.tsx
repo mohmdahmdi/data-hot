@@ -12,7 +12,7 @@ const SystemActivityItem = ({ activity }: { activity: Activity }) => {
         <p className="text-md leading-tight">
           {activity.title.map((part, i) =>
             part.code ? (
-              <span key={i} className="font-jetbrains text-neutral-500">
+              <span key={i} className="font-jetbrains text-foreground-muted">
                 {part.text}
               </span>
             ) : (

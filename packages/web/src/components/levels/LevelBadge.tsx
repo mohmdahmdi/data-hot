@@ -78,7 +78,7 @@ const LevelBadge = ({ level, size = 'md', showRank = true, animated = true, clas
       {/* soft ambient glow, guardian+ */}
       {(tier === 'guardian' || tier === 'master' || tier === 'legendary') && (
         <div
-          className="absolute inset-0 rounded-full bg-black"
+          className="absolute inset-0 rounded-full bg-foreground"
           style={{ filter: `blur(${px * 0.22}px)`, opacity: tier === 'guardian' ? 0.14 : 0.22 }}
         />
       )}
@@ -86,7 +86,7 @@ const LevelBadge = ({ level, size = 'md', showRank = true, animated = true, clas
       {/* pulsing halo, master+legendary */}
       {(tier === 'master' || tier === 'legendary') && spin && (
         <motion.div
-          className="absolute inset-0 rounded-full bg-white"
+          className="absolute inset-0 rounded-full bg-surface"
           animate={{ opacity: [0.08, 0.28, 0.08], scale: [1, 1.14, 1] }}
           transition={{
             duration: tier === 'legendary' ? 2.2 : 3,
@@ -142,7 +142,7 @@ const LevelBadge = ({ level, size = 'md', showRank = true, animated = true, clas
 
       {/* medallion face */}
       <div
-        className="absolute rounded-full bg-white overflow-hidden shadow-inner"
+        className="absolute rounded-full bg-surface overflow-hidden shadow-inner"
         style={{ inset: imgInset }}
       >
         {badgeSrc && (
@@ -171,7 +171,7 @@ const LevelBadge = ({ level, size = 'md', showRank = true, animated = true, clas
 
       {showRank && (
         <span
-          className="absolute -bottom-0.5 -right-0.5 flex items-center justify-center rounded-full bg-black text-white font-jetbrains font-medium leading-none"
+          className="absolute -bottom-0.5 -right-0.5 flex items-center justify-center rounded-full bg-foreground text-background font-jetbrains font-medium leading-none"
           style={{
             width: Math.max(14, px * 0.32),
             height: Math.max(14, px * 0.32),

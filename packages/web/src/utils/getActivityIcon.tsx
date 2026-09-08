@@ -2,16 +2,16 @@ import { ActivityTypeIcon } from '@/types/activityType';
 import clsx from 'clsx';
 
 const ActivityStyle = {
-  VALIDATION_PASSED: 'bg-black text-white',
-  REVIEW_REQUEST: 'bg-gray-700 text-white',
-  USER_JOIN: 'bg-gray-500 text-white',
-  VERSION_BUMP: 'bg-gray-200 text-neutral-600',
-  SECURITY: 'bg-black text-white',
-  PIPELINE_SYNC: 'bg-gray-700 text-white',
-  TAG_UPDATE: 'bg-gray-500 text-white',
-  MILESTONE_REACHED: 'bg-gray-200 text-neutral-600',
-  WARNING: 'bg-black text-white',
-  EXPORT_COMPLETED: 'bg-gray-200 text-neutral-600',
+  VALIDATION_PASSED: 'bg-foreground text-background',
+  REVIEW_REQUEST: 'bg-foreground-muted text-background',
+  USER_JOIN: 'bg-foreground-muted text-background',
+  VERSION_BUMP: 'bg-surface-secondary text-foreground-muted',
+  SECURITY: 'bg-foreground text-background',
+  PIPELINE_SYNC: 'bg-foreground-muted text-background',
+  TAG_UPDATE: 'bg-foreground-muted text-background',
+  MILESTONE_REACHED: 'bg-surface-secondary text-foreground-muted',
+  WARNING: 'bg-foreground text-background',
+  EXPORT_COMPLETED: 'bg-surface-secondary text-foreground-muted',
 } as const;
 
 export function getActivityIcon(activityType: keyof typeof ActivityTypeIcon) {

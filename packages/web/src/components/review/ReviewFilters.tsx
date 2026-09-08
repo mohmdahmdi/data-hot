@@ -90,9 +90,9 @@ const ReviewFilters = ({
   };
 
   return (
-    <div className="w-full border-gray-300 border bg-white p-4 shadow-sm">
+    <div className="w-full border-border border bg-surface p-4 shadow-sm">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
-        <div className="flex flex-1 overflow-hidden border-gray-300 border">
+        <div className="flex flex-1 overflow-hidden border-border border">
           <input
             type="text"
             value={searchInput}
@@ -103,7 +103,7 @@ const ReviewFilters = ({
           />
           <button
             onClick={commitSearch}
-            className="flex items-center gap-2 bg-black px-6 text-sm font-medium text-white transition hover:bg-neutral-800"
+            className="flex items-center gap-2 bg-foreground px-6 text-sm font-medium text-background transition hover:opacity-80"
           >
             <FaSearch size={14} />
             Search
@@ -112,19 +112,19 @@ const ReviewFilters = ({
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-5 text-sm">
-        <span className="font-semibold uppercase tracking-wide text-gray-500">Filters:</span>
+        <span className="font-semibold uppercase tracking-wide text-foreground-muted">Filters:</span>
 
         <div className="flex items-center gap-2">
-          <span className="text-gray-500">Status</span>
-          <div className="flex overflow-hidden border-gray-300 border">
+          <span className="text-foreground-muted">Status</span>
+          <div className="flex overflow-hidden border-border border">
             {STATUS_OPTIONS.map((option) => (
               <button
                 key={option.label}
                 onClick={() => onFiltersChange({ ...filters, status: option.value })}
-                className={`border-gray-300 border-r px-3 py-1.5 text-xs transition last:border-r-0 ${
+                className={`border-border border-r px-3 py-1.5 text-xs transition last:border-r-0 ${
                   filters.status === option.value
-                    ? 'bg-black text-white'
-                    : 'bg-white hover:bg-gray-100'
+                    ? 'bg-foreground text-background'
+                    : 'bg-surface hover:bg-surface-secondary'
                 }`}
               >
                 {option.label}
@@ -134,16 +134,16 @@ const ReviewFilters = ({
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-gray-500">Severity</span>
-          <div className="flex overflow-hidden border-gray-300 border">
+          <span className="text-foreground-muted">Severity</span>
+          <div className="flex overflow-hidden border-border border">
             {SEVERITY_OPTIONS.map((option) => (
               <button
                 key={option.label}
                 onClick={() => onFiltersChange({ ...filters, severity: option.value })}
-                className={`border-gray-300 border-r px-3 py-1.5 text-xs transition last:border-r-0 ${
+                className={`border-border border-r px-3 py-1.5 text-xs transition last:border-r-0 ${
                   filters.severity === option.value
-                    ? 'bg-black text-white'
-                    : 'bg-white hover:bg-gray-100'
+                    ? 'bg-foreground text-background'
+                    : 'bg-surface hover:bg-surface-secondary'
                 }`}
               >
                 {option.label}
@@ -154,13 +154,13 @@ const ReviewFilters = ({
 
         {datasets.length > 0 && (
           <div className="flex items-center gap-2">
-            <span className="text-gray-500">Dataset</span>
+            <span className="text-foreground-muted">Dataset</span>
             <select
               value={filters.datasetId ?? ''}
               onChange={(e) =>
                 onFiltersChange({ ...filters, datasetId: e.target.value || undefined })
               }
-              className="border-gray-300 border px-2 py-1.5 text-xs outline-none"
+              className="border-border border px-2 py-1.5 text-xs outline-none"
             >
               <option value="">All</option>
               {datasets.map((d) => (
@@ -173,7 +173,7 @@ const ReviewFilters = ({
         )}
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 border-gray-300 border-t pt-4 text-sm text-gray-600 md:flex-row md:items-center md:justify-between">
+      <div className="mt-6 flex flex-col gap-3 border-border border-t pt-4 text-sm text-foreground-muted md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           {resultsCount !== undefined && (
             <span>
@@ -186,14 +186,14 @@ const ReviewFilters = ({
             <button
               key={chip.key}
               onClick={chip.onRemove}
-              className="border-gray-300 border bg-gray-100 px-2 py-1 text-xs hover:bg-gray-200"
+              className="border-border border bg-surface-secondary px-2 py-1 text-xs hover:bg-surface-secondary"
             >
               {chip.label} ✕
             </button>
           ))}
 
           {chips.length > 0 && (
-            <button onClick={clearAll} className="text-black underline hover:no-underline">
+            <button onClick={clearAll} className="text-foreground underline hover:no-underline">
               Clear all
             </button>
           )}
@@ -209,7 +209,7 @@ const ReviewFilters = ({
                 sortBy: e.target.value as ReviewQueueFilters['sortBy'],
               })
             }
-            className="border-gray-300 border px-2 py-1 text-sm outline-none"
+            className="border-border border px-2 py-1 text-sm outline-none"
           >
             {SORT_OPTIONS.map((option) => (
               <option key={option.label} value={option.value}>

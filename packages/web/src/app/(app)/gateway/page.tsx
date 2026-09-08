@@ -48,14 +48,14 @@ const Page = () => {
 
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.3fr]">
             <div>
-              <p className="mb-3 text-[10px] tracking-[3px] text-gray-500">
+              <p className="mb-3 text-[10px] tracking-[3px] text-foreground-muted">
                 ■ CHANNELS REACHING THIS DATA
               </p>
               <ChannelConstellation channels={overview?.byChannel ?? []} />
             </div>
 
             <div>
-              <p className="mb-3 text-[10px] tracking-[3px] text-gray-500">
+              <p className="mb-3 text-[10px] tracking-[3px] text-foreground-muted">
                 ■ INCOMING TRANSMISSIONS
               </p>
               <TransmissionLog

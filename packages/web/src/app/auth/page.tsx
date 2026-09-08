@@ -115,17 +115,17 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-white flex items-center justify-center px-4 py-10">
+    <div className="relative min-h-screen w-full overflow-hidden bg-surface flex items-center justify-center px-4 py-10">
       {/* Ambient glow blobs */}
       <div className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-neutral-500/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -bottom-40 -right-20 h-112 w-md rounded-full bg-gray-500/15 blur-[130px]" />
-      <div className="pointer-events-none absolute top-1/3 right-1/4 h-72 w-72 rounded-full bg-gray-400/15 blur-[110px]" />
+      <div className="pointer-events-none absolute -bottom-40 -right-20 h-112 w-md rounded-full bg-foreground-muted/15 blur-[130px]" />
+      <div className="pointer-events-none absolute top-1/3 right-1/4 h-72 w-72 rounded-full bg-foreground-muted/15 blur-[110px]" />
 
       {/* Grid texture */}
-      <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.05]">
+      <svg className="pointer-events-none absolute inset-0 h-full w-full text-foreground opacity-[0.05]">
         <defs>
           <pattern id="auth-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-            <path d="M32 0 L0 0 0 32" fill="none" stroke="black" strokeWidth="1" />
+            <path d="M32 0 L0 0 0 32" fill="none" stroke="currentColor" strokeWidth="1" />
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#auth-grid)" />
@@ -170,7 +170,7 @@ export default function AuthPage() {
         <CornerMarks tone="light" />
 
         <div className="mb-7 flex flex-col items-center text-center">
-          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-white/20">
+          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-surface/20">
             <FaFire className="text-2xl text-white" />
           </div>
           <h1 className="font-jetbrains text-xl font-light tracking-tight text-white ">
@@ -182,7 +182,7 @@ export default function AuthPage() {
         </div>
 
         {/* Tab switch */}
-        <div className="relative mb-6 grid grid-cols-2 rounded-lg border border-white/10 bg-white/5 p-1 text-sm">
+        <div className="relative mb-6 grid grid-cols-2 rounded-lg border border-white/10 bg-surface/5 p-1 text-sm">
           {(['login', 'register'] as Mode[]).map((m) => (
             <button
               key={m}
@@ -284,7 +284,7 @@ export default function AuthPage() {
         </AnimatePresence>
 
         <div className="mt-6 flex items-center justify-center gap-x-2 border-t border-white/10 pt-4 text-[11px] text-neutral-500">
-          <FaCheckCircle className="text-black-400" />
+          <FaCheckCircle className="text-neutral-400" />
           Parquet-backed storage · schema inference on every upload
         </div>
       </motion.div>

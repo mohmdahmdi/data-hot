@@ -14,7 +14,7 @@ const GRID_COLS = 'grid-cols-[1fr_120px_120px_100px_220px]';
 
 const STATUS_META: Record<string, string> = {
   draft: 'border-border text-foreground-muted',
-  published: 'bg-black text-white border-black',
+  published: 'bg-foreground text-background border-foreground',
   archived: 'border-border text-foreground-muted',
   under_review: 'border-foreground text-foreground',
 };
@@ -44,14 +44,14 @@ const DatasetsModerationTable = ({ datasets, isLoading }: DatasetsModerationTabl
   return (
     <div className="flex-1 bg-surface border border-border border-t-0">
       <div
-        className={`grid ${GRID_COLS} bg-black text-xs font-semibold uppercase tracking-wide text-white h-12`}
+        className={`grid ${GRID_COLS} bg-foreground text-xs font-semibold uppercase tracking-wide text-background h-12`}
       >
-        <div className="flex items-center border-r border-neutral-800 px-5">Dataset</div>
-        <div className="flex items-center justify-center border-r border-neutral-800">Status</div>
-        <div className="flex items-center justify-center border-r border-neutral-800">
+        <div className="flex items-center border-r border-background/20 px-5">Dataset</div>
+        <div className="flex items-center justify-center border-r border-background/20">Status</div>
+        <div className="flex items-center justify-center border-r border-background/20">
           Visibility
         </div>
-        <div className="flex items-center justify-center border-r border-neutral-800">Records</div>
+        <div className="flex items-center justify-center border-r border-background/20">Records</div>
         <div className="flex items-center justify-center">Actions</div>
       </div>
 

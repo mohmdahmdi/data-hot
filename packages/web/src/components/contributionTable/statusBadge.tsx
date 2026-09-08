@@ -5,7 +5,7 @@ export function StatusBadge({ status }: { status: DatasetStatus }) {
   switch (status) {
     case 'Verified':
       return (
-        <div className="flex items-center gap-2 bg-black px-3 py-1.5 text-xs font-medium text-white">
+        <div className="flex items-center gap-2 bg-foreground px-3 py-1.5 text-xs font-medium text-background">
           <FiCheckCircle className="h-3.5 w-3.5" />
           Verified
         </div>
@@ -13,7 +13,7 @@ export function StatusBadge({ status }: { status: DatasetStatus }) {
 
     case 'Pending':
       return (
-        <div className="flex items-center gap-2 border border-neutral-300 px-3 py-1.5 text-xs text-neutral-700">
+        <div className="flex items-center gap-2 border border-border px-3 py-1.5 text-xs text-foreground">
           <FiClock className="h-3.5 w-3.5" />
           Pending
         </div>
@@ -21,7 +21,7 @@ export function StatusBadge({ status }: { status: DatasetStatus }) {
 
     case 'Draft':
       return (
-        <div className="flex items-center gap-2 border border-neutral-300 px-3 py-1.5 text-xs text-neutral-700">
+        <div className="flex items-center gap-2 border border-border px-3 py-1.5 text-xs text-foreground">
           <FiFileText className="h-3.5 w-3.5" />
           Draft
         </div>
@@ -29,7 +29,7 @@ export function StatusBadge({ status }: { status: DatasetStatus }) {
 
     case 'Archived':
       return (
-        <div className="flex items-center gap-2 border border-neutral-300 px-3 py-1.5 text-xs text-neutral-500">
+        <div className="flex items-center gap-2 border border-border px-3 py-1.5 text-xs text-foreground-muted">
           <FiArchive className="h-3.5 w-3.5" />
           Archived
         </div>

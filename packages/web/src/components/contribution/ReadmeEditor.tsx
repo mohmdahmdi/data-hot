@@ -7,11 +7,11 @@ interface Props {
 
 const ReadmeEditor = ({ value, onChange }: Props) => {
   return (
-    <section className="border border-gray-300 bg-white p-6">
+    <section className="border border-border bg-surface p-6">
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-gray-900">README.md</h2>
+        <h2 className="text-lg font-semibold text-foreground">README.md</h2>
 
-        <span className="border border-gray-300 px-2 py-1 text-xs text-gray-500">Markdown</span>
+        <span className="border border-border px-2 py-1 text-xs text-foreground-muted">Markdown</span>
       </div>
 
       <textarea
@@ -33,7 +33,7 @@ Describe the dataset...
 Example usage...
 
 `}
-        className="w-full border border-gray-300 p-4 font-jetbrains text-sm text-gray-900 outline-none focus:border-black"
+        className="w-full border border-border p-4 font-jetbrains text-sm text-foreground outline-none focus:border-foreground"
       />
     </section>
   );

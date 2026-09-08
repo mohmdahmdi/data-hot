@@ -33,7 +33,7 @@ const TextArea = (props: Props) => {
       <label
         htmlFor={props.label}
         className={clsx(
-          `text-sm font-medium text-neutral-300 transition-all duration-200 ease-in-out pointer-events-none`,
+          `text-sm font-medium text-foreground-muted transition-all duration-200 ease-in-out pointer-events-none`,
           props.dynamicLabel && 'absolute z-10',
           props.dynamicLabel && !hasValue && 'top-3 left-3',
           props.dynamicLabel &&
@@ -61,19 +61,19 @@ const TextArea = (props: Props) => {
         placeholder={props.dynamicLabel ? ' ' : props.placeholder}
         className={clsx(
           'w-full px-4 py-2 rounded-lg border transition-all duration-200',
-          'bg-neutral-900/50 text-white placeholder-neutral-500',
-          'focus:outline-none  focus:border-primary-500/50',
+          'bg-surface text-foreground placeholder:text-foreground-muted',
+          'focus:outline-none focus:border-foreground',
           'resize-y min-h-[80px]',
-          props.disabled && 'opacity-50 cursor-not-allowed bg-neutral-800',
+          props.disabled && 'opacity-50 cursor-not-allowed bg-surface-secondary',
           props.error
             ? 'border-red-500 focus:border-red-500'
-            : 'border-neutral-600 focus:border-primary-500',
+            : 'border-border focus:border-foreground',
           props.dynamicLabel && 'pt-3 pb-2',
         )}
       />
 
       {props.maxLength && (
-        <div className="text-right text-xs text-neutral-500 mt-1">
+        <div className="text-right text-xs text-foreground-muted mt-1">
           {internalValue.length} / {props.maxLength}
         </div>
       )}

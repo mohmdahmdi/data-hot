@@ -5,7 +5,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import ReactQueryProvider from '../providers/ReactQueryProvider';
 import { AuthProvider } from '../providers/AuthProvider';
 import { ThemeProvider } from '../providers/ThemeProvider';
-import { ToastContainer } from 'react-toastify';
+import { ThemedToasts } from '../providers/ThemedToasts';
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`;
 
@@ -24,8 +24,9 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Datahot',
-  description: 'Version-controlled datasets, Parquet-backed storage, and real lineage.',
+  title: 'DataHot — version control for datasets',
+  description:
+    'Publish versioned datasets, collect rows through public forms, and review every contribution before it goes live. Parquet-backed storage. No CSV emails.',
 };
 
 export default function RootLayout({
@@ -43,7 +44,7 @@ export default function RootLayout({
           <ReactQueryProvider>
             <AuthProvider>
               {children}
-              <ToastContainer position="top-right" theme="light" />
+              <ThemedToasts />
             </AuthProvider>
           </ReactQueryProvider>
         </ThemeProvider>

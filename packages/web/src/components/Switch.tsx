@@ -48,7 +48,7 @@ export function Switch({
       className={clsx(
         'relative rounded-full transition-all duration-200',
         sizeClasses[size],
-        value ? 'bg-black' : 'bg-neutral-300',
+        value ? 'bg-foreground' : 'bg-border',
         disabled && 'opacity-50 cursor-not-allowed',
         !disabled && 'cursor-pointer',
         className,
@@ -56,7 +56,7 @@ export function Switch({
     >
       <span
         className={clsx(
-          'absolute top-0.5 left-0.5 bg-white rounded-full transition-transform duration-200',
+          'absolute top-0.5 left-0.5 bg-background rounded-full transition-transform duration-200',
           knobSizeClasses[size],
           value && translateClasses[size],
         )}

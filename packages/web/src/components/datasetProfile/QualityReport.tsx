@@ -11,43 +11,66 @@ import {
   FaDownload,
 } from 'react-icons/fa';
 import { Panel, CornerMarks } from '../decorative/decorative';
+import { useTheme } from '@/providers/ThemeProvider';
 
-// ---------------------------------------------------------------------------
-// Monochrome echarts tokens — everything on this tab draws from this palette
-// ---------------------------------------------------------------------------
-const INK = '#000000';
-const G900 = '#171717';
-const G700 = '#404040';
-const G500 = '#737373';
-const G400 = '#a3a3a3';
-const G300 = '#d4d4d4';
-const G200 = '#e5e5e5';
-const G100 = '#f5f5f5';
+function chartPalette() {
+  const dark =
+    typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
+  if (dark) {
+    return {
+      INK: '#eaeaea',
+      G700: '#a6a6a6',
+      G500: '#a6a6a6',
+      G400: '#828282',
+      G300: '#333333',
+      G200: '#262626',
+      G100: '#1d1d1d',
+      PAPER: '#0e0e0e',
+    };
+  }
+  return {
+    INK: '#141414',
+    G700: '#585858',
+    G500: '#585858',
+    G400: '#828282',
+    G300: '#e0e0e0',
+    G200: '#eaeaea',
+    G100: '#f6f6f6',
+    PAPER: '#ffffff',
+  };
+}
 
-const baseTextStyle = { fontFamily: 'inherit', color: G700, fontSize: 10 };
+function tooltipBase() {
+  const { INK, PAPER } = chartPalette();
+  return {
+    backgroundColor: INK,
+    borderWidth: 0,
+    borderRadius: 0,
+    padding: [6, 10] as [number, number],
+    textStyle: { color: PAPER, fontSize: 11 },
+    extraCssText: 'box-shadow:none;',
+  };
+}
 
-const tooltipBase = {
-  backgroundColor: INK,
-  borderWidth: 0,
-  borderRadius: 0,
-  padding: [6, 10] as [number, number],
-  textStyle: { color: '#fff', fontSize: 11 },
-  extraCssText: 'box-shadow:none;',
-};
+function catAxisBase() {
+  const { G300, G500 } = chartPalette();
+  return {
+    axisLine: { lineStyle: { color: G300 } },
+    axisTick: { show: false },
+    axisLabel: { color: G500, fontSize: 10 },
+    splitLine: { show: false },
+  };
+}
 
-const catAxisBase = {
-  axisLine: { lineStyle: { color: G300 } },
-  axisTick: { show: false },
-  axisLabel: { color: G500, fontSize: 10 },
-  splitLine: { show: false },
-};
-
-const valAxisBase = {
-  axisLine: { show: false },
-  axisTick: { show: false },
-  axisLabel: { color: G500, fontSize: 10 },
-  splitLine: { lineStyle: { color: G100 } },
-};
+function valAxisBase() {
+  const { G500, G100 } = chartPalette();
+  return {
+    axisLine: { show: false },
+    axisTick: { show: false },
+    axisLabel: { color: G500, fontSize: 10 },
+    splitLine: { lineStyle: { color: G100 } },
+  };
+}
 
 // ---------------------------------------------------------------------------
 // Mock analytical data — wire to your quality-scan API
@@ -222,9 +245,9 @@ const CHECKS: { label: string; detail: string; severity: Severity; affected?: st
 ];
 
 const SEVERITY_META: Record<Severity, { icon: React.ReactNode; class: string; label: string }> = {
-  pass: { icon: <FaCheckCircle />, class: 'text-black', label: 'Pass' },
-  warning: { icon: <FaExclamationTriangle />, class: 'text-neutral-500', label: 'Warning' },
-  fail: { icon: <FaTimesCircle />, class: 'text-neutral-800', label: 'Fail' },
+  pass: { icon: <FaCheckCircle />, class: 'text-foreground', label: 'Pass' },
+  warning: { icon: <FaExclamationTriangle />, class: 'text-foreground-muted', label: 'Warning' },
+  fail: { icon: <FaTimesCircle />, class: 'text-foreground', label: 'Fail' },
 };
 
 const OUTLIER_ROWS: {
@@ -275,6 +298,7 @@ const OUTLIER_ROWS: {
 // Chart option builders
 // ---------------------------------------------------------------------------
 function gaugeOption(value: number) {
+  const { INK, G300, G400 } = chartPalette();
   return {
     series: [
       {
@@ -316,8 +340,9 @@ function gaugeOption(value: number) {
 }
 
 function radarOption() {
+  const { INK, G500, G400, G200, G100, PAPER } = chartPalette();
   return {
-    tooltip: { ...tooltipBase },
+    tooltip: { ...tooltipBase() },
     legend: {
       bottom: 0,
       icon: 'rect',
@@ -333,7 +358,7 @@ function radarOption() {
       axisName: { color: G500, fontSize: 10 },
       axisLine: { lineStyle: { color: G200 } },
       splitLine: { lineStyle: { color: G200 } },
-      splitArea: { areaStyle: { color: ['#fff', G100] } },
+      splitArea: { areaStyle: { color: [PAPER, G100] } },
     },
     series: [
       {
@@ -344,7 +369,7 @@ function radarOption() {
             name: 'Current',
             lineStyle: { color: INK, width: 2 },
             itemStyle: { color: INK },
-            areaStyle: { color: 'rgba(0,0,0,0.12)' },
+            areaStyle: { color: INK + '1f' },
           },
           {
             value: DIMENSIONS.map((d) => d.target),
@@ -360,17 +385,18 @@ function radarOption() {
 }
 
 function trendOption() {
+  const { INK, G400, G500, PAPER } = chartPalette();
   const scores = SCORE_TREND.map((s) => s.score);
   const avg = Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 10) / 10;
   return {
-    tooltip: { ...tooltipBase, trigger: 'axis' },
+    tooltip: { ...tooltipBase(), trigger: 'axis' },
     grid: { left: 32, right: 16, top: 16, bottom: 24 },
     xAxis: {
       type: 'category',
       data: SCORE_TREND.map((s) => s.version),
-      ...catAxisBase,
+      ...catAxisBase(),
     },
-    yAxis: { type: 'value', min: 80, max: 100, ...valAxisBase },
+    yAxis: { type: 'value', min: 80, max: 100, ...valAxisBase() },
     series: [
       {
         type: 'line',
@@ -379,7 +405,7 @@ function trendOption() {
         symbol: 'circle',
         symbolSize: 6,
         lineStyle: { color: INK, width: 2 },
-        itemStyle: { color: INK, borderWidth: 2, borderColor: '#fff' },
+        itemStyle: { color: INK, borderWidth: 2, borderColor: PAPER },
         areaStyle: {
           color: {
             type: 'linear',
@@ -388,8 +414,8 @@ function trendOption() {
             x2: 0,
             y2: 1,
             colorStops: [
-              { offset: 0, color: 'rgba(0,0,0,0.12)' },
-              { offset: 1, color: 'rgba(0,0,0,0)' },
+              { offset: 0, color: INK + '1f' },
+              { offset: 1, color: INK + '00' },
             ],
           },
         },
@@ -405,11 +431,12 @@ function trendOption() {
 }
 
 function completenessOption() {
+  const { INK, G300, G400, G500, G700 } = chartPalette();
   const sorted = [...COLUMN_COMPLETENESS];
   return {
-    tooltip: { ...tooltipBase, trigger: 'axis', axisPointer: { type: 'shadow' } },
+    tooltip: { ...tooltipBase(), trigger: 'axis', axisPointer: { type: 'shadow' } },
     grid: { left: 130, right: 40, top: 10, bottom: 20 },
-    xAxis: { type: 'value', min: 0, max: 100, ...valAxisBase },
+    xAxis: { type: 'value', min: 0, max: 100, ...valAxisBase() },
     yAxis: {
       type: 'category',
       data: sorted.map((c) => c.field),
@@ -444,17 +471,19 @@ function completenessOption() {
 }
 
 function histogramOption(field: NumericField) {
+  const { INK, G300 } = chartPalette();
+  const cats = catAxisBase();
   const h = FIELD_HISTOGRAM[field];
   return {
-    tooltip: { ...tooltipBase, trigger: 'axis', axisPointer: { type: 'shadow' } },
+    tooltip: { ...tooltipBase(), trigger: 'axis', axisPointer: { type: 'shadow' } },
     grid: { left: 44, right: 16, top: 16, bottom: 28 },
     xAxis: {
       type: 'category',
       data: h.bins,
-      ...catAxisBase,
-      axisLabel: { ...catAxisBase.axisLabel, rotate: 0 },
+      ...cats,
+      axisLabel: { ...cats.axisLabel, rotate: 0 },
     },
-    yAxis: { type: 'value', ...valAxisBase },
+    yAxis: { type: 'value', ...valAxisBase() },
     series: [
       {
         type: 'bar',
@@ -469,11 +498,12 @@ function histogramOption(field: NumericField) {
 }
 
 function correlationOption() {
+  const { INK, G100, G300, G400, G500, PAPER } = chartPalette();
   const data: [number, number, number][] = [];
   CORR_MATRIX.forEach((row, y) => row.forEach((v, x) => data.push([x, y, v])));
   return {
     tooltip: {
-      ...tooltipBase,
+      ...tooltipBase(),
       formatter: (p: { data: [number, number, number] }) =>
         `${CORR_VARS[p.data[0]]} × ${CORR_VARS[p.data[1]]}<br/>r = ${p.data[2].toFixed(2)}`,
     },
@@ -504,21 +534,23 @@ function correlationOption() {
       {
         type: 'heatmap',
         data,
-        itemStyle: { borderColor: '#fff', borderWidth: 2 },
+        itemStyle: { borderColor: PAPER, borderWidth: 2 },
       },
     ],
   };
 }
 
 function icd10Option() {
+  const { INK, G300, G700 } = chartPalette();
+  const vals = valAxisBase();
   const sorted = [...TOP_ICD10].sort((a, b) => a.pct - b.pct);
   return {
-    tooltip: { ...tooltipBase, trigger: 'axis', axisPointer: { type: 'shadow' } },
+    tooltip: { ...tooltipBase(), trigger: 'axis', axisPointer: { type: 'shadow' } },
     grid: { left: 60, right: 40, top: 10, bottom: 20 },
     xAxis: {
       type: 'value',
-      ...valAxisBase,
-      axisLabel: { ...valAxisBase.axisLabel, formatter: '{value}%' },
+      ...vals,
+      axisLabel: { ...vals.axisLabel, formatter: '{value}%' },
     },
     yAxis: {
       type: 'category',
@@ -541,8 +573,8 @@ function icd10Option() {
 
 // ---------------------------------------------------------------------------
 const StatCell = ({ label, value }: { label: string; value: string }) => (
-  <div className="border border-neutral-200 px-3 py-2">
-    <p className="text-[9px] tracking-widest text-neutral-400">{label}</p>
+  <div className="border border-border px-3 py-2">
+    <p className="text-[9px] tracking-widest text-foreground-muted">{label}</p>
     <p className="text-sm font-mono tabular-nums mt-0.5">{value}</p>
   </div>
 );
@@ -553,30 +585,31 @@ const fadeUp = {
 };
 
 const QualityReportTab = () => {
+  const { theme } = useTheme();
   const [field, setField] = useState<NumericField>('los_days');
   const stats = FIELD_STATS[field];
 
-  const gaugeOpt = useMemo(() => gaugeOption(OVERALL_SCORE), []);
-  const radarOpt = useMemo(() => radarOption(), []);
-  const trendOpt = useMemo(() => trendOption(), []);
-  const completenessOpt = useMemo(() => completenessOption(), []);
-  const histOpt = useMemo(() => histogramOption(field), [field]);
-  const corrOpt = useMemo(() => correlationOption(), []);
-  const icdOpt = useMemo(() => icd10Option(), []);
+  const gaugeOpt = useMemo(() => gaugeOption(OVERALL_SCORE), [theme]);
+  const radarOpt = useMemo(() => radarOption(), [theme]);
+  const trendOpt = useMemo(() => trendOption(), [theme]);
+  const completenessOpt = useMemo(() => completenessOption(), [theme]);
+  const histOpt = useMemo(() => histogramOption(field), [field, theme]);
+  const corrOpt = useMemo(() => correlationOption(), [theme]);
+  const icdOpt = useMemo(() => icd10Option(), [theme]);
 
   return (
     <div className="flex flex-col gap-y-6">
       {/* Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <p className="text-xs text-neutral-500">
-          Sample basis: <span className="text-neutral-700">{SAMPLE_SIZE}</span>
+        <p className="text-xs text-foreground-muted">
+          Sample basis: <span className="text-foreground">{SAMPLE_SIZE}</span>
         </p>
         <div className="flex items-center gap-x-2">
-          <button className="flex items-center gap-x-1.5 text-xs text-neutral-500 hover:text-black transition-colors">
+          <button className="flex items-center gap-x-1.5 text-xs text-foreground-muted hover:text-foreground transition-colors">
             <FaDownload className="text-[10px]" />
             Export report (CSV)
           </button>
-          <button className="flex items-center gap-x-1.5 text-xs px-2.5 py-1 border border-neutral-300 hover:border-black hover:text-black text-neutral-500 transition-colors">
+          <button className="flex items-center gap-x-1.5 text-xs px-2.5 py-1 border border-border hover:border-foreground hover:text-foreground text-foreground-muted transition-colors">
             <FaSyncAlt className="text-[10px]" />
             Rescan
           </button>
@@ -589,11 +622,11 @@ const QualityReportTab = () => {
         transition={{ duration: 0.35 }}
         className="grid grid-cols-1 lg:grid-cols-[220px_1fr_1fr] gap-4"
       >
-        <div className="relative border border-neutral-200 p-4 flex flex-col items-center justify-center">
+        <div className="relative border border-border p-4 flex flex-col items-center justify-center">
           <CornerMarks />
           <ReactECharts option={gaugeOpt} style={{ height: 150, width: 150 }} />
-          <p className="text-[10px] tracking-widest text-neutral-400 mt-1">OVERALL SCORE</p>
-          <p className="text-[10px] text-neutral-400 mt-1">Last scanned 2026-01-15 04:00</p>
+          <p className="text-[10px] tracking-widest text-foreground-muted mt-1">OVERALL SCORE</p>
+          <p className="text-[10px] text-foreground-muted mt-1">Last scanned 2026-01-15 04:00</p>
         </div>
 
         <Panel title="SCORE BY DIMENSION">
@@ -624,7 +657,7 @@ const QualityReportTab = () => {
             <select
               value={field}
               onChange={(e) => setField(e.target.value as NumericField)}
-              className="text-[10px] border border-neutral-300 px-2 py-1 bg-white focus:outline-none focus:border-black"
+              className="text-[10px] border border-border px-2 py-1 bg-surface focus:outline-none focus:border-foreground"
             >
               {(Object.keys(FIELD_LABELS) as NumericField[]).map((f) => (
                 <option key={f} value={f}>
@@ -642,7 +675,7 @@ const QualityReportTab = () => {
             <StatCell label="P95" value={stats.p95.toLocaleString()} />
             <StatCell label="P99" value={stats.p99.toLocaleString()} />
           </div>
-          <p className="text-[10px] text-neutral-400 mt-2">
+          <p className="text-[10px] text-foreground-muted mt-2">
             Range {stats.min.toLocaleString()}–{stats.max.toLocaleString()} {stats.unit} · gray bins
             beyond {stats.zThreshold}σ flagged as outliers ({stats.outlierCount} rows,{' '}
             {stats.outlierPct})
@@ -651,7 +684,7 @@ const QualityReportTab = () => {
 
         <Panel title="FIELD CORRELATION (PEARSON r)">
           <ReactECharts option={corrOpt} style={{ height: 190 }} />
-          <div className="flex flex-col gap-y-1 mt-3 text-[10px] text-neutral-500">
+          <div className="flex flex-col gap-y-1 mt-3 text-[10px] text-foreground-muted">
             <p>los_days × total_charge_usd = 0.71 — longer stays track closely with cost</p>
             <p>los_days × readmit_90d = 0.34 — weak positive association with readmission</p>
             <p>total_charge_usd × readmit_90d = 0.28 — weak positive association</p>
@@ -670,12 +703,12 @@ const QualityReportTab = () => {
       <motion.div {...fadeUp} transition={{ duration: 0.35, delay: 0.2 }}>
         <Panel
           title="FLAGGED OUTLIERS"
-          action={<span className="text-[10px] text-neutral-400">{OUTLIER_ROWS.length} shown</span>}
+          action={<span className="text-[10px] text-foreground-muted">{OUTLIER_ROWS.length} shown</span>}
         >
           <div className="overflow-x-auto -mx-4">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-[9px] tracking-widest text-neutral-400 border-b border-neutral-100">
+                <tr className="text-left text-[9px] tracking-widest text-foreground-muted border-b border-border">
                   <th className="px-4 py-2 font-medium">ENCOUNTER_ID</th>
                   <th className="px-4 py-2 font-medium">FIELD</th>
                   <th className="px-4 py-2 font-medium">VALUE</th>
@@ -687,15 +720,15 @@ const QualityReportTab = () => {
                 {OUTLIER_ROWS.map((r) => (
                   <tr
                     key={r.encounterId}
-                    className="border-b border-neutral-50 hover:bg-neutral-50"
+                    className="border-b border-neutral-50 hover:bg-surface-secondary"
                   >
-                    <td className="px-4 py-2 font-jetbrains text-black whitespace-nowrap">
+                    <td className="px-4 py-2 font-jetbrains text-foreground whitespace-nowrap">
                       {r.encounterId}
                     </td>
                     <td className="px-4 py-2 font-mono">{r.field}</td>
                     <td className="px-4 py-2 tabular-nums">{r.value}</td>
                     <td className="px-4 py-2 tabular-nums">{r.zScore}</td>
-                    <td className="px-4 py-2 text-neutral-500">{r.reason}</td>
+                    <td className="px-4 py-2 text-foreground-muted">{r.reason}</td>
                   </tr>
                 ))}
               </tbody>
@@ -709,12 +742,12 @@ const QualityReportTab = () => {
         <Panel
           title="VALIDATION CHECKS"
           action={
-            <span className="text-[10px] text-neutral-400">
+            <span className="text-[10px] text-foreground-muted">
               {CHECKS.filter((c) => c.severity === 'pass').length} / {CHECKS.length} passing
             </span>
           }
         >
-          <ul className="flex flex-col divide-y divide-neutral-100 -mx-4">
+          <ul className="flex flex-col divide-y divide-border -mx-4">
             {CHECKS.map((c) => (
               <li key={c.label} className="flex items-start gap-x-3 px-4 py-2.5">
                 <span className={`mt-0.5 text-sm flex-shrink-0 ${SEVERITY_META[c.severity].class}`}>
@@ -726,19 +759,19 @@ const QualityReportTab = () => {
                     <span
                       className={`text-[9px] px-1.5 py-0.5 border ${
                         c.severity === 'pass'
-                          ? 'border-neutral-200 text-neutral-400'
+                          ? 'border-border text-foreground-muted'
                           : c.severity === 'warning'
-                            ? 'border-neutral-400 text-neutral-600'
-                            : 'border-black text-black'
+                            ? 'border-border text-foreground-muted'
+                            : 'border-foreground text-foreground'
                       }`}
                     >
                       {SEVERITY_META[c.severity].label}
                     </span>
                   </div>
-                  <p className="text-xs text-neutral-500 mt-0.5">{c.detail}</p>
+                  <p className="text-xs text-foreground-muted mt-0.5">{c.detail}</p>
                 </div>
                 {c.affected && (
-                  <span className="text-[10px] text-neutral-500 font-mono flex-shrink-0">
+                  <span className="text-[10px] text-foreground-muted font-mono flex-shrink-0">
                     {c.affected}
                   </span>
                 )}

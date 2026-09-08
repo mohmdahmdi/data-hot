@@ -27,7 +27,7 @@ const OptionsEditor = ({
     <div>
       <div className="flex gap-2">
         <input
-          className="flex-1 border border-gray-300 px-2 py-1.5 text-xs text-gray-900 outline-none focus:border-black"
+          className="flex-1 border border-border px-2 py-1.5 text-xs text-foreground outline-none focus:border-foreground"
           placeholder="Add an option and press Enter"
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -41,7 +41,7 @@ const OptionsEditor = ({
         <button
           type="button"
           onClick={addOption}
-          className="flex items-center justify-center bg-black px-3 text-white hover:bg-neutral-800"
+          className="flex items-center justify-center bg-foreground px-3 text-background hover:opacity-80"
         >
           <FaPlus size={10} />
         </button>
@@ -52,13 +52,13 @@ const OptionsEditor = ({
           {options.map((option) => (
             <span
               key={option}
-              className="flex items-center gap-1.5 border border-gray-300 px-2 py-1 text-[11px] font-jetbrains text-gray-600"
+              className="flex items-center gap-1.5 border border-border px-2 py-1 text-[11px] font-jetbrains text-foreground-muted"
             >
               {option}
               <button
                 type="button"
                 onClick={() => removeOption(option)}
-                className="text-gray-400 hover:text-black"
+                className="text-foreground-muted hover:text-foreground"
               >
                 <FaTimes size={9} />
               </button>
@@ -68,7 +68,7 @@ const OptionsEditor = ({
       )}
 
       {options.length < 2 && (
-        <p className="mt-1.5 text-[11px] text-gray-400">Add at least 2 options.</p>
+        <p className="mt-1.5 text-[11px] text-foreground-muted">Add at least 2 options.</p>
       )}
     </div>
   );

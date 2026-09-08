@@ -313,22 +313,22 @@ const AVATAR_CACHE: Record<string, string> = Object.fromEntries(
 const NodeIcon = ({ node }: { node: LineageNode }) => {
   if (node.type === 'created') {
     return (
-      <span className="h-5 w-5 rounded-full bg-black flex items-center justify-center">
-        <FaSeedling className="text-white text-[10px]" />
+      <span className="h-5 w-5 rounded-full bg-foreground flex items-center justify-center">
+        <FaSeedling className="text-background text-[10px]" />
       </span>
     );
   }
   if (node.type === 'merge') {
     return (
-      <span className="h-5 w-5 bg-black rotate-45 flex items-center justify-center">
-        <FaCodeMerge className="text-white text-[9px] -rotate-45" />
+      <span className="h-5 w-5 bg-foreground rotate-45 flex items-center justify-center">
+        <FaCodeMerge className="text-background text-[9px] -rotate-45" />
       </span>
     );
   }
   return (
     <span
-      className={`h-3.5 w-3.5 rounded-full bg-white border-2 ${
-        node.lane === 0 ? 'border-black' : 'border-gray-400'
+      className={`h-3.5 w-3.5 rounded-full bg-surface border-2 ${
+        node.lane === 0 ? 'border-foreground' : 'border-foreground-muted'
       }`}
     />
   );
@@ -353,7 +353,7 @@ const Page = () => {
           title="Lineage"
           topClass="font-jetbrains font-light mb-2"
           subtitle={
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-foreground-muted">
               global_hospital_records · full lifecycle from origin to current version
             </p>
           }
@@ -365,8 +365,8 @@ const Page = () => {
               onClick={() => setActiveLane(l)}
               className={`text-xs px-3 py-1.5 border ${
                 activeLane === l
-                  ? 'bg-black text-white border-black'
-                  : 'border-gray-300 text-gray-500 hover:border-gray-400'
+                  ? 'bg-foreground text-background border-foreground'
+                  : 'border-border text-foreground-muted hover:border-foreground-muted'
               }`}
             >
               {l === 'all' ? 'All Lineage' : l === 0 ? 'Main Branch' : LANES[l].name}
@@ -385,43 +385,43 @@ const Page = () => {
         ].map((s) => (
           <div
             key={s.label}
-            className="border border-gray-200 bg-white p-4 flex items-center gap-x-3"
+            className="border border-border bg-surface p-4 flex items-center gap-x-3"
           >
-            <span className="h-9 w-9 flex items-center justify-center bg-black text-white flex-shrink-0">
+            <span className="h-9 w-9 flex items-center justify-center bg-foreground text-background flex-shrink-0">
               {s.icon}
             </span>
             <div>
               <p className="text-lg font-medium leading-none">{s.value}</p>
-              <p className="text-[10px] text-gray-500 mt-1">{s.label}</p>
+              <p className="text-[10px] text-foreground-muted mt-1">{s.label}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* Legend */}
-      <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6 pt-4 border-t border-gray-100 text-xs text-gray-500">
+      <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6 pt-4 border-t border-border text-xs text-foreground-muted">
         <span className="flex items-center gap-x-1.5">
-          <span className="h-4 w-4 rounded-full bg-black flex items-center justify-center">
-            <FaSeedling className="text-white text-[8px]" />
+          <span className="h-4 w-4 rounded-full bg-foreground flex items-center justify-center">
+            <FaSeedling className="text-background text-[8px]" />
           </span>
           Dataset created
         </span>
         <span className="flex items-center gap-x-1.5">
-          <span className="h-3 w-3 rounded-full bg-white border-2 border-black" />
+          <span className="h-3 w-3 rounded-full bg-surface border-2 border-foreground" />
           Version commit
         </span>
         <span className="flex items-center gap-x-1.5">
-          <span className="h-4 w-4 bg-black rotate-45 flex items-center justify-center">
-            <FaCodeMerge className="text-white text-[7px] -rotate-45" />
+          <span className="h-4 w-4 bg-foreground rotate-45 flex items-center justify-center">
+            <FaCodeMerge className="text-background text-[7px] -rotate-45" />
           </span>
           Merge
         </span>
         <span className="flex items-center gap-x-1.5">
-          <FaCodeFork className="text-gray-400" />
+          <FaCodeFork className="text-foreground-muted" />
           Fork point
         </span>
         <span className="flex items-center gap-x-1.5">
-          <span className="h-2 w-2 rounded-full bg-black animate-pulse" />
+          <span className="h-2 w-2 rounded-full bg-foreground animate-pulse" />
           Current version
         </span>
       </div>
@@ -441,7 +441,7 @@ const Page = () => {
                 }}
               >
                 <div className="flex items-center gap-x-1.5">
-                  <span className="text-[9px] tracking-widest text-gray-400">
+                  <span className="text-[9px] tracking-widest text-foreground-muted">
                     {LANES[lane].role}
                   </span>
                 </div>
@@ -459,7 +459,7 @@ const Page = () => {
             {NODES.filter((n) => n.lane === 0).map((n) => (
               <div
                 key={`sep-${n.id}`}
-                className="absolute left-0 right-0 border-t border-gray-50"
+                className="absolute left-0 right-0 border-t border-border"
                 style={{ top: rowY(n.row) }}
               />
             ))}
@@ -482,7 +482,7 @@ const Page = () => {
                       key={`${pid}-${child.id}`}
                       d={connectorPath(parent, child)}
                       fill="none"
-                      stroke={parent.lane === 0 && child.lane === 0 ? '#000' : '#9ca3af'}
+                      stroke={parent.lane === 0 && child.lane === 0 ? 'var(--color-foreground)' : 'var(--color-foreground-muted)'}
                       strokeWidth={parent.lane === 0 && child.lane === 0 ? 2 : 1.5}
                       strokeDasharray={child.type === 'merge' && crossLane ? '4 3' : undefined}
                       opacity={dimmed ? 0.15 : 1}
@@ -509,7 +509,7 @@ const Page = () => {
                     }}
                   >
                     {node.current && (
-                      <span className="absolute inset-0 -m-2 rounded-full bg-black/20 animate-ping" />
+                      <span className="absolute inset-0 -m-2 rounded-full bg-foreground/20 animate-ping" />
                     )}
                     <NodeIcon node={node} />
                   </div>
@@ -517,7 +517,7 @@ const Page = () => {
                   {/* card */}
                   <div
                     className={`absolute transition-opacity border p-3 ${
-                      node.current ? 'border-black bg-gray-50' : 'border-gray-200 bg-white'
+                      node.current ? 'border-foreground bg-surface-secondary' : 'border-border bg-surface'
                     }`}
                     style={{
                       left: cardLeft,
@@ -527,19 +527,19 @@ const Page = () => {
                     }}
                   >
                     <div className="flex items-center justify-between gap-x-2">
-                      <span className="text-[9px] px-1.5 py-0.5 bg-gray-100 text-gray-500 font-mono">
+                      <span className="text-[9px] px-1.5 py-0.5 bg-surface-secondary text-foreground-muted font-mono">
                         {node.version}
                       </span>
                       {node.current && (
-                        <span className="text-[9px] text-black font-medium">YOU ARE HERE</span>
+                        <span className="text-[9px] text-foreground font-medium">YOU ARE HERE</span>
                       )}
                       {node.active && !node.current && (
-                        <span className="text-[9px] text-gray-400 flex items-center gap-x-1">
-                          <FaCircle className="text-black text-[5px]" />
+                        <span className="text-[9px] text-foreground-muted flex items-center gap-x-1">
+                          <FaCircle className="text-foreground text-[5px]" />
                           active
                         </span>
                       )}
-                      {node.pending && <span className="text-[9px] text-gray-400">pending</span>}
+                      {node.pending && <span className="text-[9px] text-foreground-muted">pending</span>}
                     </div>
 
                     <p className="text-xs font-medium mt-1.5 leading-snug line-clamp-2">
@@ -549,12 +549,12 @@ const Page = () => {
                     <div className="flex items-center gap-x-1.5 mt-2">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <div
-                        className="h-4 w-4 rounded-full bg-gray-100 overflow-hidden flex-shrink-0"
+                        className="h-4 w-4 rounded-full bg-surface-secondary overflow-hidden flex-shrink-0"
                         dangerouslySetInnerHTML={{ __html: AVATAR_CACHE[node.author] }}
                       />
-                      <span className="text-[10px] text-gray-500">{node.author}</span>
-                      <span className="text-[10px] text-gray-300">·</span>
-                      <span className="text-[10px] text-gray-400 flex items-center gap-x-1">
+                      <span className="text-[10px] text-foreground-muted">{node.author}</span>
+                      <span className="text-[10px] text-foreground-muted">·</span>
+                      <span className="text-[10px] text-foreground-muted flex items-center gap-x-1">
                         <FaCalendarAlt className="text-[8px]" />
                         {node.date}
                       </span>
@@ -563,7 +563,7 @@ const Page = () => {
                     {node.meta && (
                       <p
                         className={`text-[10px] mt-1.5 ${
-                          node.metaTone === 'green' ? 'text-gray-800 font-medium' : 'text-gray-400'
+                          node.metaTone === 'green' ? 'text-foreground font-medium' : 'text-foreground-muted'
                         }`}
                       >
                         {node.meta}
@@ -571,21 +571,21 @@ const Page = () => {
                     )}
 
                     {node.mergedFrom && (
-                      <div className="mt-2 flex items-center gap-x-1 text-[10px] text-gray-500 border-t border-gray-100 pt-2">
-                        <FaCodeMerge className="text-gray-400" />
+                      <div className="mt-2 flex items-center gap-x-1 text-[10px] text-foreground-muted border-t border-border pt-2">
+                        <FaCodeMerge className="text-foreground-muted" />
                         Merged from{' '}
-                        <span className="text-black font-medium truncate">{node.mergedFrom}</span>
+                        <span className="text-foreground font-medium truncate">{node.mergedFrom}</span>
                       </div>
                     )}
 
                     {node.forkBadge && (
                       <button
                         onClick={() => setActiveLane(node.forkBadge!.lane)}
-                        className="mt-2 flex items-center gap-x-1 text-[10px] text-gray-500 border-t border-gray-100 pt-2 hover:text-black"
+                        className="mt-2 flex items-center gap-x-1 text-[10px] text-foreground-muted border-t border-border pt-2 hover:text-foreground"
                       >
-                        <FaCodeFork className="text-gray-400" />
+                        <FaCodeFork className="text-foreground-muted" />
                         Forked →{' '}
-                        <span className="text-black font-medium truncate">
+                        <span className="text-foreground font-medium truncate">
                           {node.forkBadge.name}
                         </span>
                       </button>

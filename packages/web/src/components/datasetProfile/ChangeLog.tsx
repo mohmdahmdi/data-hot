@@ -52,7 +52,7 @@ const ChangelogTab = ({ versions }: Props) => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search changelog..."
-            className="w-full border border-border pl-7 pr-2 py-1.5 text-xs placeholder:text-foreground-muted focus:outline-none focus:border-black transition-colors"
+            className="w-full border border-border pl-7 pr-2 py-1.5 text-xs placeholder:text-foreground-muted focus:outline-none focus:border-foreground transition-colors"
           />
         </div>
       </div>
@@ -80,7 +80,7 @@ const ChangelogTab = ({ versions }: Props) => {
                   <Diamond filled={v.isCurrent} pulse={v.isCurrent} />
                 </span>
 
-                <div className="border border-border hover:border-black transition-colors">
+                <div className="border border-border hover:border-foreground transition-colors">
                   <div className="w-full p-4 flex items-start justify-between gap-x-4 text-left">
                     <div className="flex items-start gap-x-3 min-w-0">
                       <div
@@ -93,7 +93,7 @@ const ChangelogTab = ({ versions }: Props) => {
                         <div className="flex items-center gap-x-2 flex-wrap">
                           <span className="text-sm font-medium font-mono">{v.versionNumber}</span>
                           {v.isCurrent && (
-                            <span className="text-[9px] px-1.5 py-0.5 bg-black text-white">
+                            <span className="text-[9px] px-1.5 py-0.5 bg-foreground text-background">
                               Current
                             </span>
                           )}

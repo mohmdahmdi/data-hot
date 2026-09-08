@@ -33,7 +33,7 @@ const FieldLabel = ({ children }: { children: React.ReactNode }) => (
 );
 
 const fieldClass =
-  'w-full border border-border px-3 py-2 text-sm placeholder:text-foreground-muted focus:outline-none focus:border-black';
+  'w-full border border-border px-3 py-2 text-sm placeholder:text-foreground-muted focus:outline-none focus:border-foreground';
 
 function AccessibleUsersField({
   selected,
@@ -77,7 +77,7 @@ function AccessibleUsersField({
           >
             {usernameCache[id] ?? id}
             <button type="button" onClick={() => removeUser(id)} aria-label="Remove user">
-              <FaTimes className="text-[9px] text-foreground-muted hover:text-black" />
+              <FaTimes className="text-[9px] text-foreground-muted hover:text-foreground" />
             </button>
           </span>
         ))}
@@ -286,7 +286,7 @@ const Page = () => {
                       i > 0 ? 'border-l' : ''
                     } ${
                       security.visibility === vis.code
-                        ? 'bg-black text-white'
+                        ? 'bg-foreground text-background'
                         : 'text-foreground-muted hover:bg-surface-secondary'
                     }`}
                   >

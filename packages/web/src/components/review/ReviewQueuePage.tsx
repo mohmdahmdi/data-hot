@@ -75,46 +75,46 @@ const ReviewQueuePage = () => {
           title="Pending review"
           subtitle="awaiting a decision"
           icon={
-            <span className="bg-black w-7 h-7 flex justify-center items-center text-white">
+            <span className="bg-foreground w-7 h-7 flex justify-center items-center text-background">
               <FiClock />
             </span>
           }
           value={isLoadingAllReviews ? '—' : String(pendingCount)}
-          footer={<p className="text-xs text-neutral-400">Across {datasets.length} datasets</p>}
+          footer={<p className="text-xs text-foreground-muted">Across {datasets.length} datasets</p>}
         />
         <KpiCard
           title="Approved"
           subtitle="all-time"
           icon={
-            <span className="border border-neutral-100 bg-gray-50 w-7 h-7 flex justify-center items-center text-gray-500">
+            <span className="border border-border bg-surface-secondary w-7 h-7 flex justify-center items-center text-foreground-muted">
               <FiCheckCircle />
             </span>
           }
           value={isLoadingAllReviews ? '—' : String(approvedCount)}
-          footer={<p className="text-xs text-neutral-400">Merged into their datasets</p>}
+          footer={<p className="text-xs text-foreground-muted">Merged into their datasets</p>}
         />
         <KpiCard
           title="Rejected"
           subtitle="all-time"
           icon={
-            <span className="border border-neutral-100 bg-gray-50 w-7 h-7 flex justify-center items-center text-gray-500">
+            <span className="border border-border bg-surface-secondary w-7 h-7 flex justify-center items-center text-foreground-muted">
               <FiXCircle />
             </span>
           }
           value={isLoadingAllReviews ? '—' : String(rejectedCount)}
-          footer={<p className="text-xs text-neutral-400">Sent back to contributors</p>}
+          footer={<p className="text-xs text-foreground-muted">Sent back to contributors</p>}
         />
         <KpiCard
           title="Avg quality"
           subtitle="pending contributions"
           icon={
-            <span className="border border-neutral-100 bg-gray-50 w-7 h-7 flex justify-center items-center text-gray-500">
+            <span className="border border-border bg-surface-secondary w-7 h-7 flex justify-center items-center text-foreground-muted">
               <FiTrendingDown />
             </span>
           }
           value={isLoadingAllReviews ? '—' : String(avgPendingQuality)}
           valueSub="/ 100"
-          footer={<p className="text-xs text-neutral-400">Lower scores need closer review</p>}
+          footer={<p className="text-xs text-foreground-muted">Lower scores need closer review</p>}
         />
       </section>
 

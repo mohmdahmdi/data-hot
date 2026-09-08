@@ -31,7 +31,7 @@ const DatasetCard = ({ dataset }: DatasetCardProps) => {
         </h3>
 
         {isVerified && (
-          <span className="flex items-center gap-1 bg-black px-2 py-1 text-[11px] font-medium text-white">
+          <span className="flex items-center gap-1 bg-foreground px-2 py-1 text-[11px] font-medium text-background">
             <FaCheckCircle size={10} />
             Verified
           </span>

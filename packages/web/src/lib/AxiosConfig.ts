@@ -77,7 +77,8 @@ axiosClient.interceptors.response.use(
         localStorage.removeItem('user');
         sessionStorage.removeItem('accessToken');
         const publicPaths = ['/auth', '/'];
-        if (!publicPaths.includes(window.location.pathname)) {
+        const path = window.location.pathname;
+        if (!publicPaths.includes(path) && !path.startsWith('/blog')) {
           window.location.href = '/auth';
         }
       }

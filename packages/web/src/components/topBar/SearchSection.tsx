@@ -5,7 +5,7 @@ import { FaSearch } from 'react-icons/fa';
 
 const SearchSection = () => {
   return (
-    <div className=' flex items-center py-1 px-2  gap-x-1 shadow-inner shadow-neutral-100 bg-gray-50 text-gray-700 w-[20vw]' >
+    <div className="flex items-center py-1 px-2 gap-x-1 border border-border bg-surface-secondary text-foreground w-[20vw]">
       <FaSearch className=''/>
       <input
         type="text"
@@ -15,7 +15,7 @@ const SearchSection = () => {
         className="outline-0 flex-1"
         placeholder='Search Datasets, Contributors...'
       />
-      <span className='bg-white shadow-sm px-1 py-0.5 rounded'>⌘ K</span>
+      <span className="bg-surface border border-border px-1 py-0.5">⌘ K</span>
     </div>
   );
 };

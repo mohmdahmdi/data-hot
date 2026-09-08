@@ -18,7 +18,7 @@ const TopContributors = () => {
   return (
     <div className="col-span-1 flex h-fit flex-col justify-between border border-border min-h-0 relative">
       <p className="flex text-foreground items-center gap-x-2 p-3 border-b border-border bg-surface-secondary h-14">
-        <span className="w-2 h-2 bg-black"></span>
+        <span className="w-2 h-2 bg-foreground"></span>
         <span>POPULAR TAGS</span>
       </p>
       <div className="bg-surface flex flex-col gap-2 p-2">

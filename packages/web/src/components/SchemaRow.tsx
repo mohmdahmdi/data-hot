@@ -13,18 +13,18 @@ type SchemaRowProps = {
 const DATA_TYPE_OPTIONS = Object.values(DataType);
 
 const inputClass =
-  'w-full border border-neutral-300 px-2 py-1.5 text-sm placeholder:text-neutral-400 focus:outline-none focus:border-black';
+  'w-full border border-border bg-surface px-2 py-1.5 text-sm placeholder:text-foreground-muted focus:outline-none focus:border-foreground';
 
 export const SchemaRow = ({ column, readOnly, onUpdate, onDelete }: SchemaRowProps) => {
   return (
-    <tr className="border-b border-neutral-100">
-      <td className="py-2 px-2 text-neutral-300">
+    <tr className="border-b border-border">
+      <td className="py-2 px-2 text-foreground-muted">
         <MdDragIndicator className="w-4 h-4" />
       </td>
 
       <td className="py-2 px-3">
         {readOnly ? (
-          <span className="text-sm font-jetbrains text-neutral-800">{column.columnName}</span>
+          <span className="text-sm font-jetbrains text-foreground">{column.columnName}</span>
         ) : (
           <input
             type="text"
@@ -38,7 +38,7 @@ export const SchemaRow = ({ column, readOnly, onUpdate, onDelete }: SchemaRowPro
 
       <td className="py-2 px-3">
         {readOnly ? (
-          <span className="text-sm text-neutral-700">{column.dataType}</span>
+          <span className="text-sm text-foreground">{column.dataType}</span>
         ) : (
           <select
             value={column.dataType}
@@ -57,9 +57,9 @@ export const SchemaRow = ({ column, readOnly, onUpdate, onDelete }: SchemaRowPro
       <td className="py-2 px-3">
         {readOnly ? (
           column.nullable ? (
-            <FaLockOpen className="text-neutral-400" />
+            <FaLockOpen className="text-foreground-muted" />
           ) : (
-            <FaLock className="text-neutral-400" />
+            <FaLock className="text-foreground-muted" />
           )
         ) : (
           <Switch value={column.nullable} onChange={(value) => onUpdate('nullable', value)} />
@@ -68,7 +68,7 @@ export const SchemaRow = ({ column, readOnly, onUpdate, onDelete }: SchemaRowPro
 
       <td className="py-2 px-3">
         {readOnly ? (
-          <span className="text-sm text-neutral-600">{column.description || '—'}</span>
+          <span className="text-sm text-foreground-muted">{column.description || '—'}</span>
         ) : (
           <input
             type="text"
@@ -82,7 +82,7 @@ export const SchemaRow = ({ column, readOnly, onUpdate, onDelete }: SchemaRowPro
 
       {!readOnly && (
         <td className="py-2 px-2">
-          <button type="button" onClick={onDelete} className="p-1.5 text-neutral-400 hover:text-black">
+          <button type="button" onClick={onDelete} className="p-1.5 text-foreground-muted hover:text-foreground">
             <FaTrash />
           </button>
         </td>

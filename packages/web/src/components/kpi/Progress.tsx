@@ -16,10 +16,10 @@ const Progress = ({ title, valuePercent, trendTitle, trend }: Props) => {
         <p>{title}</p>
         <p>{valuePercent}%</p>
       </div>
-      <div className="bg-gray-200 h-1 w-full">
-        <div className="bg-gray-700 h-full" style={{ width: `${valuePercent}%` }} />
+      <div className="bg-surface-secondary h-1 w-full">
+        <div className="bg-foreground-muted h-full" style={{ width: `${valuePercent}%` }} />
       </div>
-      <div className="flex items-center gap-x-1 text-gray-500">
+      <div className="flex items-center gap-x-1 text-foreground-muted">
         {trend > 0 ? <FaArrowTrendUp /> : trend < 0 ? <FaArrowTrendDown /> : null}
         <span>{trend}</span>
         <p>{trendTitle}</p>

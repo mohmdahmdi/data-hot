@@ -51,25 +51,25 @@ export const SchemaTable = ({
   return (
     <div className={'w-full overflow-x-auto overflow-y-visible h-full flex flex-col'}>
       {schemaState.length !== 0 && (
-        <div className="flex-1 overflow-auto border border-neutral-200">
+        <div className="flex-1 overflow-auto border border-border">
           <table className="w-full border-collapse">
             <thead>
-              <tr className="border-b border-neutral-200 bg-neutral-50">
+              <tr className="border-b border-border bg-surface-secondary">
                 <th className="w-10 py-2.5 px-2 text-left"></th>
-                <th className="py-2.5 px-3 text-left text-[10px] tracking-widest text-neutral-500">
+                <th className="py-2.5 px-3 text-left text-[10px] tracking-widest text-foreground-muted">
                   COLUMN NAME
                 </th>
-                <th className="py-2.5 px-3 text-left text-[10px] tracking-widest text-neutral-500">
+                <th className="py-2.5 px-3 text-left text-[10px] tracking-widest text-foreground-muted">
                   DATA TYPE
                 </th>
-                <th className="py-2.5 px-3 text-left text-[10px] tracking-widest text-neutral-500">
+                <th className="py-2.5 px-3 text-left text-[10px] tracking-widest text-foreground-muted">
                   NULLABLE
                 </th>
-                <th className="py-2.5 px-3 text-left text-[10px] tracking-widest text-neutral-500">
+                <th className="py-2.5 px-3 text-left text-[10px] tracking-widest text-foreground-muted">
                   DESCRIPTION
                 </th>
                 {!readOnly && (
-                  <th className="w-12 py-2.5 px-2 text-left text-[10px] tracking-widest text-neutral-500">
+                  <th className="w-12 py-2.5 px-2 text-left text-[10px] tracking-widest text-foreground-muted">
                     ACTIONS
                   </th>
                 )}
@@ -92,7 +92,7 @@ export const SchemaTable = ({
       )}
 
       {schemaState.length === 0 && (
-        <div className="flex-1 flex flex-col justify-center items-center border border-dashed border-neutral-200 py-10 text-neutral-400">
+        <div className="flex-1 flex flex-col justify-center items-center border border-dashed border-border py-10 text-foreground-muted">
           <p className="text-sm">No columns defined yet</p>
           <p className="text-xs mt-1">{`Click "Add Column" to define your dataset schema`}</p>
         </div>
@@ -102,7 +102,7 @@ export const SchemaTable = ({
         <button
           type="button"
           onClick={addColumn}
-          className="mt-3 flex items-center gap-2 px-4 py-2 border border-dashed border-neutral-300 text-neutral-500 hover:border-black hover:text-black transition-colors w-full justify-center"
+          className="mt-3 flex items-center gap-2 px-4 py-2 border border-dashed border-border text-foreground-muted hover:border-foreground hover:text-foreground transition-colors w-full justify-center"
         >
           <FaPlus className="w-3.5 h-3.5" />
           <span className="text-sm">Add Column</span>

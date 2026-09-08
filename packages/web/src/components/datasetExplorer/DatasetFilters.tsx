@@ -102,7 +102,7 @@ const DatasetFilters = ({ filters, onFiltersChange, resultsCount }: DatasetFilte
 
           <button
             onClick={commitSearch}
-            className="flex items-center gap-2 bg-black px-6 text-sm font-medium text-white transition hover:bg-neutral-800"
+            className="flex items-center gap-2 bg-foreground px-6 text-sm font-medium text-background transition hover:opacity-80"
           >
             <FaSearch size={14} />
             Search
@@ -124,7 +124,7 @@ const DatasetFilters = ({ filters, onFiltersChange, resultsCount }: DatasetFilte
                   onClick={() => toggleCategory(category.id)}
                   className={`border-border border-r px-3 py-1.5 text-xs transition last:border-r-0 ${
                     filters.categoryId === category.id
-                      ? 'bg-black text-white'
+                      ? 'bg-foreground text-background'
                       : 'bg-surface hover:bg-surface-secondary'
                   }`}
                 >
@@ -145,7 +145,7 @@ const DatasetFilters = ({ filters, onFiltersChange, resultsCount }: DatasetFilte
                 onClick={() => setSize(option.value)}
                 className={`border-border border-r px-3 py-1.5 text-xs transition last:border-r-0 ${
                   filters.size === option.value
-                    ? 'bg-black text-white'
+                    ? 'bg-foreground text-background'
                     : 'bg-surface hover:bg-surface-secondary'
                 }`}
               >

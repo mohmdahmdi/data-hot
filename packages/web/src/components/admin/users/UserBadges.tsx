@@ -3,7 +3,7 @@ import { AdminUserRole, AdminUserStatus } from '@/types/admin';
 export function RoleBadge({ role }: { role: AdminUserRole }) {
   if (role === 'admin') {
     return (
-      <span className="inline-flex items-center bg-black px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-white">
+      <span className="inline-flex items-center bg-foreground px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-background">
         Admin
       </span>
     );
@@ -18,7 +18,7 @@ export function RoleBadge({ role }: { role: AdminUserRole }) {
 const STATUS_META: Record<AdminUserStatus, { className: string; label: string }> = {
   active: { className: 'text-foreground border-border', label: 'Active' },
   suspended: { className: 'text-foreground border-foreground', label: 'Suspended' },
-  banned: { className: 'text-white bg-black border-black', label: 'Banned' },
+  banned: { className: 'text-background bg-foreground border-foreground', label: 'Banned' },
 };
 
 export function StatusBadge({ status }: { status: AdminUserStatus }) {

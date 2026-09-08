@@ -83,7 +83,7 @@ const Page = () => {
           title="Create New Dataset"
           topClass="font-jetbrains font-light mb-2"
           subtitle={
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-foreground-muted">
               Publish a new dataset to the registry. You can save a draft and come back later.
             </p>
           }
@@ -104,26 +104,26 @@ const Page = () => {
         {/* Main form */}
         <div className="flex flex-col gap-y-6">
           {/* Basic details */}
-          <div className="border border-gray-200 p-5">
-            <p className="text-[10px] tracking-widest text-gray-500 mb-4">■ BASIC DETAILS</p>
+          <div className="border border-border p-5">
+            <p className="text-[10px] tracking-widest text-foreground-muted mb-4">■ BASIC DETAILS</p>
 
             <div className="flex flex-col gap-y-4">
               <div>
-                <p className="text-[10px] tracking-widest text-gray-500 mb-1">DATASET NAME</p>
+                <p className="text-[10px] tracking-widest text-foreground-muted mb-1">DATASET NAME</p>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Global Hospital Records"
-                  className="w-full border border-gray-300 px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:border-black"
+                  className="w-full border border-border px-3 py-2 text-sm placeholder:text-foreground-muted focus:outline-none focus:border-foreground"
                 />
-                <p className="text-[10px] text-gray-400 mt-1">
+                <p className="text-[10px] text-foreground-muted mt-1">
                   Slug: <span className="font-mono">{slug}</span>
                 </p>
               </div>
 
               <div>
-                <p className="text-[10px] tracking-widest text-gray-500 mb-1">
+                <p className="text-[10px] tracking-widest text-foreground-muted mb-1">
                   SHORT DESCRIPTION
                 </p>
                 <textarea
@@ -131,17 +131,17 @@ const Page = () => {
                   value={shortDescription}
                   onChange={(e) => setShortDescription(e.target.value)}
                   placeholder="One or two sentences describing what this dataset contains and who it's for..."
-                  className="w-full border border-gray-300 px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:border-black resize-none"
+                  className="w-full border border-border px-3 py-2 text-sm placeholder:text-foreground-muted focus:outline-none focus:border-foreground resize-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <p className="text-[10px] tracking-widest text-gray-500 mb-1">CATEGORY</p>
+                  <p className="text-[10px] tracking-widest text-foreground-muted mb-1">CATEGORY</p>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as Category)}
-                    className="w-full border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:border-black"
+                    className="w-full border border-border px-3 py-2 text-sm focus:outline-none focus:border-foreground"
                   >
                     {CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -151,12 +151,12 @@ const Page = () => {
                   </select>
                 </div>
                 <div>
-                  <p className="text-[10px] tracking-widest text-gray-500 mb-1">VISIBILITY</p>
-                  <div className="flex border border-gray-300">
+                  <p className="text-[10px] tracking-widest text-foreground-muted mb-1">VISIBILITY</p>
+                  <div className="flex border border-border">
                     <button
                       onClick={() => setVisibility('public')}
                       className={`flex-1 flex items-center justify-center gap-x-1.5 py-2 text-sm ${
-                        visibility === 'public' ? 'bg-black text-white' : 'text-gray-500'
+                        visibility === 'public' ? 'bg-foreground text-background' : 'text-foreground-muted'
                       }`}
                     >
                       <FaGlobeAmericas className="text-xs" />
@@ -164,8 +164,8 @@ const Page = () => {
                     </button>
                     <button
                       onClick={() => setVisibility('private')}
-                      className={`flex-1 flex items-center justify-center gap-x-1.5 py-2 text-sm border-l border-gray-300 ${
-                        visibility === 'private' ? 'bg-black text-white' : 'text-gray-500'
+                      className={`flex-1 flex items-center justify-center gap-x-1.5 py-2 text-sm border-l border-border ${
+                        visibility === 'private' ? 'bg-foreground text-background' : 'text-foreground-muted'
                       }`}
                     >
                       <FaLock className="text-xs" />
@@ -176,16 +176,16 @@ const Page = () => {
               </div>
 
               <div>
-                <p className="text-[10px] tracking-widest text-gray-500 mb-1">TAGS</p>
+                <p className="text-[10px] tracking-widest text-foreground-muted mb-1">TAGS</p>
                 <div className="flex flex-wrap gap-2 mb-2">
                   {tags.map((t) => (
                     <span
                       key={t}
-                      className="flex items-center gap-x-1.5 text-xs px-2 py-1 border border-gray-300 text-gray-600"
+                      className="flex items-center gap-x-1.5 text-xs px-2 py-1 border border-border text-foreground-muted"
                     >
                       #{t}
                       <button onClick={() => removeTag(t)} aria-label={`Remove tag ${t}`}>
-                        <FaTimes className="text-[9px] text-gray-400 hover:text-black" />
+                        <FaTimes className="text-[9px] text-foreground-muted hover:text-foreground" />
                       </button>
                     </span>
                   ))}
@@ -197,7 +197,7 @@ const Page = () => {
                     onChange={(e) => setTagDraft(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addTag())}
                     placeholder="Add a tag and press Enter"
-                    className="flex-1 border border-gray-300 px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:border-black"
+                    className="flex-1 border border-border px-3 py-2 text-sm placeholder:text-foreground-muted focus:outline-none focus:border-foreground"
                   />
                   <Button onClick={addTag} style="neutral-outlined">
                     <FaPlus />
@@ -209,31 +209,31 @@ const Page = () => {
           </div>
 
           {/* Data source */}
-          <div className="bg-black text-white p-5">
-            <p className="text-[10px] tracking-widest text-gray-400 mb-4">■ DATA SOURCE</p>
-            <label className="flex flex-col items-center justify-center gap-y-3 border-2 border-dashed border-gray-600 rounded-sm py-14 px-6 cursor-pointer hover:border-gray-400 transition-colors">
+          <div className="bg-foreground text-background p-5">
+            <p className="text-[10px] tracking-widest text-background/60 mb-4">■ DATA SOURCE</p>
+            <label className="flex flex-col items-center justify-center gap-y-3 border-2 border-dashed border-background/30 rounded-sm py-14 px-6 cursor-pointer hover:border-background/60 transition-colors">
               <input
                 type="file"
                 accept=".csv,.json,.parquet,.jsonl"
                 className="hidden"
                 onChange={(e) => setFileName(e.target.files?.[0]?.name ?? null)}
               />
-              <FaCloudUploadAlt className="text-2xl text-gray-400" />
-              <p className="text-sm text-gray-300">
+              <FaCloudUploadAlt className="text-2xl text-background/70" />
+              <p className="text-sm text-background/70">
                 {fileName ? fileName : 'Drag & drop CSV or JSON file here'}
               </p>
-              <p className="text-xs text-gray-500">or click to browse · Max 5 GB</p>
-              <span className="mt-2 px-4 py-2 border border-gray-600 text-xs text-gray-200">
+              <p className="text-xs text-background/70">or click to browse · Max 5 GB</p>
+              <span className="mt-2 px-4 py-2 border border-background/30 text-xs text-background/80">
                 Browse Files
               </span>
             </label>
             <div className="mt-4">
-              <p className="text-[10px] tracking-widest text-gray-500 mb-2">ACCEPTED FORMATS</p>
+              <p className="text-[10px] tracking-widest text-background/60 mb-2">ACCEPTED FORMATS</p>
               <div className="flex gap-x-2">
                 {['.csv', '.json', '.parquet', '.jsonl'].map((f) => (
                   <span
                     key={f}
-                    className="px-2 py-1 border border-gray-700 text-[10px] text-gray-400"
+                    className="px-2 py-1 border border-background/20 text-[10px] text-background/70"
                   >
                     {f}
                   </span>
@@ -243,17 +243,17 @@ const Page = () => {
           </div>
 
           {/* License & compliance */}
-          <div className="border border-gray-200 p-5">
-            <p className="text-[10px] tracking-widest text-gray-500 mb-4">
+          <div className="border border-border p-5">
+            <p className="text-[10px] tracking-widest text-foreground-muted mb-4">
               ■ LICENSE & COMPLIANCE
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <p className="text-[10px] tracking-widest text-gray-500 mb-1">SOURCE LICENSE</p>
+                <p className="text-[10px] tracking-widest text-foreground-muted mb-1">SOURCE LICENSE</p>
                 <select
                   value={license}
                   onChange={(e) => setLicense(e.target.value)}
-                  className="w-full border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:border-black"
+                  className="w-full border border-border px-3 py-2 text-sm focus:outline-none focus:border-foreground"
                 >
                   {LICENSES.map((l) => (
                     <option key={l} value={l}>
@@ -263,17 +263,17 @@ const Page = () => {
                 </select>
               </div>
               <div>
-                <p className="text-[10px] tracking-widest text-gray-500 mb-1">ROW ESTIMATE</p>
+                <p className="text-[10px] tracking-widest text-foreground-muted mb-1">ROW ESTIMATE</p>
                 <input
                   type="text"
                   placeholder="e.g. 2,400,000"
-                  className="w-full border border-gray-300 px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:border-black"
+                  className="w-full border border-border px-3 py-2 text-sm placeholder:text-foreground-muted focus:outline-none focus:border-foreground"
                 />
               </div>
             </div>
 
-            <div className="flex flex-col gap-y-2 mt-4 pt-4 border-t border-gray-100">
-              <label className="flex items-start gap-x-2 text-sm text-gray-600">
+            <div className="flex flex-col gap-y-2 mt-4 pt-4 border-t border-border">
+              <label className="flex items-start gap-x-2 text-sm text-foreground-muted">
                 <input
                   type="checkbox"
                   checked={gdpr}
@@ -282,7 +282,7 @@ const Page = () => {
                 />
                 This dataset complies with GDPR data protection requirements
               </label>
-              <label className="flex items-start gap-x-2 text-sm text-gray-600">
+              <label className="flex items-start gap-x-2 text-sm text-foreground-muted">
                 <input
                   type="checkbox"
                   checked={hipaa}
@@ -298,10 +298,10 @@ const Page = () => {
         {/* Sidebar */}
         <div className="flex flex-col gap-y-6">
           {/* Live preview */}
-          <div className="border border-gray-200 p-4">
-            <p className="text-[10px] tracking-widest text-gray-500 mb-3">■ LISTING PREVIEW</p>
+          <div className="border border-border p-4">
+            <p className="text-[10px] tracking-widest text-foreground-muted mb-3">■ LISTING PREVIEW</p>
             <div className="flex items-start gap-x-3">
-              <span className="h-9 w-9 flex items-center justify-center bg-black text-white flex-shrink-0">
+              <span className="h-9 w-9 flex items-center justify-center bg-foreground text-background flex-shrink-0">
                 <FaDatabase />
               </span>
               <div className="min-w-0">
@@ -309,10 +309,10 @@ const Page = () => {
                   <span className="text-sm font-medium truncate">{slug}</span>
                   <StatusBadge status={'Pending'} />
                 </div>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-foreground-muted mt-1">
                   {shortDescription || 'Your short description will appear here.'}
                 </p>
-                <div className="flex items-center gap-x-2 mt-2 text-[10px] text-gray-400">
+                <div className="flex items-center gap-x-2 mt-2 text-[10px] text-foreground-muted">
                   <span>{category}</span>
                   <span>·</span>
                   <span>{license}</span>
@@ -340,10 +340,10 @@ const Page = () => {
           </div>
 
           {/* Checklist */}
-          <div className="border border-gray-200 p-4">
+          <div className="border border-border p-4">
             <div className="flex justify-between items-center mb-3">
-              <p className="text-[10px] tracking-widest text-gray-500">■ PUBLISH CHECKLIST</p>
-              <span className="text-xs text-gray-400">
+              <p className="text-[10px] tracking-widest text-foreground-muted">■ PUBLISH CHECKLIST</p>
+              <span className="text-xs text-foreground-muted">
                 {completedCount} / {checklist.length}
               </span>
             </div>
@@ -353,18 +353,18 @@ const Page = () => {
                   {c.done ? (
                     <FaCheckCircle className="text-green-600 flex-shrink-0" />
                   ) : (
-                    <FaCircle className="text-gray-200 flex-shrink-0" />
+                    <FaCircle className="text-background/80 flex-shrink-0" />
                   )}
-                  <span className={c.done ? 'text-gray-700' : 'text-gray-400'}>{c.label}</span>
+                  <span className={c.done ? 'text-foreground' : 'text-foreground-muted'}>{c.label}</span>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Tips */}
-          <div className="bg-black text-white p-4">
-            <p className="text-[10px] tracking-widest text-gray-400 mb-3">■ TIPS</p>
-            <ul className="flex flex-col gap-y-2 text-xs text-gray-300 list-disc list-inside">
+          <div className="bg-foreground text-background p-4">
+            <p className="text-[10px] tracking-widest text-foreground-muted mb-3">■ TIPS</p>
+            <ul className="flex flex-col gap-y-2 text-xs text-foreground-muted list-disc list-inside">
               <li>Datasets with a clear schema get reviewed faster.</li>
               <li>Include coverage period and known caveats in the description.</li>
               <li>Public datasets are indexed and searchable once verified.</li>

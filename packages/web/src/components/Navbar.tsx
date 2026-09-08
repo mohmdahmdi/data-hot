@@ -36,7 +36,7 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 shadow-md z-50 transition-property-[transform,background-color] duration-300 ease-in-out border-b border-neutral-200/20 ${
+      className={`fixed top-0 left-0 right-0 shadow-md z-50 transition-property-[transform,background-color] duration-300 ease-in-out border-b border-border/20 ${
         isVisible ? 'translate-y-0' : '-translate-y-full'
       } ${lastScrollY < 1 ? 'bg-transparent shadow-none' : 'bg-neutral-800 border-none'}`}
     >

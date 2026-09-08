@@ -2,6 +2,12 @@
 
 import { useMemo, useState } from 'react';
 import ReactECharts from 'echarts-for-react';
+import { useTheme } from '@/providers/ThemeProvider';
+
+function cssVar(name: string, fallback: string) {
+  if (typeof document === 'undefined') return fallback;
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+}
 
 type TrendRange = '7D' | '30D' | '90D';
 
@@ -28,6 +34,7 @@ const contributionData: ContributionPoint[] = [
 ];
 
 export default function ContributionTrend() {
+  const { theme } = useTheme();
   const [range, setRange] = useState<TrendRange>('7D');
 
   const total = contributionData.reduce((sum, item) => sum + item.contributions, 0);
@@ -37,7 +44,12 @@ export default function ContributionTrend() {
   const peak = contributionData.reduce((a, b) => (a.contributions > b.contributions ? a : b));
 
   const option = useMemo(
-    () => ({
+    () => {
+      const fg = cssVar('--color-foreground', '#141414');
+      const muted = cssVar('--color-foreground-muted', '#585858');
+      const border = cssVar('--color-border', '#e0e0e0');
+      const bg = cssVar('--color-background', '#eaeaea');
+      return {
       animation: false,
 
       grid: {
@@ -50,10 +62,10 @@ export default function ContributionTrend() {
 
       tooltip: {
         trigger: 'axis',
-        backgroundColor: '#111',
+        backgroundColor: fg,
         borderWidth: 0,
         textStyle: {
-          color: '#fff',
+          color: bg,
         },
       },
 
@@ -63,7 +75,7 @@ export default function ContributionTrend() {
 
         axisLine: {
           lineStyle: {
-            color: '#e5e7eb',
+            color: border,
           },
         },
 
@@ -72,7 +84,7 @@ export default function ContributionTrend() {
         },
 
         axisLabel: {
-          color: '#9ca3af',
+          color: muted,
           fontSize: 12,
         },
       },
@@ -108,24 +120,25 @@ export default function ContributionTrend() {
 
           lineStyle: {
             width: 3,
-            color: '#111111',
+            color: fg,
           },
 
           areaStyle: {
             opacity: 0.03,
-            color: '#111111',
+            color: fg,
           },
         },
       ],
-    }),
-    [],
+    };
+    },
+    [theme],
   );
 
   return (
-    <div className="bg-white col-span-2 border border-neutral-100">
-      <div className="flex items-center justify-between border-b border-neutral-100 px-6 h-14 bg-gray-50">
+    <div className="bg-surface col-span-2 border border-border">
+      <div className="flex items-center justify-between border-b border-border px-6 h-14 bg-surface-secondary">
         <div className="flex items-center gap-3">
-          <div className="h-2 w-2 bg-black" />
+          <div className="h-2 w-2 bg-foreground" />
 
           <h2 className="text-sm font-medium uppercase tracking-[0.18em]">Contribution Trend</h2>
         </div>
@@ -136,7 +149,7 @@ export default function ContributionTrend() {
               key={item}
               onClick={() => setRange(item)}
               className={`px-4 py-2 text-xs transition ${
-                range === item ? 'bg-black text-white' : 'border border-gray-100 text-gray-500'
+                range === item ? 'bg-foreground text-background' : 'border border-border text-foreground-muted'
               }`}
             >
               {item}
@@ -155,29 +168,29 @@ export default function ContributionTrend() {
         />
       </div>
 
-      <div className="border-t border-gray-100 px-6 py-5">
+      <div className="border-t border-border px-6 py-5">
         <div className="flex flex-wrap items-start justify-between gap-8">
           <div className="flex gap-12">
             <div>
-              <p className="font-jetbrains text-sm text-gray-400">Avg / day</p>
+              <p className="font-jetbrains text-sm text-foreground-muted">Avg / day</p>
 
               <p className="mt-1 font-jetbrains text-md font-thin">{avg}</p>
             </div>
 
             <div>
-              <p className="font-jetbrains text-sm text-gray-400">Peak day</p>
+              <p className="font-jetbrains text-sm text-foreground-muted">Peak day</p>
 
               <p className="mt-1 font-jetbrains text-md font-thin">{peak.date}</p>
             </div>
 
             <div>
-              <p className="font-jetbrains text-sm text-gray-400">Total 7D</p>
+              <p className="font-jetbrains text-sm text-foreground-muted">Total 7D</p>
 
               <p className="mt-1 font-jetbrains text-md font-thin">{total.toLocaleString()}</p>
             </div>
           </div>
 
-          <div className="px-4 py-3 font-jetbrains font-thin text-sm text-gray-400">
+          <div className="px-4 py-3 font-jetbrains font-thin text-sm text-foreground-muted">
             contributions / day
           </div>
         </div>

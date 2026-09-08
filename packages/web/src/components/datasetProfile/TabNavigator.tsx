@@ -11,20 +11,20 @@ type Props = {
 const TabNavigator = ({ activeTab, setActiveTab, tabs, className }: Props) => {
   return (
     <div className={clsx('flex items-center', className)}>
-      <div className=" flex items-center divide-x divide-gray-100 border border-gray-300 shrink-0">
+      <div className=" flex items-center divide-x divide-border border border-border shrink-0">
         {tabs.map((t) => (
           <button
             key={t.key}
             onClick={() => setActiveTab(t.key)}
-            className={`py-2 px-3 bg-white shrink-0 text-sm ${
-              activeTab === t.key ? 'font-medium bg-gray-100!' : 'text-gray-500'
+            className={`py-2 px-3 bg-surface shrink-0 text-sm ${
+              activeTab === t.key ? 'font-medium bg-surface-secondary!' : 'text-foreground-muted'
             }`}
           >
             {t.label}
           </button>
         ))}
       </div>
-      <div className="w-full h-px bg-gray-300"></div>
+      <div className="w-full h-px bg-border"></div>
     </div>
   );
 };

@@ -104,27 +104,27 @@ const FormBuilder = ({
   };
 
   return (
-    <div className="border border-gray-300 bg-white">
-      <div className="border-b border-gray-200 p-4">
-        <p className="text-[10px] tracking-widest text-gray-500 mb-3">
+    <div className="border border-border bg-surface">
+      <div className="border-b border-border p-4">
+        <p className="text-[10px] tracking-widest text-foreground-muted mb-3">
           {existing ? '■ EDIT FORM' : '■ NEW FORM'}
         </p>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-600">Form name</label>
+            <label className="mb-1 block text-xs font-medium text-foreground-muted">Form name</label>
             <input
-              className="w-full border border-gray-300 px-3 py-2 text-sm text-gray-900 outline-none focus:border-black"
+              className="w-full border border-border px-3 py-2 text-sm text-foreground outline-none focus:border-foreground"
               placeholder="Q1 Field Survey"
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-600">
-              Description <span className="text-gray-400">(optional)</span>
+            <label className="mb-1 block text-xs font-medium text-foreground-muted">
+              Description <span className="text-foreground-muted">(optional)</span>
             </label>
             <input
-              className="w-full border border-gray-300 px-3 py-2 text-sm text-gray-900 outline-none focus:border-black"
+              className="w-full border border-border px-3 py-2 text-sm text-foreground outline-none focus:border-foreground"
               placeholder="What is this form collecting?"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -134,8 +134,8 @@ const FormBuilder = ({
       </div>
 
       {missingRequiredColumns.length > 0 && (
-        <div className="flex items-start gap-2 border-b border-gray-200 bg-gray-50 px-4 py-3 text-xs text-gray-700">
-          <FaExclamationTriangle className="mt-0.5 flex-shrink-0 text-gray-400" />
+        <div className="flex items-start gap-2 border-b border-border bg-surface-secondary px-4 py-3 text-xs text-foreground">
+          <FaExclamationTriangle className="mt-0.5 flex-shrink-0 text-foreground-muted" />
           <p>
             This form must ask for every required column:{' '}
             <span className="font-jetbrains font-medium">
@@ -145,7 +145,7 @@ const FormBuilder = ({
         </div>
       )}
 
-      <div className="flex flex-col divide-y divide-gray-100">
+      <div className="flex flex-col divide-y divide-border">
         {columns.map((column) => {
           const draft = drafts.get(column.id);
           if (!draft) return null;
@@ -163,12 +163,12 @@ const FormBuilder = ({
                     size="sm"
                   />
                   <div>
-                    <span className="font-jetbrains text-sm text-gray-900">{column.name}</span>
-                    <span className="ml-2 text-[10px] uppercase tracking-wide text-gray-400">
+                    <span className="font-jetbrains text-sm text-foreground">{column.name}</span>
+                    <span className="ml-2 text-[10px] uppercase tracking-wide text-foreground-muted">
                       {column.data_type}
                     </span>
                     {required && (
-                      <span className="ml-2 text-[10px] uppercase tracking-wide text-gray-600">
+                      <span className="ml-2 text-[10px] uppercase tracking-wide text-foreground-muted">
                         required
                       </span>
                     )}
@@ -179,21 +179,21 @@ const FormBuilder = ({
               {draft.enabled && (
                 <div className="mt-3 grid grid-cols-2 gap-4 pl-11">
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-gray-600">
+                    <label className="mb-1 block text-xs font-medium text-foreground-muted">
                       Field label
                     </label>
                     <input
-                      className="w-full border border-gray-300 px-2 py-1.5 text-sm text-gray-900 outline-none focus:border-black"
+                      className="w-full border border-border px-2 py-1.5 text-sm text-foreground outline-none focus:border-foreground"
                       value={draft.title}
                       onChange={(e) => updateDraft(column.id, { title: e.target.value })}
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-gray-600">
+                    <label className="mb-1 block text-xs font-medium text-foreground-muted">
                       Input type
                     </label>
                     <select
-                      className="w-full border border-gray-300 px-2 py-1.5 text-sm text-gray-900 outline-none focus:border-black"
+                      className="w-full border border-border px-2 py-1.5 text-sm text-foreground outline-none focus:border-foreground"
                       value={draft.input_type}
                       onChange={(e) =>
                         updateDraft(column.id, { input_type: e.target.value as InputType })
@@ -209,7 +209,7 @@ const FormBuilder = ({
 
                   {needsOptions(draft.input_type) && (
                     <div className="col-span-2">
-                      <label className="mb-1 block text-xs font-medium text-gray-600">
+                      <label className="mb-1 block text-xs font-medium text-foreground-muted">
                         Options
                       </label>
                       <OptionsEditor
@@ -221,17 +221,17 @@ const FormBuilder = ({
 
                   <div className="col-span-2 flex items-center justify-between">
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-gray-600">
-                        Help text <span className="text-gray-400">(optional)</span>
+                      <label className="mb-1 block text-xs font-medium text-foreground-muted">
+                        Help text <span className="text-foreground-muted">(optional)</span>
                       </label>
                       <input
-                        className="w-72 border border-gray-300 px-2 py-1.5 text-sm text-gray-900 outline-none focus:border-black"
+                        className="w-72 border border-border px-2 py-1.5 text-sm text-foreground outline-none focus:border-foreground"
                         value={draft.helpText}
                         onChange={(e) => updateDraft(column.id, { helpText: e.target.value })}
                       />
                     </div>
                     {!required && (
-                      <label className="flex items-center gap-2 text-xs text-gray-600">
+                      <label className="flex items-center gap-2 text-xs text-foreground-muted">
                         <Switch
                           value={!draft.nullable}
                           onChange={(v) => updateDraft(column.id, { nullable: !v })}
@@ -248,7 +248,7 @@ const FormBuilder = ({
         })}
       </div>
 
-      <div className="flex items-center justify-end gap-2 border-t border-gray-200 p-4">
+      <div className="flex items-center justify-end gap-2 border-t border-border p-4">
         <Button onClick={onCancel} style="secondary-outlined">
           Cancel
         </Button>

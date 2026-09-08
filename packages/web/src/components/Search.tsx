@@ -56,10 +56,10 @@ export function Search({
         placeholder={placeholder}
         className={clsx(
           'w-full px-10 py-1 rounded-lg border',
-          'bg-neutral-600 text-neutral-100',
-          'placeholder:text-neutral-300',
-          'border-neutral-500 hover:border-primary-500/50',
-          'focus:outline-none focus:border-primary-500/50',
+          'bg-surface text-foreground',
+          'placeholder:text-foreground-muted',
+          'border-border hover:border-foreground',
+          'focus:outline-none focus:border-foreground',
           'transition-all duration-200',
         )}
       />
@@ -68,7 +68,7 @@ export function Search({
         <button
           type="button"
           onClick={handleClear}
-          className="absolute inset-y-0 left-0 flex items-center pl-3 text-neutral-400 hover:text-neutral-200 transition-colors"
+          className="absolute inset-y-0 left-0 flex items-center pl-3 text-foreground-muted hover:text-foreground transition-colors"
         >
           <FaTimes className="w-4 h-4" />
         </button>

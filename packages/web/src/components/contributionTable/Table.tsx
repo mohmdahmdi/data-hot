@@ -84,82 +84,82 @@ const datasets: Dataset[] = [
 
 export default function Table() {
   return (
-    <div className="flex-1 bg-white">
-      <div className="grid grid-cols-[56px_1fr_100px_170px_150px_100px_120px] bg-black text-xs font-semibold uppercase tracking-wide text-white h-12">
-        <div className="flex items-center border-r border-neutral-800 px-4">
+    <div className="flex-1 bg-surface">
+      <div className="grid grid-cols-[56px_1fr_100px_170px_150px_100px_120px] bg-foreground text-xs font-semibold uppercase tracking-wide text-background h-12">
+        <div className="flex items-center border-r border-background/20 px-4">
           <input type="checkbox" />
         </div>
 
-        <div className="flex items-center border-r border-neutral-800 px-5">Dataset Name</div>
+        <div className="flex items-center border-r border-background/20 px-5">Dataset Name</div>
 
-        <div className="flex items-center justify-center border-r border-neutral-800">Ver</div>
+        <div className="flex items-center justify-center border-r border-background/20">Ver</div>
 
-        <div className="flex items-center justify-center border-r border-neutral-800">Status</div>
+        <div className="flex items-center justify-center border-r border-background/20">Status</div>
 
-        <div className="flex items-center justify-center border-r border-neutral-800">
+        <div className="flex items-center justify-center border-r border-background/20">
           Last Updated
         </div>
 
-        <div className="flex items-center justify-center border-r border-neutral-800">Rows</div>
+        <div className="flex items-center justify-center border-r border-background/20">Rows</div>
 
         <div className="flex items-center justify-center">Actions</div>
       </div>
 
       <div className="h-155 overflow-y-auto">
-        <div className="grid h-full grid-rows-7 divide-y divide-neutral-100">
+        <div className="grid h-full grid-rows-7 divide-y divide-border">
           {datasets.map((dataset) => (
             <div
               key={dataset.id}
-              className="grid grid-cols-[56px_1fr_100px_170px_150px_100px_120px] hover:bg-neutral-50"
+              className="grid grid-cols-[56px_1fr_100px_170px_150px_100px_120px] hover:bg-surface-secondary"
             >
-              <div className="flex items-center border-r border-neutral-100 px-4">
+              <div className="flex items-center border-r border-border px-4">
                 <input type="checkbox" defaultChecked={dataset.selected} />
               </div>
 
-              <div className="flex items-center gap-3 border-r border-neutral-100 px-5 py-4">
+              <div className="flex items-center gap-3 border-r border-border px-5 py-4">
                 <div
                   className={`h-2.5 w-2.5 ${
-                    dataset.status === 'Verified' ? 'bg-black' : 'bg-neutral-400'
+                    dataset.status === 'Verified' ? 'bg-foreground' : 'bg-neutral-400'
                   }`}
                 />
 
                 <div className="min-w-0">
-                  <div className="truncate text-sm font-medium text-neutral-900">
+                  <div className="truncate text-sm font-medium text-foreground">
                     {dataset.name}
                   </div>
 
-                  <div className="mt-1 truncate font-jetbrains text-xs text-neutral-400">
+                  <div className="mt-1 truncate font-jetbrains text-xs text-foreground-muted">
                     {dataset.tags.join(' · ')}
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-center border-r border-neutral-100 text-sm text-neutral-500">
+              <div className="flex items-center justify-center border-r border-border text-sm text-foreground-muted">
                 {dataset.version}
               </div>
 
-              <div className="flex items-center justify-center border-r border-neutral-100">
+              <div className="flex items-center justify-center border-r border-border">
                 <StatusBadge status={dataset.status} />
               </div>
 
-              <div className="flex items-center justify-center border-r border-neutral-100 font-jetbrains text-sm text-neutral-700">
+              <div className="flex items-center justify-center border-r border-border font-jetbrains text-sm text-foreground">
                 {dataset.lastUpdated}
               </div>
 
-              <div className="flex items-center justify-center border-r border-neutral-100 font-jetbrains text-sm text-neutral-700">
+              <div className="flex items-center justify-center border-r border-border font-jetbrains text-sm text-foreground">
                 {dataset.rows}
               </div>
 
-              <div className="flex items-center justify-center gap-2 text-neutral-500">
-                <button className="p-2 hover:text-black">
+              <div className="flex items-center justify-center gap-2 text-foreground-muted">
+                <button className="p-2 hover:text-foreground">
                   <FiEye />
                 </button>
 
-                <button className="p-2 hover:text-black">
+                <button className="p-2 hover:text-foreground">
                   <FiEdit2 />
                 </button>
 
-                <button className="p-2 hover:text-black">
+                <button className="p-2 hover:text-foreground">
                   <FiMoreHorizontal />
                 </button>
               </div>
@@ -168,22 +168,22 @@ export default function Table() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between border-t border-neutral-100 px-6 py-4 h-19">
-        <div className="flex items-center gap-3 text-sm text-neutral-400">
+      <div className="flex items-center justify-between border-t border-border px-6 py-4 h-19">
+        <div className="flex items-center gap-3 text-sm text-foreground-muted">
           <span>Showing 10</span>
           <span>of 12 datasets</span>
 
-          <button className="underline hover:text-black">View all</button>
+          <button className="underline hover:text-foreground">View all</button>
         </div>
 
         <div className="flex items-center gap-2">
-          <button className="border border-neutral-200 px-3 py-2 hover:bg-neutral-100">‹</button>
+          <button className="border border-border px-3 py-2 hover:bg-surface-secondary">‹</button>
 
-          <button className="bg-black px-4 py-2 text-white">1</button>
+          <button className="bg-foreground px-4 py-2 text-background">1</button>
 
-          <button className="border border-neutral-200 px-4 py-2 hover:bg-neutral-100">2</button>
+          <button className="border border-border px-4 py-2 hover:bg-surface-secondary">2</button>
 
-          <button className="border border-neutral-200 px-3 py-2 hover:bg-neutral-100">›</button>
+          <button className="border border-border px-3 py-2 hover:bg-surface-secondary">›</button>
         </div>
       </div>
     </div>

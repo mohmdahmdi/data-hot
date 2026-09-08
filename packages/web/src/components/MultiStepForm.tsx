@@ -38,7 +38,7 @@ export function MultiStepForm({
                 step.status === 'completed' && 'bg-primary-500 text-white',
                 step.status === 'current' &&
                   'bg-primary-500/50 text-white border border-primary-500',
-                (!step.status || step.status === 'pending') && 'bg-neutral-500 border border-neutral-400 text-neutral-200',
+                (!step.status || step.status === 'pending') && 'bg-neutral-500 border border-border text-neutral-200',
               )}
             >
               {showIcons && step.status === 'completed' ? (

@@ -12,6 +12,8 @@ const LABELS: Record<string, string> = {
   users: 'Users',
   categories: 'Categories',
   reviews: 'Reviews',
+  blogs: 'Blog',
+  new: 'New post',
   settings: 'Settings',
   profile: 'Profile',
   user: 'User',

@@ -6,6 +6,7 @@ import SideBarItem from './SideBarItem';
 import {
   FaCodeBranch,
   FaDatabase,
+  FaNewspaper,
   FaSatelliteDish,
   FaTable,
   FaTags,
@@ -142,6 +143,13 @@ const SideBar = () => {
             active={path.startsWith('/admin/reviews')}
             title="Reviews"
             href={'/admin/reviews'}
+          />
+          <SideBarItem
+            open={open}
+            icon={FaNewspaper}
+            active={path.startsWith('/admin/blogs')}
+            title="Blog"
+            href={'/admin/blogs'}
           />
           <SideBarItem
             open={open}

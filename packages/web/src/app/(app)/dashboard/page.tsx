@@ -88,7 +88,7 @@ const Page = () => {
             subtitle="live pipelines"
             icon={
               <p className="px-2 border border-border bg-surface-secondary w-fit h-7 flex justify-center items-center text-foreground-muted gap-x-1">
-                <span className="h-2 w-2 bg-gray-500 rounded-full"></span>
+                <span className="h-2 w-2 bg-foreground-muted rounded-full"></span>
                 <span>Live</span>
               </p>
             }
@@ -107,7 +107,7 @@ const Page = () => {
             title="Review Requests"
             subtitle="awaiting action"
             icon={
-              <span className="bg-black w-7 h-7 flex justify-center items-center text-white">
+              <span className="bg-foreground w-7 h-7 flex justify-center items-center text-background">
                 <GoGitMerge />
               </span>
             }

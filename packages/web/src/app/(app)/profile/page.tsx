@@ -146,7 +146,7 @@ function seededLevel(week: number, day: number): number {
   return Math.floor(frac * 5); // 0-4
 }
 
-const LEVEL_COLORS = ['bg-gray-100', 'bg-gray-300', 'bg-gray-500', 'bg-gray-700', 'bg-black'];
+const LEVEL_COLORS = ['bg-surface-secondary', 'bg-border', 'bg-foreground-muted', 'bg-foreground-muted', 'bg-foreground'];
 
 const Page = () => {
   const [activeTab, setActiveTab] = useState<TabKey>('overview');
@@ -182,17 +182,17 @@ const Page = () => {
           <img
             src={svg}
             alt="J. Chen avatar"
-            className="h-20 w-20 rounded-full border border-gray-200 bg-gray-50"
+            className="h-20 w-20 rounded-full border border-border bg-surface-secondary"
           />
           <div>
             <div className="flex items-center gap-x-2 flex-wrap">
               <h1 className="text-xl font-medium">J. Chen</h1>
               <StatusBadge status={'Verified'} />
-              <span className="text-[10px] px-2 py-1 border border-gray-300 text-gray-500">
+              <span className="text-[10px] px-2 py-1 border border-border text-foreground-muted">
                 MedTec CoreContributor
               </span>
             </div>
-            <div className="text-sm text-gray-500 mt-1 flex items-center gap-x-1.5">
+            <div className="text-sm text-foreground-muted mt-1 flex items-center gap-x-1.5">
               <span>@j.chen</span>
               <span>·</span>
               <LevelBadge level={PROFILE_LEVEL} size="xs" showRank={false} animated={false} />
@@ -200,7 +200,7 @@ const Page = () => {
                 {levelInfo.title} · Level {PROFILE_LEVEL + 1}
               </span>
             </div>
-            <p className="text-sm text-gray-600 mt-2 max-w-lg">
+            <p className="text-sm text-foreground-muted mt-2 max-w-lg">
               Specializing in longitudinal healthcare data and NLP-driven clinical record
               anonymization. Lead maintainer for global_hospital_records.
             </p>
@@ -221,40 +221,40 @@ const Page = () => {
         </div>
 
         {/* Info panel */}
-        <div className="border border-gray-200 bg-white p-4 w-full lg:w-72 flex-shrink-0">
+        <div className="border border-border bg-surface p-4 w-full lg:w-72 flex-shrink-0">
           <dl className="flex flex-col gap-y-2 text-sm">
             <div className="flex items-center gap-x-2">
-              <FaCalendarAlt className="text-gray-400 flex-shrink-0" />
-              <dt className="text-gray-500 w-20">Joined</dt>
+              <FaCalendarAlt className="text-foreground-muted flex-shrink-0" />
+              <dt className="text-foreground-muted w-20">Joined</dt>
               <dd>2023-03-15</dd>
             </div>
             <div className="flex items-center gap-x-2">
-              <FaMapMarkerAlt className="text-gray-400 flex-shrink-0" />
-              <dt className="text-gray-500 w-20">Location</dt>
+              <FaMapMarkerAlt className="text-foreground-muted flex-shrink-0" />
+              <dt className="text-foreground-muted w-20">Location</dt>
               <dd>Berlin, DE</dd>
             </div>
             <div className="flex items-center gap-x-2">
-              <FaLink className="text-gray-400 flex-shrink-0" />
-              <dt className="text-gray-500 w-20">Website</dt>
+              <FaLink className="text-foreground-muted flex-shrink-0" />
+              <dt className="text-foreground-muted w-20">Website</dt>
               <dd className="text-blue-600 truncate">jchen.dev</dd>
             </div>
             <div className="flex items-center gap-x-2">
-              <FaGithub className="text-gray-400 flex-shrink-0" />
-              <dt className="text-gray-500 w-20">Github</dt>
+              <FaGithub className="text-foreground-muted flex-shrink-0" />
+              <dt className="text-foreground-muted w-20">Github</dt>
               <dd className="text-blue-600">@jchen-data</dd>
             </div>
             <div className="flex items-center gap-x-2">
-              <FaDatabase className="text-gray-400 flex-shrink-0" />
-              <dt className="text-gray-500 w-20">Following</dt>
+              <FaDatabase className="text-foreground-muted flex-shrink-0" />
+              <dt className="text-foreground-muted w-20">Following</dt>
               <dd>1,204</dd>
             </div>
             <div className="flex items-center gap-x-2">
-              <FaUserFriends className="text-gray-400 flex-shrink-0" />
-              <dt className="text-gray-500 w-20">Followers</dt>
+              <FaUserFriends className="text-foreground-muted flex-shrink-0" />
+              <dt className="text-foreground-muted w-20">Followers</dt>
               <dd>1.3k</dd>
             </div>
           </dl>
-          <div className="flex items-center gap-x-1.5 mt-3 pt-3 border-t border-gray-100 text-xs text-gray-500">
+          <div className="flex items-center gap-x-1.5 mt-3 pt-3 border-t border-border text-xs text-foreground-muted">
             <span className="h-2 w-2 rounded-full bg-green-500" />
             Active 2 hours ago
           </div>
@@ -262,18 +262,18 @@ const Page = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-x-6 border-b border-gray-200 mt-6">
+      <div className="flex gap-x-6 border-b border-border mt-6">
         {tabs.map((t) => (
           <button
             key={t.key}
             onClick={() => setActiveTab(t.key)}
             className={`flex items-center gap-x-2 pb-2 text-sm ${
-              activeTab === t.key ? 'border-b-2 border-black font-medium' : 'text-gray-500'
+              activeTab === t.key ? 'border-b-2 border-foreground font-medium' : 'text-foreground-muted'
             }`}
           >
             {t.icon}
             {t.label}
-            {t.count && <span className="text-xs text-gray-400">{t.count}</span>}
+            {t.count && <span className="text-xs text-foreground-muted">{t.count}</span>}
           </button>
         ))}
       </div>
@@ -281,36 +281,36 @@ const Page = () => {
       {/* Body */}
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6">
         {/* Reputation panel */}
-        <div className="bg-black text-white p-5 h-fit flex flex-col items-center text-center">
+        <div className="bg-foreground text-background p-5 h-fit flex flex-col items-center text-center">
           <LevelBadge level={PROFILE_LEVEL} size="xl" className="mb-4" />
           <p className="text-sm font-medium">{levelInfo.title}</p>
-          <p className="text-[10px] tracking-widest text-gray-500 mt-1">
+          <p className="text-[10px] tracking-widest text-foreground-muted mt-1">
             RANK {PROFILE_LEVEL + 1} OF {LEVELS.length}
           </p>
 
-          <div className="w-full mt-5 pt-4 border-t border-gray-800 text-left">
-            <p className="text-[10px] tracking-widest text-gray-400 mb-1">■ REPUTATION SCORE</p>
+          <div className="w-full mt-5 pt-4 border-t border-border text-left">
+            <p className="text-[10px] tracking-widest text-foreground-muted mb-1">■ REPUTATION SCORE</p>
             <p className="text-4xl font-light">
-              4,820<span className="text-sm text-gray-500 ml-1">XP</span>
+              4,820<span className="text-sm text-foreground-muted ml-1">XP</span>
             </p>
           </div>
 
           <div className="w-full mt-4 text-left">
-            <p className="text-[10px] text-gray-500 mb-1">
+            <p className="text-[10px] text-foreground-muted mb-1">
               {nextLevelInfo ? `Progress to ${nextLevelInfo.title}` : 'Max level reached'}
             </p>
-            <div className="h-1.5 w-full bg-gray-800 rounded-full overflow-hidden">
-              <div className="h-full bg-white" style={{ width: '62%' }} />
+            <div className="h-1.5 w-full bg-surface-secondary rounded-full overflow-hidden">
+              <div className="h-full bg-foreground" style={{ width: '62%' }} />
             </div>
-            <p className="text-[10px] text-gray-500 mt-1">
+            <p className="text-[10px] text-foreground-muted mt-1">
               1,820 / {nextLevelInfo?.minScore ?? levelInfo.minScore} XP
             </p>
           </div>
 
-          <dl className="w-full flex flex-col gap-y-2 mt-5 pt-4 border-t border-gray-800 text-left">
+          <dl className="w-full flex flex-col gap-y-2 mt-5 pt-4 border-t border-border text-left">
             {REPUTATION_STATS.map((s) => (
               <div key={s.label} className="flex justify-between text-sm">
-                <dt className="text-gray-400">{s.label}</dt>
+                <dt className="text-foreground-muted">{s.label}</dt>
                 <dd className="font-medium">{s.value}</dd>
               </div>
             ))}
@@ -324,9 +324,9 @@ const Page = () => {
               {/* Achievements */}
               <div>
                 <div className="flex justify-between items-center mb-3">
-                  <p className="text-[10px] tracking-widest text-gray-500">■ ACHIEVEMENTS</p>
+                  <p className="text-[10px] tracking-widest text-foreground-muted">■ ACHIEVEMENTS</p>
                   <div className="flex items-center gap-x-3">
-                    <span className="text-xs text-gray-400">4 / 24 unlocked</span>
+                    <span className="text-xs text-foreground-muted">4 / 24 unlocked</span>
                     <button className="text-xs text-blue-600">View All</button>
                   </div>
                 </div>
@@ -335,12 +335,12 @@ const Page = () => {
                     <div
                       key={a.key}
                       className={`p-4 flex flex-col gap-y-2 ${
-                        a.unlocked ? 'bg-black text-white' : 'bg-gray-100 text-gray-400'
+                        a.unlocked ? 'bg-foreground text-background' : 'bg-surface-secondary text-foreground-muted'
                       }`}
                     >
                       <span
                         className={`h-9 w-9 flex items-center justify-center rounded-full ${
-                          a.unlocked ? 'bg-white/10' : 'bg-gray-200'
+                          a.unlocked ? 'bg-surface/10' : 'bg-surface-secondary'
                         }`}
                       >
                         {a.unlocked ? a.icon : <FaLock className="text-xs" />}
@@ -357,26 +357,26 @@ const Page = () => {
                 {STAT_CARDS.map((c) => (
                   <div
                     key={c.label}
-                    className="border border-gray-200 bg-white p-4 flex items-center gap-x-3"
+                    className="border border-border bg-surface p-4 flex items-center gap-x-3"
                   >
-                    <span className="h-9 w-9 flex items-center justify-center bg-black text-white flex-shrink-0">
+                    <span className="h-9 w-9 flex items-center justify-center bg-foreground text-background flex-shrink-0">
                       {c.icon}
                     </span>
                     <div>
                       <p className="text-lg font-medium leading-none">{c.value}</p>
-                      <p className="text-[10px] text-gray-500 mt-1">{c.label}</p>
+                      <p className="text-[10px] text-foreground-muted mt-1">{c.label}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
               {/* Contribution activity */}
-              <div className="border border-gray-200 bg-white p-4">
+              <div className="border border-border bg-surface p-4">
                 <div className="flex justify-between items-center mb-4">
-                  <p className="text-[10px] tracking-widest text-gray-500">
+                  <p className="text-[10px] tracking-widest text-foreground-muted">
                     ■ CONTRIBUTION ACTIVITY
                   </p>
-                  <div className="flex items-center gap-x-2 text-[10px] text-gray-400">
+                  <div className="flex items-center gap-x-2 text-[10px] text-foreground-muted">
                     <span>1,204 contributions in 2026</span>
                     <span>Less</span>
                     <div className="flex gap-x-0.5">
@@ -389,13 +389,13 @@ const Page = () => {
                 </div>
 
                 <div className="flex gap-x-1 overflow-x-auto pb-2">
-                  <div className="flex flex-col gap-y-1 mr-1 text-[9px] text-gray-400 justify-around pt-4">
+                  <div className="flex flex-col gap-y-1 mr-1 text-[9px] text-foreground-muted justify-around pt-4">
                     <span>M</span>
                     <span>W</span>
                     <span>F</span>
                   </div>
                   <div>
-                    <div className="flex gap-x-1 mb-1 text-[9px] text-gray-400">
+                    <div className="flex gap-x-1 mb-1 text-[9px] text-foreground-muted">
                       {MONTH_LABELS.map((m) => (
                         <span
                           key={m}
@@ -421,29 +421,29 @@ const Page = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-x-6 gap-y-2 mt-4 pt-4 border-t border-gray-100 text-xs">
+                <div className="flex flex-wrap gap-x-6 gap-y-2 mt-4 pt-4 border-t border-border text-xs">
                   <span className="flex items-center gap-x-1.5">
                     <FaFire className="text-orange-500" />
-                    <span className="text-gray-500">Current Streak</span>
+                    <span className="text-foreground-muted">Current Streak</span>
                     <span className="font-medium">12 days</span>
                   </span>
                   <span className="flex items-center gap-x-1.5">
                     <FaTrophy className="text-yellow-500" />
-                    <span className="text-gray-500">Longest Streak</span>
+                    <span className="text-foreground-muted">Longest Streak</span>
                     <span className="font-medium">34 days</span>
                   </span>
                   <span className="flex items-center gap-x-1.5">
-                    <FaCalendarAlt className="text-gray-400" />
-                    <span className="text-gray-500">Active Days</span>
+                    <FaCalendarAlt className="text-foreground-muted" />
+                    <span className="text-foreground-muted">Active Days</span>
                     <span className="font-medium">218 / 365</span>
                   </span>
                 </div>
               </div>
 
               {/* Popular datasets */}
-              <div className="border border-gray-200 bg-white p-4">
+              <div className="border border-border bg-surface p-4">
                 <div className="flex justify-between items-center mb-3">
-                  <p className="text-[10px] tracking-widest text-gray-500">■ POPULAR DATASETS</p>
+                  <p className="text-[10px] tracking-widest text-foreground-muted">■ POPULAR DATASETS</p>
                   <button
                     onClick={() => setActiveTab('datasets')}
                     className="text-xs text-blue-600 flex items-center gap-x-1"
@@ -451,10 +451,10 @@ const Page = () => {
                     View All {myDatasets ? myDatasets.total : POPULAR_DATASETS.length}
                   </button>
                 </div>
-                <ul className="flex flex-col divide-y divide-gray-100">
+                <ul className="flex flex-col divide-y divide-border">
                   {POPULAR_DATASETS.map((d) => (
                     <li key={d.name} className="flex items-center gap-x-3 py-3">
-                      <span className="h-9 w-9 flex items-center justify-center bg-black text-white flex-shrink-0">
+                      <span className="h-9 w-9 flex items-center justify-center bg-foreground text-background flex-shrink-0">
                         <FaDatabase />
                       </span>
                       <div className="flex-1 min-w-0">
@@ -462,20 +462,20 @@ const Page = () => {
                           <span className="text-sm font-medium truncate">{d.name}</span>
                           <StatusBadge status={d.status} />
                           {d.role && (
-                            <span className="text-[9px] px-1.5 py-0.5 border border-gray-300 text-gray-500">
+                            <span className="text-[9px] px-1.5 py-0.5 border border-border text-foreground-muted">
                               {d.role}
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-gray-500 truncate">{d.description}</p>
+                        <p className="text-xs text-foreground-muted truncate">{d.description}</p>
                       </div>
-                      <div className="flex items-center gap-x-4 text-xs text-gray-500 flex-shrink-0">
+                      <div className="flex items-center gap-x-4 text-xs text-foreground-muted flex-shrink-0">
                         <span className="flex items-center gap-x-1">
-                          <FaStar className="text-gray-400" />
+                          <FaStar className="text-foreground-muted" />
                           {d.stars}
                         </span>
                         <span className="flex items-center gap-x-1">
-                          <FaCodeFork className="text-gray-400" />
+                          <FaCodeFork className="text-foreground-muted" />
                           {d.forks}
                         </span>
                         <span className="hidden sm:inline">{d.size}</span>
@@ -491,9 +491,9 @@ const Page = () => {
 
           {/* Datasets tab */}
           {activeTab === 'datasets' && (
-            <div className="border border-gray-200 bg-white p-4">
+            <div className="border border-border bg-surface p-4">
               <div className="flex justify-between items-center mb-4">
-                <p className="text-[10px] tracking-widest text-gray-500">
+                <p className="text-[10px] tracking-widest text-foreground-muted">
                   ■ DATASETS{myDatasets ? ` (${myDatasets.total})` : ''}
                 </p>
                 <Button onClick={() => {}} href="/datasets/new-dataset" style="neutral-outlined">

@@ -64,7 +64,7 @@ export function SingleSelect({
 
   return (
     <div ref={containerRef} className={clsx('transition-all ease-in-out duration-300', className)}>
-      {label && <label className="mb-1 block text-xs font-medium text-gray-600">{label}</label>}
+      {label && <label className="mb-1 block text-xs font-medium text-foreground-muted">{label}</label>}
 
       <div className="relative">
         <button
@@ -73,17 +73,17 @@ export function SingleSelect({
           disabled={disabled}
           className={clsx(
             'w-full flex items-center justify-between gap-2 px-3 py-2 border text-left transition-colors',
-            'bg-white hover:bg-gray-50',
+            'bg-surface hover:bg-surface-secondary',
             'focus:outline-none',
-            disabled && 'bg-gray-100 cursor-not-allowed text-gray-400',
-            error ? 'border-red-400' : 'border-gray-300',
-            isOpen && 'border-black',
+            disabled && 'bg-surface-secondary cursor-not-allowed text-foreground-muted',
+            error ? 'border-red-400' : 'border-border',
+            isOpen && 'border-foreground',
           )}
         >
           <span
             className={clsx(
               'flex-1 overflow-hidden text-ellipsis',
-              !selectedOption && 'text-gray-400',
+              !selectedOption && 'text-foreground-muted',
             )}
           >
             {selectedOption ? (
@@ -97,29 +97,29 @@ export function SingleSelect({
           </span>
           <FaChevronDown
             className={clsx(
-              'w-3.5 h-3.5 transition-transform text-gray-400',
+              'w-3.5 h-3.5 transition-transform text-foreground-muted',
               isOpen && 'rotate-180',
             )}
           />
         </button>
 
         {isOpen && !disabled && (
-          <div className="absolute z-50 min-w-full mt-1 border border-gray-300 bg-white shadow-lg overflow-hidden">
+          <div className="absolute z-50 min-w-full mt-1 border border-border bg-surface shadow-lg overflow-hidden">
             {options.length > 2 && search && (
-              <div className="border-b border-gray-200 p-2">
+              <div className="border-b border-border p-2">
                 <input
                   type="text"
                   placeholder="Search..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:border-black"
+                  className="w-full border border-border px-3 py-1.5 text-sm focus:outline-none focus:border-foreground"
                 />
               </div>
             )}
 
             <div className="max-h-60 overflow-y-auto">
               {filteredOptions.length === 0 ? (
-                <div className="px-3 py-2 text-center text-sm text-gray-400">No results found</div>
+                <div className="px-3 py-2 text-center text-sm text-foreground-muted">No results found</div>
               ) : (
                 filteredOptions.map((option) => (
                   <button
@@ -128,9 +128,9 @@ export function SingleSelect({
                     disabled={option.disabled}
                     className={clsx(
                       'min-w-full flex items-center justify-between text-sm px-3 py-2 text-left transition-colors whitespace-nowrap',
-                      'hover:bg-gray-50',
-                      option.disabled && 'opacity-50 cursor-not-allowed bg-gray-50',
-                      value === option.value && 'bg-black text-white hover:bg-black',
+                      'hover:bg-surface-secondary',
+                      option.disabled && 'opacity-50 cursor-not-allowed bg-surface-secondary',
+                      value === option.value && 'bg-foreground text-background hover:bg-foreground',
                     )}
                   >
                     <div className="flex items-center gap-3">

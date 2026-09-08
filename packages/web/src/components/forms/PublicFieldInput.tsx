@@ -4,7 +4,7 @@ import { Switch } from '@/components/Switch';
 import { PublicFormField } from '@/types/forms';
 
 const fieldClass =
-  'w-full border border-gray-300 px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:border-black bg-white';
+  'w-full border border-border px-3 py-2 text-sm placeholder:text-foreground-muted focus:outline-none focus:border-foreground bg-surface';
 
 const PublicFieldInput = ({
   field,
@@ -60,8 +60,8 @@ const PublicFieldInput = ({
                 onClick={() => toggle(option)}
                 className={
                   active
-                    ? 'border border-black bg-black px-3 py-1.5 text-xs text-white'
-                    : 'border border-gray-300 px-3 py-1.5 text-xs text-gray-600 hover:border-black'
+                    ? 'border border-foreground bg-foreground px-3 py-1.5 text-xs text-background'
+                    : 'border border-border px-3 py-1.5 text-xs text-foreground-muted hover:border-foreground'
                 }
               >
                 {option}

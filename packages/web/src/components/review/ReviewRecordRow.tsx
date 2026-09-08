@@ -33,7 +33,7 @@ const ReviewRecordRow = ({
   return (
     <div
       className={`border px-3 py-3 transition-colors ${
-        hasIssues ? 'border-neutral-400 bg-neutral-50' : 'border-neutral-200 bg-white'
+        hasIssues ? 'border-border bg-surface-secondary' : 'border-border bg-surface'
       }`}
     >
       <div className="flex items-start gap-3">
@@ -46,10 +46,10 @@ const ReviewRecordRow = ({
         />
 
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-jetbrains text-xs text-neutral-700">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-jetbrains text-xs text-foreground">
             {entries.map(([key, value]) => (
               <span key={key} className="truncate">
-                <span className="text-neutral-400">{key}:</span> {formatCell(value)}
+                <span className="text-foreground-muted">{key}:</span> {formatCell(value)}
               </span>
             ))}
           </div>
@@ -57,7 +57,7 @@ const ReviewRecordRow = ({
           {(record.validationErrors.length > 0 || isDuplicate) && (
             <div className="mt-2 flex flex-wrap gap-1.5">
               {isDuplicate && (
-                <span className="inline-flex items-center gap-1 border border-neutral-400 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-neutral-700">
+                <span className="inline-flex items-center gap-1 border border-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-foreground">
                   <FiCopy className="h-3 w-3" />
                   Possible duplicate
                 </span>
@@ -65,7 +65,7 @@ const ReviewRecordRow = ({
               {record.validationErrors.map((err, i) => (
                 <span
                   key={i}
-                  className="inline-flex items-center border border-neutral-300 px-1.5 py-0.5 text-[10px] text-neutral-600"
+                  className="inline-flex items-center border border-border px-1.5 py-0.5 text-[10px] text-foreground-muted"
                 >
                   {err}
                 </span>
@@ -82,7 +82,7 @@ const ReviewRecordRow = ({
                 onClick={() => onDecide('approved')}
                 disabled={disabled}
                 title="Approve record"
-                className="p-1.5 text-neutral-500 hover:text-black disabled:opacity-30"
+                className="p-1.5 text-foreground-muted hover:text-foreground disabled:opacity-30"
               >
                 <FiCheck />
               </button>
@@ -90,7 +90,7 @@ const ReviewRecordRow = ({
                 onClick={() => onDecide('rejected')}
                 disabled={disabled}
                 title="Reject record"
-                className="p-1.5 text-neutral-500 hover:text-black disabled:opacity-30"
+                className="p-1.5 text-foreground-muted hover:text-foreground disabled:opacity-30"
               >
                 <FiX />
               </button>

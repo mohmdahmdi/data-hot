@@ -12,8 +12,8 @@ export function PageTitle({
   subClass?: string;
   topClass?: string;
 }>) {
-  const classes = clsx('font-[500] text-gray-900 text-lg', topClass);
-  const classesSub = clsx('text-gray-500 text-xs font-extralight font-jetbrains', subClass);
+  const classes = clsx('font-[500] text-foreground text-lg', topClass);
+  const classesSub = clsx('text-foreground-muted text-xs font-extralight font-jetbrains', subClass);
   return (
     <div className="mb-5 flex items-end justify-between md:mb-6">
       <div>

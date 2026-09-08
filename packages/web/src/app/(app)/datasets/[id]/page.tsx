@@ -130,7 +130,7 @@ const Page = () => {
 
   const PageTitleSub = (
     <div className="flex items-center gap-x-2 flex-wrap">
-      <span className="h-1 w-1 bg-black rounded-full" />
+      <span className="h-1 w-1 bg-foreground rounded-full" />
       {dataset.category && (
         <div className="text-foreground-muted">{dataset.category.name.toUpperCase()}</div>
       )}
@@ -193,7 +193,7 @@ const Page = () => {
 
       {/* Contribute panel — owner only */}
       {isOwner && (
-        <div className="relative mt-6 bg-black text-white p-6 overflow-hidden">
+        <div className="relative mt-6 bg-foreground text-background p-6 overflow-hidden">
           <CornerMarks tone="light" />
           <svg className="absolute inset-0 h-full w-full opacity-[0.07] pointer-events-none">
             <defs>
@@ -205,14 +205,14 @@ const Page = () => {
           </svg>
 
           <div className="relative mb-4 flex items-center gap-x-2">
-            <span className="w-2 h-2 bg-gray-100" />
-            <p className="text-xs tracking-widest text-gray-100">
+            <span className="w-2 h-2 bg-surface-secondary" />
+            <p className="text-xs tracking-widest text-background/80">
               UPLOAD A NEW VERSION OF <span className="font-jetbrains">{dataset.title}</span>
             </p>
           </div>
 
           <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <label className="flex cursor-pointer flex-col items-center justify-center gap-y-3 border-2 border-dashed border-gray-600 rounded-sm py-14 px-6 hover:border-gray-400 transition-colors">
+            <label className="flex cursor-pointer flex-col items-center justify-center gap-y-3 border-2 border-dashed border-background/30 rounded-sm py-14 px-6 hover:border-background/60 transition-colors">
               <input
                 type="file"
                 accept=".csv,.json,.parquet,.jsonl"
@@ -220,30 +220,30 @@ const Page = () => {
                 onChange={(e) => setFile(e.target.files?.[0] ?? null)}
               />
               {file ? (
-                <FaFileAlt className="text-2xl text-gray-300" />
+                <FaFileAlt className="text-2xl text-background/70" />
               ) : (
-                <FaCloudUploadAlt className="text-2xl text-gray-400" />
+                <FaCloudUploadAlt className="text-2xl text-background/70" />
               )}
-              <p className="text-sm text-gray-300">
+              <p className="text-sm text-background/70">
                 {file ? file.name : 'Drag & drop CSV or JSON file here'}
               </p>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-background/70">
                 or click to browse · converted to Parquet automatically
               </p>
-              <span className="mt-2 px-4 py-2 border border-gray-600 text-xs text-gray-200">
+              <span className="mt-2 px-4 py-2 border border-background/30 text-xs text-background/80">
                 Browse Files
               </span>
             </label>
 
             <div className="flex flex-col gap-y-4">
               <div>
-                <p className="text-[10px] tracking-widest text-gray-400 mb-1">CHANGELOG</p>
+                <p className="text-[10px] tracking-widest text-background/60 mb-1">CHANGELOG</p>
                 <textarea
                   rows={5}
                   value={changelog}
                   onChange={(e) => setChangelog(e.target.value)}
                   placeholder="Describe what changed in this upload — new rows, schema changes, fixes..."
-                  className="w-full bg-transparent border border-gray-700 px-3 py-2 text-sm placeholder:text-gray-600 focus:outline-none focus:border-gray-400 resize-none transition-colors"
+                  className="w-full bg-transparent border border-background/20 px-3 py-2 text-sm placeholder:text-background/40 focus:outline-none focus:border-background/50 resize-none transition-colors"
                 />
               </div>
 
@@ -254,7 +254,7 @@ const Page = () => {
               <button
                 onClick={handleUpload}
                 disabled={isUploading || !file}
-                className="group w-full bg-white text-black text-sm font-medium py-3 mt-2 flex items-center justify-center gap-x-2 hover:bg-gray-200 active:scale-[0.99] transition-all disabled:opacity-50"
+                className="group w-full bg-surface text-foreground text-sm font-medium py-3 mt-2 flex items-center justify-center gap-x-2 hover:bg-surface-secondary active:scale-[0.99] transition-all disabled:opacity-50"
               >
                 <FaCloudUploadAlt className="text-xs transition-transform group-hover:-translate-y-0.5" />
                 {isUploading ? 'Uploading...' : 'Upload Version'}
@@ -288,7 +288,7 @@ const Page = () => {
                     key={f.name}
                     className="group relative flex justify-between items-center text-sm px-4 py-1.5 hover:bg-surface-secondary transition-colors"
                   >
-                    <span className="absolute left-0 top-0 bottom-0 w-0.5 bg-black scale-y-0 group-hover:scale-y-100 origin-center transition-transform" />
+                    <span className="absolute left-0 top-0 bottom-0 w-0.5 bg-foreground scale-y-0 group-hover:scale-y-100 origin-center transition-transform" />
                     <span className="font-mono text-[13px]">{f.name}</span>
                     <span className="text-[10px] px-1.5 py-0.5 border border-border text-foreground-muted">
                       {f.type}

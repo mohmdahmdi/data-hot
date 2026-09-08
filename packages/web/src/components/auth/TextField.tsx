@@ -25,7 +25,7 @@ export default function TextField({
         {label.toUpperCase()}
       </label>
       <div
-        className={`flex items-center gap-x-2 rounded-lg border bg-white/5 px-3 py-2.5 transition-colors focus-within:border-white/60 ${
+        className={`flex items-center gap-x-2 rounded-lg border bg-surface/5 px-3 py-2.5 transition-colors focus-within:border-white/60 ${
           error ? 'border-red-500/60' : 'border-white/10'
         }`}
       >

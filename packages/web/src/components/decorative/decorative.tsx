@@ -15,7 +15,7 @@ export function avatarDataUri(seed: string, bg = '#f3f4f6') {
 }
 
 export const CornerMarks = ({ tone = 'dark' }: { tone?: 'dark' | 'light' }) => {
-  const c = tone === 'dark' ? 'border-black/60' : 'border-white/40';
+  const c = tone === 'dark' ? 'border-foreground/60' : 'border-white/40';
   return (
     <>
       <span
@@ -43,11 +43,11 @@ export const Panel = ({
   action?: React.ReactNode;
   children: React.ReactNode;
 }) => (
-  <div className="relative border border-neutral-200 bg-white">
+  <div className="relative border border-border bg-surface">
     <CornerMarks />
-    <div className="flex items-center justify-between px-3 h-11 border-b border-neutral-100 bg-neutral-50">
-      <p className="flex items-center gap-x-2 text-[10px] tracking-widest text-black font-medium">
-        <span className="h-1.5 w-1.5 bg-black" />
+    <div className="flex items-center justify-between px-3 h-11 border-b border-border bg-surface-secondary">
+      <p className="flex items-center gap-x-2 text-[10px] tracking-widest text-foreground font-medium">
+        <span className="h-1.5 w-1.5 bg-foreground" />
         {title}
       </p>
       {action}
@@ -60,14 +60,14 @@ export const Diamond = ({ filled, pulse }: { filled?: boolean; pulse?: boolean }
   <span className="relative flex items-center justify-center h-3 w-3">
     {pulse && (
       <motion.span
-        className="absolute h-3 w-3 rotate-45 bg-black"
+        className="absolute h-3 w-3 rotate-45 bg-foreground"
         animate={{ opacity: [0.5, 0, 0.5], scale: [1, 1.9, 1] }}
         transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
       />
     )}
     <span
       className={`relative block h-3 w-3 rotate-45 ${
-        filled ? 'bg-black' : 'bg-white border-2 border-neutral-300'
+        filled ? 'bg-foreground' : 'bg-surface border-2 border-border'
       }`}
     />
   </span>

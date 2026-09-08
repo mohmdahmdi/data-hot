@@ -10,17 +10,17 @@ const DatasetCard = ({ dataset, href }: { dataset: MyDataset; href?: string }) =
   return (
     <Link
       href={href ?? '#'}
-      className="group flex w-full flex-col border border-gray-300 bg-white p-4 text-sm transition hover:shadow-md"
+      className="group flex w-full flex-col border border-border bg-surface p-4 text-sm transition hover:shadow-md"
     >
       <div className="flex items-start justify-between gap-3">
         <h3 className="flex items-center gap-2 font-jetbrains text-base font-light">
-          <FaDatabase className="text-gray-300" />
+          <FaDatabase className="text-foreground-muted" />
           {dataset.title}
         </h3>
         <StatusBadge status={mapDatasetStatus(dataset.status)} />
       </div>
 
-      <p className="mt-3 line-clamp-2 min-h-10 leading-5 text-gray-700">
+      <p className="mt-3 line-clamp-2 min-h-10 leading-5 text-foreground">
         {dataset.description || 'No description provided.'}
       </p>
 
@@ -29,7 +29,7 @@ const DatasetCard = ({ dataset, href }: { dataset: MyDataset; href?: string }) =
           {dataset.category.slice(0, 4).map((c) => (
             <span
               key={c.id}
-              className="border border-gray-300 px-2 py-1 text-[11px] font-jetbrains! text-gray-500"
+              className="border border-border px-2 py-1 text-[11px] font-jetbrains! text-foreground-muted"
             >
               #{c.name}
             </span>
@@ -37,22 +37,22 @@ const DatasetCard = ({ dataset, href }: { dataset: MyDataset; href?: string }) =
         </div>
       )}
 
-      <div className="mt-5 flex items-center gap-2 text-xs text-gray-500">
-        <div className="flex items-center gap-1 border border-gray-300 px-2 py-1">
-          <FaStar size={12} className={rating > 0 ? 'text-black' : 'text-gray-300'} />
+      <div className="mt-5 flex items-center gap-2 text-xs text-foreground-muted">
+        <div className="flex items-center gap-1 border border-border px-2 py-1">
+          <FaStar size={12} className={rating > 0 ? 'text-foreground' : 'text-foreground-muted'} />
           {rating > 0 ? rating.toFixed(1) : 'No ratings'}
         </div>
 
         <span>Updated {formatDate(dataset.updatedAt)}</span>
       </div>
 
-      <div className="mt-6 flex items-center justify-between border-t border-gray-200 pt-3">
-        <div className="flex items-center gap-4 text-xs text-gray-600">
+      <div className="mt-6 flex items-center justify-between border-t border-border pt-3">
+        <div className="flex items-center gap-4 text-xs text-foreground-muted">
           <span>{dataset.columns.length} columns</span>
           <span>{dataset.license ?? 'No license'}</span>
         </div>
 
-        <span className="flex items-center gap-2 border border-gray-300 p-2 text-gray-500 group-hover:bg-gray-100">
+        <span className="flex items-center gap-2 border border-border p-2 text-foreground-muted group-hover:bg-surface-secondary">
           <FaArrowRight size={10} />
         </span>
       </div>

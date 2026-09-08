@@ -20,13 +20,13 @@ const BreadCrumbsItem = ({
     <div
       className={clsx(
         'flex items-center tracking-widest font-normal',
-        active ? 'text-black!' : 'text-neutral-300',
+        active ? 'text-foreground' : 'text-foreground-muted',
       )}
     >
       {active ? (
         label
       ) : (
-        <Link href={href} className="hover:text-neutral-500 transition-colors">
+        <Link href={href} className="hover:text-foreground transition-colors">
           {label}
         </Link>
       )}

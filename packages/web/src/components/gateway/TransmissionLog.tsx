@@ -7,8 +7,8 @@ import EmptyState from '@/components/EmptyState';
 
 const STATUS_META: Record<IncomingDataItem['status'], { label: string; dot: string }> = {
   PENDING: { label: 'Awaiting review', dot: 'bg-neutral-400' },
-  APPROVED: { label: 'Approved', dot: 'bg-black' },
-  REJECTED: { label: 'Rejected', dot: 'bg-neutral-300 border border-neutral-400' },
+  APPROVED: { label: 'Approved', dot: 'bg-foreground' },
+  REJECTED: { label: 'Rejected', dot: 'bg-neutral-300 border border-border' },
 };
 
 const TransmissionLog = ({
@@ -32,13 +32,13 @@ const TransmissionLog = ({
   }
 
   return (
-    <div className="border border-gray-300 bg-white">
+    <div className="border border-border bg-surface">
       {items.map((item, i) => {
         const meta = STATUS_META[item.status];
         return (
           <div
             key={item.id}
-            className={`flex items-center gap-4 px-4 py-3 text-xs ${i > 0 ? 'border-t border-gray-100' : ''}`}
+            className={`flex items-center gap-4 px-4 py-3 text-xs ${i > 0 ? 'border-t border-border' : ''}`}
           >
             <span
               className={`h-2 w-2 flex-shrink-0 rounded-full ${meta.dot} ${item.status === 'PENDING' ? 'animate-pulse' : ''}`}
@@ -46,22 +46,22 @@ const TransmissionLog = ({
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                <span className="font-jetbrains text-gray-900">{item.dataset.title}</span>
-                <span className="text-gray-300">·</span>
-                <span className="font-jetbrains text-gray-500">{item.contributor.username}</span>
+                <span className="font-jetbrains text-foreground">{item.dataset.title}</span>
+                <span className="text-foreground-muted">·</span>
+                <span className="font-jetbrains text-foreground-muted">{item.contributor.username}</span>
                 {item.channel && (
-                  <span className="border border-gray-300 px-2 py-0.5 text-[10px] text-gray-500">
+                  <span className="border border-border px-2 py-0.5 text-[10px] text-foreground-muted">
                     {item.channel}
                   </span>
                 )}
               </div>
-              <p className="mt-0.5 text-[10px] text-gray-400">
+              <p className="mt-0.5 text-[10px] text-foreground-muted">
                 {item.form?.name ?? 'form'} · {item.totalRecords} record
                 {item.totalRecords === 1 ? '' : 's'} · {formatDate(item.submittedAt)}
               </p>
             </div>
 
-            <span className="flex-shrink-0 text-[10px] uppercase tracking-wide text-gray-500">
+            <span className="flex-shrink-0 text-[10px] uppercase tracking-wide text-foreground-muted">
               {meta.label}
             </span>
 
@@ -72,7 +72,7 @@ const TransmissionLog = ({
                     onClick={() => onApprove(item.id)}
                     disabled={isDeciding}
                     title="Approve"
-                    className="flex h-7 w-7 items-center justify-center bg-black text-white hover:bg-neutral-800 disabled:opacity-40"
+                    className="flex h-7 w-7 items-center justify-center bg-foreground text-background hover:opacity-80 disabled:opacity-40"
                   >
                     <FaCheck size={10} />
                   </button>
@@ -80,7 +80,7 @@ const TransmissionLog = ({
                     onClick={() => onReject(item.id)}
                     disabled={isDeciding}
                     title="Reject"
-                    className="flex h-7 w-7 items-center justify-center border border-gray-300 text-gray-500 hover:border-black hover:text-black disabled:opacity-40"
+                    className="flex h-7 w-7 items-center justify-center border border-border text-foreground-muted hover:border-foreground hover:text-foreground disabled:opacity-40"
                   >
                     <FaTimes size={10} />
                   </button>
@@ -89,7 +89,7 @@ const TransmissionLog = ({
               <a
                 href={`/review?datasetId=${item.dataset.id}`}
                 title="Open in review"
-                className="flex h-7 w-7 items-center justify-center border border-gray-300 text-gray-400 hover:border-black hover:text-black"
+                className="flex h-7 w-7 items-center justify-center border border-border text-foreground-muted hover:border-foreground hover:text-foreground"
               >
                 <FaExternalLinkAlt size={9} />
               </a>

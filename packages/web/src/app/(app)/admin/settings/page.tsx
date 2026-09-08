@@ -49,7 +49,7 @@ const Page = () => {
           title="Storage used"
           subtitle="across all versions"
           icon={
-            <span className="bg-black w-7 h-7 flex justify-center items-center text-white">
+            <span className="bg-foreground w-7 h-7 flex justify-center items-center text-background">
               <FaHdd />
             </span>
           }

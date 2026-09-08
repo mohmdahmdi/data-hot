@@ -31,12 +31,12 @@ const ShareFormPanel = ({
   };
 
   return (
-    <div className="border border-gray-300 bg-white p-4">
+    <div className="border border-border bg-surface p-4">
       <div className="flex items-center justify-between">
-        <p className="flex items-center gap-2 text-[10px] tracking-widest text-gray-500">
-          <FaGlobe className="text-gray-400" />■ SHARE TO COMMUNITIES
+        <p className="flex items-center gap-2 text-[10px] tracking-widest text-foreground-muted">
+          <FaGlobe className="text-foreground-muted" />■ SHARE TO COMMUNITIES
         </p>
-        <label className="flex items-center gap-2 text-xs text-gray-600">
+        <label className="flex items-center gap-2 text-xs text-foreground-muted">
           Public
           <Switch value={form.isPublic} onChange={onTogglePublic} size="sm" />
         </label>
@@ -44,40 +44,40 @@ const ShareFormPanel = ({
 
       {form.isPublic ? (
         <div className="mt-4 flex flex-col gap-y-3">
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-foreground-muted">
             Anyone with this link can view the form. Submitting still requires signing in, so every
             record stays attributed to a contributor.
           </p>
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-600">
-              Community / channel tag <span className="text-gray-400">(optional)</span>
+            <label className="mb-1 block text-xs font-medium text-foreground-muted">
+              Community / channel tag <span className="text-foreground-muted">(optional)</span>
             </label>
             <input
-              className="w-full border border-gray-300 px-3 py-2 text-sm text-gray-900 outline-none focus:border-black"
+              className="w-full border border-border px-3 py-2 text-sm text-foreground outline-none focus:border-foreground"
               placeholder="e.g. reddit, discord, newsletter"
               value={channel}
               onChange={(e) => setChannel(e.target.value)}
             />
           </div>
-          <div className="flex border border-gray-300">
-            <span className="flex-1 truncate px-3 py-2 font-jetbrains text-xs text-gray-700">
+          <div className="flex border border-border">
+            <span className="flex-1 truncate px-3 py-2 font-jetbrains text-xs text-foreground">
               {link}
             </span>
             <button
               onClick={() => void copyLink()}
-              className="flex items-center gap-1.5 bg-black px-3 text-xs text-white hover:bg-neutral-800"
+              className="flex items-center gap-1.5 bg-foreground px-3 text-xs text-background hover:opacity-80"
             >
               {copied ? <FaCheck size={10} /> : <FaCopy size={10} />}
               {copied ? 'Copied' : 'Copy'}
             </button>
           </div>
-          <p className="text-[11px] text-gray-400">
+          <p className="text-[11px] text-foreground-muted">
             Tag a different link per community to see where submissions come from in the Data
             Gateway.
           </p>
         </div>
       ) : (
-        <p className="mt-4 text-xs text-gray-500">
+        <p className="mt-4 text-xs text-foreground-muted">
           Turn this on to get a shareable link you can post to communities to help scale this
           dataset.
         </p>

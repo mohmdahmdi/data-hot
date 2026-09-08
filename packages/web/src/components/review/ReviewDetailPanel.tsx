@@ -83,35 +83,35 @@ const ReviewDetailPanel = ({ contribution, onClose }: ReviewDetailPanelProps) =>
   return (
     <>
       <motion.div
-        className="fixed inset-0 z-40 bg-black/30"
+        className="fixed inset-0 z-40 bg-foreground/30"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
       />
       <motion.div
-        className="fixed right-0 top-0 z-50 flex h-screen w-full max-w-xl flex-col border-l border-neutral-200 bg-white shadow-xl"
+        className="fixed right-0 top-0 z-50 flex h-screen w-full max-w-xl flex-col border-l border-border bg-surface shadow-xl"
         initial={{ x: '100%' }}
         animate={{ x: 0 }}
         exit={{ x: '100%' }}
         transition={{ type: 'tween', duration: 0.25, ease: 'easeOut' }}
       >
-        <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div className="flex items-center gap-3 min-w-0">
             <div
-              className="h-9 w-9 flex-shrink-0 overflow-hidden border border-neutral-200 bg-neutral-50 [&>svg]:h-full [&>svg]:w-full"
+              className="h-9 w-9 flex-shrink-0 overflow-hidden border border-border bg-surface-secondary [&>svg]:h-full [&>svg]:w-full"
               dangerouslySetInnerHTML={{ __html: avatarSvg(contribution.contributor.username) }}
             />
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-neutral-900">
+              <p className="truncate text-sm font-medium text-foreground">
                 {contribution.dataset.title}
               </p>
-              <p className="truncate text-xs text-neutral-400">
+              <p className="truncate text-xs text-foreground-muted">
                 {contribution.contributor.username} · {contribution.id}
               </p>
             </div>
           </div>
-          <button onClick={onClose} className="p-2 text-neutral-400 hover:text-black">
+          <button onClick={onClose} className="p-2 text-foreground-muted hover:text-foreground">
             <FiX size={18} />
           </button>
         </div>
@@ -120,45 +120,45 @@ const ReviewDetailPanel = ({ contribution, onClose }: ReviewDetailPanelProps) =>
           <Panel title="SUBMISSION SUMMARY" action={<StatusBadge status={contribution.status} />}>
             <div className="grid grid-cols-2 gap-y-3 text-xs">
               <div>
-                <p className="text-neutral-400">Records</p>
-                <p className="font-jetbrains text-sm text-neutral-800">
+                <p className="text-foreground-muted">Records</p>
+                <p className="font-jetbrains text-sm text-foreground">
                   {contribution.totalRecords}
                 </p>
               </div>
               <div>
-                <p className="text-neutral-400">Quality score</p>
-                <p className="font-jetbrains text-sm text-neutral-800">
+                <p className="text-foreground-muted">Quality score</p>
+                <p className="font-jetbrains text-sm text-foreground">
                   {contribution.qualityScore}/100
                 </p>
               </div>
               <div>
-                <p className="text-neutral-400">Severity</p>
+                <p className="text-foreground-muted">Severity</p>
                 <SeverityTag severity={contribution.severity} />
               </div>
               <div>
-                <p className="text-neutral-400">Submitted via</p>
-                <p className="text-neutral-800">{contribution.submittedVia}</p>
+                <p className="text-foreground-muted">Submitted via</p>
+                <p className="text-foreground">{contribution.submittedVia}</p>
               </div>
               <div>
-                <p className="text-neutral-400">Submitted</p>
-                <p className="font-jetbrains text-neutral-800">
+                <p className="text-foreground-muted">Submitted</p>
+                <p className="font-jetbrains text-foreground">
                   {formatDateTime(contribution.submittedAt)}
                 </p>
               </div>
               {contribution.reviewedAt && (
                 <div>
-                  <p className="text-neutral-400">Reviewed</p>
-                  <p className="font-jetbrains text-neutral-800">
+                  <p className="text-foreground-muted">Reviewed</p>
+                  <p className="font-jetbrains text-foreground">
                     {formatDateTime(contribution.reviewedAt)}
                   </p>
                 </div>
               )}
             </div>
             {contribution.reviewComment && (
-              <p className="mt-3 border-t border-neutral-100 pt-3 text-xs text-neutral-600">
+              <p className="mt-3 border-t border-border pt-3 text-xs text-foreground-muted">
                 “{contribution.reviewComment}”
                 {contribution.reviewer && (
-                  <span className="text-neutral-400"> — {contribution.reviewer.username}</span>
+                  <span className="text-foreground-muted"> — {contribution.reviewer.username}</span>
                 )}
               </p>
             )}
@@ -166,7 +166,7 @@ const ReviewDetailPanel = ({ contribution, onClose }: ReviewDetailPanelProps) =>
 
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
-              <p className="text-[10px] uppercase tracking-widest text-neutral-500">
+              <p className="text-[10px] uppercase tracking-widest text-foreground-muted">
                 Records ({filteredRecords.length}/{contribution.records.length})
               </p>
               {!isResolved && (
@@ -174,14 +174,14 @@ const ReviewDetailPanel = ({ contribution, onClose }: ReviewDetailPanelProps) =>
                   <button
                     onClick={() => setSelectedRecordIds(flaggedPendingIds)}
                     disabled={flaggedPendingIds.length === 0}
-                    className="underline text-neutral-500 hover:text-black disabled:opacity-30 disabled:no-underline"
+                    className="underline text-foreground-muted hover:text-foreground disabled:opacity-30 disabled:no-underline"
                   >
                     Select all flagged ({flaggedPendingIds.length})
                   </button>
                   <button
                     onClick={() => setSelectedRecordIds(cleanPendingIds)}
                     disabled={cleanPendingIds.length === 0}
-                    className="underline text-neutral-500 hover:text-black disabled:opacity-30 disabled:no-underline"
+                    className="underline text-foreground-muted hover:text-foreground disabled:opacity-30 disabled:no-underline"
                   >
                     Select all clean ({cleanPendingIds.length})
                   </button>
@@ -190,34 +190,34 @@ const ReviewDetailPanel = ({ contribution, onClose }: ReviewDetailPanelProps) =>
             </div>
 
             <div className="relative mb-2">
-              <FiSearch className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] text-neutral-400" />
+              <FiSearch className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] text-foreground-muted" />
               <input
                 value={recordSearch}
                 onChange={(e) => setRecordSearch(e.target.value)}
                 placeholder="Search record values..."
-                className="w-full border border-neutral-300 pl-7 pr-2 py-1.5 text-xs placeholder:text-neutral-400 focus:outline-none focus:border-black transition-colors"
+                className="w-full border border-border pl-7 pr-2 py-1.5 text-xs placeholder:text-foreground-muted focus:outline-none focus:border-foreground transition-colors"
               />
             </div>
 
             {selectedRecordIds.length > 0 && (
-              <div className="mb-2 flex items-center justify-between border border-neutral-300 bg-neutral-50 px-3 py-2 text-xs">
+              <div className="mb-2 flex items-center justify-between border border-border bg-surface-secondary px-3 py-2 text-xs">
                 <span>{selectedRecordIds.length} record(s) selected</span>
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => bulkDecideRecords('approved')}
-                    className="flex items-center gap-1 text-neutral-700 hover:text-black"
+                    className="flex items-center gap-1 text-foreground hover:text-foreground"
                   >
                     <FiCheck /> Approve
                   </button>
                   <button
                     onClick={() => bulkDecideRecords('rejected')}
-                    className="flex items-center gap-1 text-neutral-700 hover:text-black"
+                    className="flex items-center gap-1 text-foreground hover:text-foreground"
                   >
                     <FiX /> Reject
                   </button>
                   <button
                     onClick={() => setSelectedRecordIds([])}
-                    className="text-neutral-400 underline hover:text-black"
+                    className="text-foreground-muted underline hover:text-foreground"
                   >
                     Clear
                   </button>
@@ -247,9 +247,9 @@ const ReviewDetailPanel = ({ contribution, onClose }: ReviewDetailPanelProps) =>
           </div>
         </div>
 
-        <div className="border-t border-neutral-200 px-5 py-4 space-y-3">
+        <div className="border-t border-border px-5 py-4 space-y-3">
           {isResolved ? (
-            <p className="text-xs text-neutral-500">
+            <p className="text-xs text-foreground-muted">
               This contribution was already <strong>{contribution.status.toLowerCase()}</strong>.
               Reopen it from the backend once a correction workflow exists.
             </p>
@@ -260,7 +260,7 @@ const ReviewDetailPanel = ({ contribution, onClose }: ReviewDetailPanelProps) =>
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="Add a review comment (optional for approve, recommended for reject/request changes)..."
                 rows={2}
-                className="w-full resize-none border border-neutral-300 px-3 py-2 text-xs placeholder:text-neutral-400 focus:outline-none focus:border-black"
+                className="w-full resize-none border border-border px-3 py-2 text-xs placeholder:text-foreground-muted focus:outline-none focus:border-foreground"
               />
               <div className="flex items-center gap-2">
                 <Button

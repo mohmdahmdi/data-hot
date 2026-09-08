@@ -22,7 +22,7 @@ const Page = () => {
           title="Users"
           subtitle="registered accounts"
           icon={
-            <span className="bg-black w-7 h-7 flex justify-center items-center text-white">
+            <span className="bg-foreground w-7 h-7 flex justify-center items-center text-background">
               <FaUsers />
             </span>
           }
@@ -80,7 +80,7 @@ const Page = () => {
       <section className="mt-6 bg-surface border border-border">
         <div className="flex items-center justify-between p-3 border-b border-border bg-surface-secondary h-14">
           <p className="flex text-foreground items-center gap-x-2">
-            <span className="w-2 h-2 bg-black"></span>
+            <span className="w-2 h-2 bg-foreground"></span>
             <span>RECENT ACTIVITY</span>
           </p>
         </div>

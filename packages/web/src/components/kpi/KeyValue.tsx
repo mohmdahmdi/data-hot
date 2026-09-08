@@ -11,7 +11,7 @@ const KeyValue = ({ fields, className }: Props) => {
     <div className={clsx('w-full flex flex-col gap-y-2', className)}>
       {fields.map((item, idx) => (
         <div key={`key-val-${idx}`} className="flex justify-between">
-          <p className='text-gray-500'>{item.key}</p>
+          <p className='text-foreground-muted'>{item.key}</p>
           <p className='font-semibold'>{item.value}</p>
         </div>
       ))}

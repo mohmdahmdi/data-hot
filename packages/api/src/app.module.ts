@@ -11,6 +11,7 @@ import { ContributionModule } from './services/contribution/contribution.module'
 import { StorageModule } from './services/storage/storage.module';
 import { ActivityModule } from './services/activities/activity.module';
 import { AdminModule } from './services/admin/admin.module';
+import { BlogsModule } from './services/blogs/blogs.module';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { AdminModule } from './services/admin/admin.module';
     StorageModule,
     ActivityModule,
     AdminModule,
+    BlogsModule,
   ],
 })
 export class AppModule implements NestModule {

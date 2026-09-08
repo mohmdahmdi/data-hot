@@ -35,7 +35,7 @@ const RecentSearches = () => {
     <div className="col-span-1 flex h-fit max-h-[30vh] justify-between border border-border flex-col min-h-0 relative">
       <div className="flex items-center justify-between p-3 border-b border-border bg-surface-secondary h-14">
         <p className="flex text-foreground items-center gap-x-2">
-          <span className="w-2 h-2 bg-black"></span>
+          <span className="w-2 h-2 bg-foreground"></span>
           <span>RECENT SEARCHES</span>
         </p>
         <p className="flex text-foreground-muted items-center gap-x-1 border border-border px-3 bg-surface cursor-pointer">

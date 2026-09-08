@@ -51,11 +51,11 @@ const ReviewQueueTable = ({
     selectablePending.length > 0 && selectablePending.every((r) => selectedIds.includes(r.id));
 
   return (
-    <div className="flex-1 bg-white border border-neutral-200 border-t-0">
+    <div className="flex-1 bg-surface border border-border border-t-0">
       <div
-        className={`grid ${GRID_COLS} bg-black text-xs font-semibold uppercase tracking-wide text-white h-12`}
+        className={`grid ${GRID_COLS} bg-foreground text-xs font-semibold uppercase tracking-wide text-background h-12`}
       >
-        <div className="flex items-center justify-center border-r border-neutral-800">
+        <div className="flex items-center justify-center border-r border-background/20">
           <input
             type="checkbox"
             checked={allSelected}
@@ -63,19 +63,19 @@ const ReviewQueueTable = ({
             disabled={selectablePending.length === 0}
           />
         </div>
-        <div className="flex items-center border-r border-neutral-800 px-5">Contribution</div>
-        <div className="flex items-center justify-center border-r border-neutral-800">Records</div>
-        <div className="flex items-center justify-center border-r border-neutral-800">Quality</div>
-        <div className="flex items-center justify-center border-r border-neutral-800">Severity</div>
-        <div className="flex items-center justify-center border-r border-neutral-800">Status</div>
-        <div className="flex items-center justify-center border-r border-neutral-800">
+        <div className="flex items-center border-r border-background/20 px-5">Contribution</div>
+        <div className="flex items-center justify-center border-r border-background/20">Records</div>
+        <div className="flex items-center justify-center border-r border-background/20">Quality</div>
+        <div className="flex items-center justify-center border-r border-background/20">Severity</div>
+        <div className="flex items-center justify-center border-r border-background/20">Status</div>
+        <div className="flex items-center justify-center border-r border-background/20">
           Submitted
         </div>
         <div className="flex items-center justify-center">Actions</div>
       </div>
 
       {isLoading && (
-        <div className="divide-y divide-neutral-100">
+        <div className="divide-y divide-border">
           {[...Array(6)].map((_, i) => (
             <div key={i} className="p-4">
               <Skeleton className="h-8 w-full" />
@@ -106,18 +106,18 @@ const ReviewQueueTable = ({
       )}
 
       {!isLoading && reviews.length > 0 && (
-        <div className="divide-y divide-neutral-100">
+        <div className="divide-y divide-border">
           {reviews.map((contribution) => {
             const isPending = contribution.status === 'PENDING';
             const issues = issueCount(contribution);
             return (
               <div
                 key={contribution.id}
-                className={`grid ${GRID_COLS} hover:bg-neutral-50 cursor-pointer`}
+                className={`grid ${GRID_COLS} hover:bg-surface-secondary cursor-pointer`}
                 onClick={() => onOpenDetail(contribution.id)}
               >
                 <div
-                  className="flex items-center justify-center border-r border-neutral-100"
+                  className="flex items-center justify-center border-r border-border"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <input
@@ -128,56 +128,56 @@ const ReviewQueueTable = ({
                   />
                 </div>
 
-                <div className="flex items-center gap-3 border-r border-neutral-100 px-5 py-3">
+                <div className="flex items-center gap-3 border-r border-border px-5 py-3">
                   <div
-                    className="h-8 w-8 flex-shrink-0 overflow-hidden border border-neutral-200 bg-neutral-50 [&>svg]:h-full [&>svg]:w-full"
+                    className="h-8 w-8 flex-shrink-0 overflow-hidden border border-border bg-surface-secondary [&>svg]:h-full [&>svg]:w-full"
                     dangerouslySetInnerHTML={{
                       __html: avatarSvg(contribution.contributor.username),
                     }}
                   />
                   <div className="min-w-0">
-                    <div className="truncate text-sm font-medium text-neutral-900">
+                    <div className="truncate text-sm font-medium text-foreground">
                       {contribution.dataset.title}
                     </div>
-                    <div className="mt-0.5 truncate font-jetbrains text-xs text-neutral-400">
+                    <div className="mt-0.5 truncate font-jetbrains text-xs text-foreground-muted">
                       {contribution.contributor.username} · {contribution.submittedVia}
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-center border-r border-neutral-100 font-jetbrains text-sm text-neutral-700">
+                <div className="flex items-center justify-center border-r border-border font-jetbrains text-sm text-foreground">
                   {contribution.totalRecords}
                 </div>
 
-                <div className="flex items-center justify-center border-r border-neutral-100 font-jetbrains text-sm text-neutral-700">
+                <div className="flex items-center justify-center border-r border-border font-jetbrains text-sm text-foreground">
                   {contribution.qualityScore}
                 </div>
 
-                <div className="flex flex-col items-center justify-center gap-1 border-r border-neutral-100 px-2 py-2">
+                <div className="flex flex-col items-center justify-center gap-1 border-r border-border px-2 py-2">
                   <SeverityTag severity={contribution.severity} />
                   {issues > 0 && (
-                    <span className="text-[10px] text-neutral-400">
+                    <span className="text-[10px] text-foreground-muted">
                       {issues} flagged row{issues === 1 ? '' : 's'}
                     </span>
                   )}
                 </div>
 
-                <div className="flex items-center justify-center border-r border-neutral-100">
+                <div className="flex items-center justify-center border-r border-border">
                   <StatusBadge status={contribution.status} />
                 </div>
 
-                <div className="flex items-center justify-center border-r border-neutral-100 font-jetbrains text-xs text-neutral-600">
+                <div className="flex items-center justify-center border-r border-border font-jetbrains text-xs text-foreground-muted">
                   {shortDate(contribution.submittedAt)}
                 </div>
 
                 <div
-                  className="flex items-center justify-center gap-1 text-neutral-500"
+                  className="flex items-center justify-center gap-1 text-foreground-muted"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <button
                     onClick={() => onOpenDetail(contribution.id)}
                     title="View changes"
-                    className="p-2 hover:text-black"
+                    className="p-2 hover:text-foreground"
                   >
                     <FiEye />
                   </button>
@@ -185,7 +185,7 @@ const ReviewQueueTable = ({
                     onClick={() => onQuickDecision(contribution.id, 'approved')}
                     disabled={!isPending}
                     title="Quick approve"
-                    className="p-2 hover:text-black disabled:opacity-25"
+                    className="p-2 hover:text-foreground disabled:opacity-25"
                   >
                     <FiCheck />
                   </button>
@@ -193,7 +193,7 @@ const ReviewQueueTable = ({
                     onClick={() => onQuickDecision(contribution.id, 'rejected')}
                     disabled={!isPending}
                     title="Quick reject"
-                    className="p-2 hover:text-black disabled:opacity-25"
+                    className="p-2 hover:text-foreground disabled:opacity-25"
                   >
                     <FiX />
                   </button>
@@ -205,7 +205,7 @@ const ReviewQueueTable = ({
       )}
 
       {!isLoading && reviews.length > 0 && (
-        <div className="flex items-center justify-between border-t border-neutral-100 px-6 py-3 text-sm text-neutral-400">
+        <div className="flex items-center justify-between border-t border-border px-6 py-3 text-sm text-foreground-muted">
           <span>
             Showing {reviews.length} contribution{reviews.length === 1 ? '' : 's'}
           </span>

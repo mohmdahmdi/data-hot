@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { PageTitle } from '@/components/PageTitle';
 import Button from '@/components/Button';
 import { FaDatabase, FaPlus } from 'react-icons/fa';
@@ -14,8 +15,12 @@ import EmptyState from '@/components/EmptyState';
 import { useDatasets } from '@/hooks/useDatasets';
 import { DatasetFilters as DatasetFiltersType } from '@/types/datasets';
 
-const Page = () => {
-  const [filters, setFilters] = useState<DatasetFiltersType>({});
+const DatasetsExplorer = () => {
+  const searchParams = useSearchParams();
+  const initialQ = searchParams.get('q')?.trim() || undefined;
+  const [filters, setFilters] = useState<DatasetFiltersType>(() => ({
+    searchValue: initialQ,
+  }));
   const { Datasets, isLoadingDatasets } = useDatasets(filters);
   const hasActiveFilters = Object.values(filters).some((v) => v !== undefined && v !== '');
 
@@ -86,5 +91,17 @@ const Page = () => {
     </main>
   );
 };
+
+const Page = () => (
+  <Suspense
+    fallback={
+      <main className="page-container">
+        <Skeleton className="h-10 w-64" />
+      </main>
+    }
+  >
+    <DatasetsExplorer />
+  </Suspense>
+);
 
 export default Page;

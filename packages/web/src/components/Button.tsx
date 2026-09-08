@@ -3,21 +3,22 @@ import clsx from 'clsx';
 import Link from 'next/link';
 
 const ButtonStyled = {
-  primary: 'bg-black text-white hover:bg-neutral-800',
-  'primary-outlined': 'border border-black text-black hover:bg-neutral-100',
-  neutral: 'bg-neutral-200 text-black hover:bg-neutral-300',
-  'neutral-outlined': 'border border-gray-300 text-gray-500 hover:bg-gray-50 bg-white',
-  secondary: 'bg-white text-black border border-neutral-300 hover:bg-neutral-100',
-  'secondary-outlined': 'border border-neutral-500 text-black hover:border-black',
+  primary: 'bg-foreground text-background hover:opacity-80',
+  'primary-outlined': 'border border-foreground text-foreground hover:bg-surface-secondary',
+  neutral: 'bg-surface-secondary text-foreground hover:opacity-90',
+  'neutral-outlined':
+    'border border-border text-foreground-muted hover:bg-surface-secondary bg-surface',
+  secondary: 'bg-surface text-foreground border border-border hover:bg-surface-secondary',
+  'secondary-outlined': 'border border-foreground-muted text-foreground hover:border-foreground',
 };
 
 const DisabledStyle = {
-  primary: 'bg-neutral-300 text-neutral-500',
-  'primary-outlined': 'border border-neutral-300 text-neutral-400',
-  neutral: 'bg-neutral-200 text-neutral-400',
-  'neutral-outlined': 'border border-neutral-200 text-neutral-400',
-  secondary: 'bg-white text-neutral-400 border border-neutral-200',
-  'secondary-outlined': 'border border-neutral-200 text-neutral-400',
+  primary: 'bg-surface-secondary text-foreground-muted',
+  'primary-outlined': 'border border-border text-foreground-muted',
+  neutral: 'bg-surface-secondary text-foreground-muted',
+  'neutral-outlined': 'border border-border text-foreground-muted',
+  secondary: 'bg-surface text-foreground-muted border border-border',
+  'secondary-outlined': 'border border-border text-foreground-muted',
 };
 export type ButtonProps = {
   children: ReactNode;

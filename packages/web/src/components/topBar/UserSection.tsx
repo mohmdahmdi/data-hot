@@ -24,7 +24,7 @@ const UserSection = () => {
     <div className="relative">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="px-3 my-1 border-l border-neutral-300 flex items-center justify-center gap-x-2 text-neutral-400"
+        className="px-3 my-1 border-l border-border flex items-center justify-center gap-x-2 text-foreground-muted"
       >
         <div className="w-8 h-8" dangerouslySetInnerHTML={{ __html: svg }} />
         <p>{user?.username || 'Guest'}</p>
@@ -34,10 +34,10 @@ const UserSection = () => {
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-full mt-1 w-44 border border-gray-200 bg-white shadow-md z-20 text-sm">
+          <div className="absolute right-0 top-full mt-1 w-44 border border-border bg-surface shadow-md z-20 text-sm">
             <a
               href={user ? `/profile` : '#'}
-              className="flex items-center gap-x-2 px-3 py-2 text-gray-600 hover:bg-gray-50"
+              className="flex items-center gap-x-2 px-3 py-2 text-foreground-muted hover:bg-surface-secondary"
             >
               <FaUser className="text-xs" />
               Profile
@@ -47,7 +47,7 @@ const UserSection = () => {
                 setOpen(false);
                 void logout();
               }}
-              className="flex w-full items-center gap-x-2 px-3 py-2 text-left text-red-600 hover:bg-red-50"
+              className="flex w-full items-center gap-x-2 px-3 py-2 text-left text-red-600 hover:bg-red-500/10"
             >
               <FaSignOutAlt className="text-xs" />
               Log out
