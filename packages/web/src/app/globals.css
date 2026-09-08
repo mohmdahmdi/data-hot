@@ -203,6 +203,12 @@ body {
 .blog-prose strong {
   @apply font-medium text-foreground;
 }
+.blog-prose hr {
+  @apply mb-4 mt-4 border-t border-border;
+}
+.blog-prose .katex-block {
+  @apply mb-4 overflow-x-auto py-1 text-center;
+}
 
 .animate-marquee:hover {
   animation-play-state: paused;

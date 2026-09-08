@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Roboto, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import 'react-toastify/dist/ReactToastify.css';
+import 'katex/dist/katex.min.css';
 import ReactQueryProvider from '../providers/ReactQueryProvider';
 import { AuthProvider } from '../providers/AuthProvider';
 import { ThemeProvider } from '../providers/ThemeProvider';
