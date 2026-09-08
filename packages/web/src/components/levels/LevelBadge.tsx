@@ -150,7 +150,7 @@ const LevelBadge = ({ level, size = 'md', showRank = true, animated = true, clas
           <img
             src={badgeSrc}
             alt={`${info.title} badge`}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover dark:invert"
             draggable={false}
           />
         )}
